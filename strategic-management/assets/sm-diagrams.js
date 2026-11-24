@@ -33,7 +33,7 @@ var STAGES={
  c6:{t:"Analisis &\nPilihan Strategi\nBab 6",ph:"F",d:"Memilih strategi dengan kerangka tiga tahap: input (EFE, IFE, CPM), pencocokan (SWOT, SPACE, BCG, IE, Grand Strategy), dan keputusan (QSPM)."},
  c7:{t:"Implementasi:\nManajemen &\nPemasaran\nBab 7",ph:"I",d:"Sasaran tahunan, kebijakan, alokasi sumber daya, struktur dan bagan organisasi, isu operasi, SDM, serta segmentasi dan positioning.",href:"../ch07/"},
  c8:{t:"Implementasi:\nKeuangan &\nAkuntansi\nBab 8",ph:"I",d:"Struktur modal (EPS/EBIT), laporan keuangan proyeksi, valuasi perusahaan, rasio keuangan, IPO, kas, dan obligasi.",href:"../ch08/"},
- c9:{t:"Evaluasi\nStrategi &\nTata Kelola\nBab 9",ph:"E",d:"Meninjau dasar strategi, mengukur kinerja (termasuk balanced scorecard), dan mengambil tindakan korektif; peran dewan dalam tata kelola."},
+ c9:{t:"Evaluasi\nStrategi &\nTata Kelola\nBab 9",ph:"E",d:"Meninjau dasar strategi, mengukur kinerja (termasuk balanced scorecard), dan mengambil tindakan korektif; peran dewan dalam tata kelola.",href:"../ch09/"},
  c10:{t:"Bab 10: Etika Bisnis, Keberlanjutan Lingkungan, dan Tanggung Jawab Sosial",ph:"X",d:"Etika, keberlanjutan, dan CSR melingkupi seluruh tahap proses manajemen strategis, bukan tahap terpisah."},
  c11:{t:"Bab 11: Isu Global dan Internasional",ph:"X",d:"Perbedaan budaya, hukum, mata uang, dan pasar global memengaruhi setiap tahap, dari analisis hingga evaluasi."},
  fb:{t:"Umpan balik",ph:"X",d:"Garis umpan balik menunjukkan bahwa proses manajemen strategis berlangsung terus-menerus: hasil evaluasi dan perubahan di satu tahap dapat mengubah tahap lain."}
@@ -81,7 +81,7 @@ function model(el){
   g+='</svg>';
   var S=STAGES[sel];
   var info='<div class="dgm-info"><b>'+esc(S.t.replace(/\n/g," "))+'</b> <span class="tag">'+PH[S.ph]+'</span><p>'+esc(S.d)+'</p>'+(S.href&&sel!==ch?'<a href="'+S.href+'">Buka materi '+esc(S.t.match(/Bab \d+/)[0])+' →</a>':(sel===ch?'<span class="hint" style="margin:0">Anda sedang mempelajari tahap ini.</span>':''))+'</div>';
-  el.innerHTML=g+'<p class="dgm-cap">Diadaptasi dari Gambar '+(ch==="c8"?"8-1":"7-1")+' (David &amp; David, 2023). Ketuk kotak untuk melihat penjelasan.</p>'+info;
+  el.innerHTML=g+'<p class="dgm-cap">Diadaptasi dari Gambar '+(ch==="c9"?"9-1":ch==="c8"?"8-1":"7-1")+' (David &amp; David, 2023). Ketuk kotak untuk melihat penjelasan.</p>'+info;
   bindSel(el,function(k){el._sel=k;model(el)});
 }
 function bindSel(el,fn){Array.prototype.forEach.call(el.querySelectorAll("[data-k]"),function(n){n.addEventListener("click",function(){fn(n.getAttribute("data-k"))});n.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();fn(n.getAttribute("data-k"))}})})}
@@ -93,8 +93,9 @@ function cycle(el){
    ["Tetapkan visi &\nmisi yang jelas"],
    ["Formulasi strategi:\nkumpulkan, analisis &\nprioritaskan data dengan\nmatriks; rencana jelas"],
    [ch==="8"?"Implementasi strategi:\nstruktur · sumber daya ·\nmotivasi & imbalan ·\npelanggan · KELOLA KEUANGAN":"Implementasi strategi:\nSTRUKTUR · SUMBER DAYA ·\nMOTIVASI & IMBALAN ·\nPELANGGAN · keuangan"],
-   ["Evaluasi & pantau hasil:\ntindakan korektif;\nadaptasi pada perubahan"]
+   [ch==="9"?"EVALUASI & PANTAU HASIL:\nTINDAKAN KOREKTIF;\nadaptasi pada perubahan":"Evaluasi & pantau hasil:\ntindakan korektif;\nadaptasi pada perubahan"]
   ];
+  var HL=ch==="9"?3:2;
   var w=W?640:360,h=W?400:560,cx=w/2,cy=h/2,g=svgOpen(w,h,"Siklus meraih dan mempertahankan keunggulan bersaing");
   var bw=W?190:200,bh=W?80:84,pos=W?[[cx,58],[w-110,cy],[cx,h-58],[110,cy]]:[[cx,52],[cx,cy-92],[cx,h-52],[cx,cy+92]];
   if(W){g+=path("M"+(cx+bw/2)+",58 Q"+(w-110)+",58 "+(w-110)+","+(cy-bh/2-4),{arrow:1,w:2});g+=path("M"+(w-110)+","+(cy+bh/2)+" Q"+(w-110)+","+(h-58)+" "+(cx+bw/2+4)+","+(h-58),{arrow:1,w:2});g+=path("M"+(cx-bw/2)+","+(h-58)+" Q110,"+(h-58)+" 110,"+(cy+bh/2+4),{arrow:1,w:2});g+=path("M110,"+(cy-bh/2)+" Q110,58 "+(cx-bw/2-4)+",58",{arrow:1,w:2});
@@ -105,14 +106,14 @@ function cycle(el){
   }
   var order=W?[0,1,2,3]:[0,1,3,2];
   if(!W){var ys=[52,150,320,430];nodes.forEach(function(n,i){});}
-  nodes.forEach(function(n,i){var p=pos[i],hl=i===2;g+=box(p[0]-bw/2,p[1]-bh/2,bw,bh,n[0],{fill:hl?"var(--gold-soft)":"var(--surface)",stroke:hl?"var(--gold)":"var(--line)",sw:hl?2.5:1.5,fs:11})});
+  nodes.forEach(function(n,i){var p=pos[i],hl=i===HL;g+=box(p[0]-bw/2,p[1]-bh/2,bw,bh,n[0],{fill:hl?"var(--gold-soft)":"var(--surface)",stroke:hl?"var(--gold)":"var(--line)",sw:hl?2.5:1.5,fs:11})});
   if(!W){g='';var yy=[10,120,250,360],hh=84;g=svgOpen(360,470,"Siklus meraih dan mempertahankan keunggulan bersaing");
-    nodes.forEach(function(n,i){var hl=i===2;g+=box(20,yy[i],250,hh,n[0],{fill:hl?"var(--gold-soft)":"var(--surface)",stroke:hl?"var(--gold)":"var(--line)",sw:hl?2.5:1.5,fs:11});if(i<3)g+=line(145,yy[i]+hh,145,yy[i+1]-2,{arrow:1,w:2})});
+    nodes.forEach(function(n,i){var hl=i===HL;g+=box(20,yy[i],250,hh,n[0],{fill:hl?"var(--gold-soft)":"var(--surface)",stroke:hl?"var(--gold)":"var(--line)",sw:hl?2.5:1.5,fs:11});if(i<3)g+=line(145,yy[i]+hh,145,yy[i+1]-2,{arrow:1,w:2})});
     g+=path("M270,"+(yy[3]+hh/2)+" H 330 V "+(yy[0]+hh/2)+" H 272",{arrow:1,w:2});
     g+='<rect x="276" y="180" width="80" height="110" rx="10" style="fill:var(--navy)"/>';["Raih &","pertahan-","kan","keung-","gulan"].forEach(function(t,i){g+=text(316,206+i*16,t,{fs:11,fw:800,c:"var(--navy-ink)"})});
   }
   g+='</svg>';
-  el.innerHTML=g+'<p class="dgm-cap">Diadaptasi dari Gambar '+(ch==="8"?"8-3":"7-13")+' (David &amp; David, 2023). Kotak yang disorot adalah fokus bab ini.</p>';
+  el.innerHTML=g+'<p class="dgm-cap">Diadaptasi dari Gambar '+(ch==="9"?"9-3":ch==="8"?"8-3":"7-13")+' (David &amp; David, 2023). Kotak yang disorot adalah fokus bab ini.</p>';
 }
 
 /* ============ 3. Hierarki sasaran Stamus (Gambar 7-3) ============ */
@@ -285,8 +286,111 @@ function trend(el){
   el.innerHTML='<div class="dgm-two"><div>'+panel("Rasio lancar & utang/ekuitas (x)",S,0.8,1.3,function(v){return v.toFixed(2).replace(".",",")})+'</div><div>'+panel("Times interest earned (x)",[["TIE",T,"var(--gold)"]],15,35,function(v){return Math.round(v)})+'</div></div>'+leg+'<p class="dgm-cap">Data: rasio aktual (30 Juni 2016–2017) dan proyeksi (2018–2020) P&amp;G dari Tabel 8-14 dan 8-15 (David &amp; David, 2023, hlm. 287); gaya penyajian mengikuti Gambar 4-2 (hlm. 137).</p>';
 }
 
+
+/* ============ 13. Kerangka evaluasi strategi (Gambar 9-2) ============ */
+function diamond(cx,cy,w,h,lines,o){o=o||{};if(typeof lines==="string")lines=lines.split("\n");
+  var g='<polygon points="'+cx+','+(cy-h/2)+' '+(cx+w/2)+','+cy+' '+cx+','+(cy+h/2)+' '+(cx-w/2)+','+cy+'" style="fill:'+(o.fill||"var(--gold-soft)")+';stroke:'+(o.stroke||"var(--gold)")+';stroke-width:2"/>';
+  var fs=o.fs||11,lh=fs*1.25,y0=cy-(lines.length-1)*lh/2+fs*.35;lines.forEach(function(t,i){g+=text(cx,y0+i*lh,t,{fs:fs,fw:700,c:"var(--ink)"})});return g}
+var EVK={
+ a1:["Aktivitas 1 · Tinjau dasar strategi","Susun matriks EFE dan IFE revisi, lalu bandingkan dengan matriks yang dipakai saat strategi dirumuskan. Pertanyaan kunci: apakah kekuatan internal masih kekuatan? Apakah peluang eksternal masih peluang? Apakah muncul kelemahan atau ancaman baru?"],
+ a2:["Aktivitas 2 · Ukur kinerja organisasi","Bandingkan hasil yang diharapkan (sasaran tahunan dan jangka panjang) dengan hasil aktual, selidiki penyimpangan, dan nilai kinerja individu. Ukuran kuantitatif (rasio, varians) dilengkapi pertanyaan kualitatif."],
+ d:["Ada perbedaan signifikan?","Tabel 9-1: tindakan korektif diperlukan bila ada perubahan internal yang signifikan, perubahan eksternal yang signifikan, ATAU kemajuan menuju sasaran tidak memuaskan. Hanya kombinasi Tidak–Tidak–Ya yang berarti lanjutkan strategi sekarang."],
+ a3:["Aktivitas 3 · Ambil tindakan korektif","Perubahan untuk memosisikan ulang perusahaan secara kompetitif: merevisi struktur, mengganti orang kunci, mendivestasi divisi, merevisi misi, mengubah sasaran, strategi, atau kebijakan, menerbitkan saham atau utang, dan seterusnya (Tabel 9-3)."],
+ go:["Lanjutkan arah strategi sekarang","Bila tidak ada perbedaan signifikan, organisasi tetap memantau. Evaluasi bersifat terus-menerus, bukan hanya di akhir tahun."]
+};
+function evalfw(el){
+  var W=wide(el),sel=el._sel||"d",g;
+  function o(k,f,s){return {id:k,fill:f,stroke:sel===k?"var(--navy)":(s||"var(--line)"),sw:sel===k?3:1.5,fs:11,bold1:1}}
+  if(W){g=svgOpen(760,270,"Kerangka evaluasi strategi");
+    g+=box(10,20,190,70,"1. Tinjau dasar strategi\nsusun EFE & IFE revisi",o("a1","var(--navy-soft)","var(--navy)"));
+    g+=line(200,55,232,55,{arrow:1,w:2});
+    g+=box(234,20,170,70,"Bandingkan EFE & IFE\nrevisi vs saat ini",o("a1","var(--surface)"));
+    g+=box(10,160,394,70,"2. Ukur kinerja organisasi\nbandingkan hasil yang diharapkan (sasaran) dengan hasil aktual",o("a2","var(--navy-soft)","var(--navy)"));
+    g+=path("M404,55 H 470 V 98",{arrow:1,w:2})+path("M404,195 H 470 V 172",{arrow:1,w:2});
+    g+='<g data-k="d" style="cursor:pointer" tabindex="0" role="button" aria-label="Ada perbedaan signifikan?">'+diamond(470,135,150,74,"Ada perbedaan\nsignifikan?",{stroke:sel==="d"?"var(--navy)":"var(--gold)"})+'</g>';
+    g+=path("M545,135 H 575 V 55 H 588",{arrow:1,w:2})+text(570,104,"Ya",{a:"end",fs:11,fw:800,c:"var(--bad)"});
+    g+=path("M545,135 H 575 V 195 H 588",{arrow:1,w:2})+text(570,172,"Tidak",{a:"end",fs:11,fw:800,c:"var(--good)"});
+    g+=box(590,20,160,70,"3. Ambil tindakan\nkorektif",o("a3","var(--bad-soft)","var(--bad)"));
+    g+=box(590,160,160,70,"Lanjutkan arah\nstrategi sekarang",o("go","var(--good-soft)","var(--good)"));
+    g+=path("M670,20 V 8 H 105 V 18",{arrow:1,dash:"4 3"});
+    g+=text(388,256,"umpan balik: tindakan korektif mengubah dasar strategi yang ditinjau pada siklus berikutnya",{fs:10});
+  }else{var y=6;g="";
+    g+=box(20,y,320,56,"1. Tinjau dasar strategi\nEFE & IFE revisi vs saat ini",o("a1","var(--navy-soft)","var(--navy)"));y+=64;
+    g+=box(20,y,320,56,"2. Ukur kinerja organisasi\nhasil diharapkan vs aktual",o("a2","var(--navy-soft)","var(--navy)"));y+=56;
+    g+=line(180,y,180,y+16,{arrow:1,w:2});y+=18;
+    g+='<g data-k="d" style="cursor:pointer" tabindex="0" role="button" aria-label="Ada perbedaan signifikan?">'+diamond(180,y+36,170,72,"Ada perbedaan\nsignifikan?",{stroke:sel==="d"?"var(--navy)":"var(--gold)"})+'</g>';y+=72;
+    g+=path("M140,"+(y-8)+" L 100,"+(y+20),{arrow:1,w:2})+path("M220,"+(y-8)+" L 260,"+(y+20),{arrow:1,w:2});
+    g+=text(100,y+4,"Ya",{fs:11,fw:800,c:"var(--bad)"})+text(262,y+4,"Tidak",{fs:11,fw:800,c:"var(--good)"});y+=22;
+    g+=box(10,y,165,60,"3. Ambil tindakan\nkorektif",o("a3","var(--bad-soft)","var(--bad)"))+box(185,y,165,60,"Lanjutkan arah\nstrategi sekarang",o("go","var(--good-soft)","var(--good)"));y+=66;
+    g=svgOpen(360,y,"Kerangka evaluasi strategi")+g}
+  var K=EVK[sel];
+  el.innerHTML=g+'</svg><div class="dgm-info"><b>'+esc(K[0])+'</b><p>'+esc(K[1])+'</p></div><p class="dgm-cap">Diadaptasi dari Gambar 9-2 dan Tabel 9-1 (David &amp; David, 2023, hlm. 303–304). Ketuk kotak untuk melihat penjelasan.</p>';
+  bindSel(el,function(k){el._sel=k;evalfw(el)});
+}
+
+/* ============ 14. Balanced scorecard enam area (Tabel 9-4) ============ */
+var BSC6=[
+ ["cus","Pelanggan","Kepuasan & retensi pelanggan, pangsa pasar, keluhan","Bank: Net Promoter Score; PTN: kepuasan mahasiswa & pengguna lulusan","var(--navy)"],
+ ["emp","Manajer & karyawan","Turnover, pelatihan, keterlibatan, suksesi","BUMN: indeks keterlibatan karyawan; PTN: % dosen bergelar doktor","var(--gold)"],
+ ["ops","Operasi & proses","Produktivitas, mutu, waktu siklus, perputaran persediaan","Ritel: hari persediaan; PTN: masa studi tepat waktu","var(--good)"],
+ ["soc","Komunitas & tanggung jawab sosial","Program CSR, dampak pada komunitas lokal","TJSL BUMN; pengabdian masyarakat","var(--dig)"],
+ ["eth","Etika bisnis & lingkungan","Pelanggaran kode etik, emisi, limbah, air","PROPER KLHK; skor ESG di BEI","var(--bad)"],
+ ["fin","Keuangan","EPS, ROE, pertumbuhan pendapatan, arus kas","Bank: ROE, NPL, KPMM; PTN-BH: porsi pendapatan non-UKT","var(--muted)"]
+];
+function bsc6(el){
+  var sel=el._sel||"cus",W=wide(el),g,cw=W?760:360;
+  if(W){g=svgOpen(760,300,"Enam area balanced scorecard");
+    var P=[[60,20],[300,6],[540,20],[60,214],[300,232],[540,214]];
+    P.forEach(function(p){g+=line(p[0]+80,p[1]+31,380,150,{dash:"4 3"})});
+    g+='<circle cx="380" cy="150" r="66" style="fill:var(--navy)"/>';["Visi, misi &","strategi","(sasaran","jangka panjang)"].forEach(function(t,i){g+=text(380,128+i*15,t,{fs:i<2?12.5:10.5,fw:800,c:"var(--navy-ink)"})});
+    BSC6.forEach(function(b,i){var p=P[i],on=sel===b[0];g+=box(p[0],p[1],160,62,b[1].replace(" & "," &\n").replace(" tanggung"," \ntanggung"),{id:b[0],fill:on?"var(--gold-soft)":"var(--surface)",stroke:on?"var(--navy)":b[4],sw:on?3:2,fs:11.5,fw:700})});
+  }else{g=svgOpen(360,330,"Enam area balanced scorecard");
+    g+='<rect x="100" y="132" width="160" height="64" rx="12" style="fill:var(--navy)"/>'+text(180,160,"Visi, misi &",{fs:12,fw:800,c:"var(--navy-ink)"})+text(180,176,"strategi",{fs:12,fw:800,c:"var(--navy-ink)"});
+    var Q=[[8,6],[188,6],[8,66],[188,66],[8,210],[188,210]];
+    BSC6.forEach(function(b,i){var p=Q[i],on=sel===b[0];g+=box(p[0],p[1]+(i>=4?0:0),164,54,b[1].replace(" & "," &\n").replace(" tanggung"," \ntanggung"),{id:b[0],fill:on?"var(--gold-soft)":"var(--surface)",stroke:on?"var(--navy)":b[4],sw:on?3:2,fs:11,fw:700})});
+    g+=box(8,270,344,54,"Seimbang: jangka panjang–pendek ·\nkeuangan–nonkeuangan · internal–eksternal",{fill:"var(--sunk)",fs:10.5});
+  }
+  var B=BSC6.filter(function(b){return b[0]===sel})[0];
+  el.innerHTML=g+'</svg><div class="dgm-info"><b>'+esc(B[1])+'</b><p><b>Contoh ukuran (buku):</b> '+esc(B[2])+'<br><b>🇮🇩 Contoh Indonesia:</b> '+esc(B[3])+'</p></div><p class="dgm-cap">Diadaptasi dari Tabel 9-4 (David &amp; David, 2023, hlm. 308). Setiap area diisi sasaran yang terukur, batas waktu, dan penanggung jawab utama.</p>';
+  bindSel(el,function(k){el._sel=k;bsc6(el)});
+}
+
+/* ============ 15. Struktur dewan: satu dewan vs dua dewan ============ */
+function board(el){
+  var m=el._m||"two",W=wide(el),g;
+  var tabs='<div class="seg" style="margin-bottom:8px"><button data-m="one" aria-pressed="'+(m==="one")+'">Satu dewan (AS, buku)</button><button data-m="two" aria-pressed="'+(m==="two")+'">🇮🇩 Dua dewan (UU PT)</button></div>';
+  var w=W?700:360,h=W?260:420;g=svgOpen(w,h,m==="one"?"Struktur satu dewan":"Struktur dua dewan Indonesia");
+  if(m==="one"){
+    if(W){g+=box(250,8,200,50,"Pemegang saham\nmemilih direktur",{fill:"var(--sunk)",fs:11.5,bold1:1});g+=line(350,58,350,80,{arrow:1,w:2});
+      g+=box(130,82,440,76,"BOARD OF DIRECTORS\nketua (chair) · direktur independen · CEO (sering ikut duduk)\nkomite audit · kompensasi · nominasi",{fill:"var(--navy-soft)",stroke:"var(--navy)",fs:11,bold1:1});
+      g+=line(350,158,350,180,{arrow:1,w:2})+text(360,174,"mengangkat, mengawasi, menilai",{a:"start",fs:10});
+      g+=box(200,182,300,56,"Manajemen puncak\nCEO & eksekutif menjalankan strategi",{fill:"var(--surface)",fs:11,bold1:1});
+    }else{g+=box(80,6,200,48,"Pemegang saham\nmemilih direktur",{fill:"var(--sunk)",fs:11,bold1:1});g+=line(180,54,180,74,{arrow:1,w:2});
+      g+=box(10,76,340,100,"BOARD OF DIRECTORS\nketua · direktur independen\nCEO sering ikut duduk\nkomite audit · kompensasi · nominasi",{fill:"var(--navy-soft)",stroke:"var(--navy)",fs:11,bold1:1});
+      g+=line(180,176,180,198,{arrow:1,w:2})+text(190,192,"mengawasi",{a:"start",fs:10});
+      g+=box(40,200,280,56,"Manajemen puncak\nCEO & eksekutif",{fill:"var(--surface)",fs:11,bold1:1});g=g.replace(/viewBox="0 0 360 420"/,'viewBox="0 0 360 262"');}
+  }else{
+    if(W){g+=box(250,8,200,50,"RUPS\nmengangkat & memberhentikan",{fill:"var(--sunk)",fs:11.5,bold1:1});
+      g+=path("M300,58 V 80 H 160 V 98",{arrow:1,w:2})+path("M400,58 V 80 H 540 V 98",{arrow:1,w:2});
+      g+=box(20,100,280,104,"DEWAN KOMISARIS\nmengawasi & memberi nasihat\n≥ 2 orang; komisaris independen ≥ 30%\nkomite audit · nominasi & remunerasi",{fill:"var(--navy-soft)",stroke:"var(--navy)",fs:11,bold1:1});
+      g+=box(400,100,280,104,"DIREKSI\nmengurus perusahaan,\nmenjalankan strategi\n≥ 2 orang; satu Direktur Utama",{fill:"var(--surface)",stroke:"var(--good)",fs:11,bold1:1});
+      g+=line(300,152,398,152,{arrow:1,w:2.4})+text(349,144,"mengawasi",{fs:10.5,fw:800,c:"var(--navy)"});
+      g+=text(350,236,"Pengawasan dan pengurusan dipisah dalam dua organ; anggota Direksi tidak merangkap Komisaris.",{fs:10.5,c:"var(--ink)"});
+    }else{g+=box(80,6,200,48,"RUPS\nmengangkat & memberhentikan",{fill:"var(--sunk)",fs:11,bold1:1});
+      g+=line(180,54,180,72,{arrow:1,w:2})+path("M80,30 H 4 V 258 H 8",{arrow:1,w:1.6});
+      g+=box(10,74,340,110,"DEWAN KOMISARIS\nmengawasi & memberi nasihat\n≥ 2; independen ≥ 30%\nkomite audit · nominasi & remunerasi",{fill:"var(--navy-soft)",stroke:"var(--navy)",fs:11,bold1:1});
+      g+=line(180,184,180,210,{arrow:1,w:2.4})+text(190,202,"mengawasi",{a:"start",fs:10.5,fw:800,c:"var(--navy)"});
+      g+=box(10,212,340,92,"DIREKSI\nmengurus perusahaan\n≥ 2; satu Direktur Utama",{fill:"var(--surface)",stroke:"var(--good)",fs:11,bold1:1});
+      g+=text(180,326,"Pengawasan dan pengurusan dipisah",{fs:10.5,c:"var(--ink)"})+text(180,342,"dalam dua organ.",{fs:10.5,c:"var(--ink)"});
+      g=g.replace(/viewBox="0 0 360 420"/,'viewBox="0 0 360 352"');}
+  }
+  var info=m==="one"?'<div class="dgm-info"><b>Model buku (satu dewan)</b><p>Satu <em>board of directors</em> mengawasi manajemen. Isu yang dibahas buku: rangkap jabatan CEO dan ketua dewan (kini hanya sekitar 10% CEO baru yang juga menjadi ketua, dari sekitar 50% sebelumnya), ukuran dewan yang lebih kecil, dan porsi direktur independen.</p></div>':'<div class="dgm-info"><b>Model Indonesia (dua dewan)</b><p>UU No. 40 Tahun 2007 tentang Perseroan Terbatas memisahkan Direksi (pengurusan) dan Dewan Komisaris (pengawasan). Untuk emiten, POJK 33/2014 mensyaratkan Direksi dan Dewan Komisaris masing-masing minimal 2 orang, dengan komisaris independen minimal 30%; POJK 34/2014 mengatur komite nominasi dan remunerasi, POJK 55/2015 komite audit. Isu "rangkap CEO–ketua" di buku padanannya adalah independensi Komisaris Utama dari Direksi dan pemegang saham pengendali.</p></div>';
+  el.innerHTML=tabs+g+'</svg>'+info+'<p class="dgm-cap">Skema ilustratif berdasarkan David &amp; David (2023, hlm. 308–310), UU No. 40/2007, dan POJK 33/POJK.04/2014.</p>';
+  Array.prototype.forEach.call(el.querySelectorAll("[data-m]"),function(b){b.addEventListener("click",function(){el._m=b.dataset.m;board(el)})});
+}
+
 /* ============ registry ============ */
-var R={model:model,cycle:cycle,aims:aims,policies:policies,structs:structs,paymix:paymix,pos4p:pos4p,capstruct:capstruct,pfsflow:pfsflow,valsrc:valsrc,ratiowheel:ratiowheel,trend:trend};
+var R={model:model,cycle:cycle,aims:aims,policies:policies,structs:structs,paymix:paymix,pos4p:pos4p,capstruct:capstruct,pfsflow:pfsflow,valsrc:valsrc,ratiowheel:ratiowheel,trend:trend,evalfw:evalfw,bsc6:bsc6,board:board};
 function render(el){var f=R[el.dataset.dgm];if(!f)return;uid++;try{f(el)}catch(e){el.innerHTML='<p class="hint">Diagram gagal dimuat.</p>';if(window.console)console.error(e)}}
 function renderAll(root){Array.prototype.forEach.call((root||document).querySelectorAll(".dgm[data-dgm]"),render)}
 var lastW=window.innerWidth,t;
