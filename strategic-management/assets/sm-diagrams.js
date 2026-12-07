@@ -33,7 +33,7 @@ var STAGES={
  c6:{t:"Analisis &\nPilihan Strategi\nBab 6",ph:"F",d:"Memilih strategi dengan kerangka tiga tahap: input (EFE, IFE, CPM), pencocokan (SWOT, SPACE, BCG, IE, Grand Strategy), dan keputusan (QSPM)."},
  c7:{t:"Implementasi:\nManajemen &\nPemasaran\nBab 7",ph:"I",d:"Sasaran tahunan, kebijakan, alokasi sumber daya, struktur dan bagan organisasi, isu operasi, SDM, serta segmentasi dan positioning.",href:"../ch07/"},
  c8:{t:"Implementasi:\nKeuangan &\nAkuntansi\nBab 8",ph:"I",d:"Struktur modal (EPS/EBIT), laporan keuangan proyeksi, valuasi perusahaan, rasio keuangan, IPO, kas, dan obligasi.",href:"../ch08/"},
- c9:{t:"Evaluasi\nStrategi &\nTata Kelola\nBab 9",ph:"E",d:"Meninjau dasar strategi, mengukur kinerja (termasuk balanced scorecard), dan mengambil tindakan korektif; peran dewan dalam tata kelola.",href:"../ch09/"},
+ c9:{t:"Evaluasi\nStrategi &\nTata Kelola\nBab 9",ph:"E",d:"Meninjau dasar strategi, mengukur kinerja (termasuk balanced scorecard), dan mengambil tindakan korektif; peran dewan dalam tata kelola; plus creating shared value (Porter & Kramer).",href:"../ch09/"},
  c10:{t:"Bab 10: Etika Bisnis, Keberlanjutan Lingkungan, dan Tanggung Jawab Sosial",ph:"X",d:"Etika, keberlanjutan, dan CSR melingkupi seluruh tahap proses manajemen strategis, bukan tahap terpisah."},
  c11:{t:"Bab 11: Isu Global dan Internasional",ph:"X",d:"Perbedaan budaya, hukum, mata uang, dan pasar global memengaruhi setiap tahap, dari analisis hingga evaluasi."},
  fb:{t:"Umpan balik",ph:"X",d:"Garis umpan balik menunjukkan bahwa proses manajemen strategis berlangsung terus-menerus: hasil evaluasi dan perubahan di satu tahap dapat mengubah tahap lain."}
@@ -389,8 +389,62 @@ function board(el){
   Array.prototype.forEach.call(el.querySelectorAll("[data-m]"),function(b){b.addEventListener("click",function(){el._m=b.dataset.m;board(el)})});
 }
 
+
+/* ============ 16. Tiga cara menciptakan shared value (Porter & Kramer, 2011) ============ */
+var CSV3={
+ pm:["1 · Merumuskan ulang produk & pasar","Mulai dari pertanyaan dasar: apakah produk kita baik bagi pelanggan, atau bagi pelanggan dari pelanggan kita? Kebutuhan sosial (kesehatan, gizi, perumahan, keuangan, lingkungan) adalah pasar terbesar yang belum terlayani, termasuk komunitas berpendapatan rendah.","GE Ecomagination ($18 miliar pada 2009); M-PESA di Kenya (10 juta nasabah dalam 3 tahun); layanan informasi petani Thomson Reuters di India ($5 per triwulan).","BTPN Syariah: pembiayaan berkelompok dengan pendampingan bagi perempuan prasejahtera produktif."],
+ vc:["2 · Mendefinisikan ulang produktivitas rantai nilai","Banyak 'eksternalitas' ternyata adalah biaya internal: kemasan berlebih, energi terbuang, kecelakaan kerja, karyawan sakit, pemasok yang lemah. Enam area: energi & logistik, penggunaan sumber daya, pengadaan, distribusi, produktivitas karyawan, lokasi.","Wal-Mart memangkas 100 juta mil rute truk dan menghemat $200 juta; wellness J&J menghemat $250 juta ($2,71 per $1); Nespresso membina petani kopi; Project Shakti Hindustan Unilever.","Nestlé Indonesia: pengadaan susu segar dari peternak sapi perah rakyat Jawa Timur sejak 1975."],
+ cl:["3 · Membangun klaster lokal","Produktivitas perusahaan dipengaruhi klaster di sekitarnya: pemasok, jasa pendukung, infrastruktur logistik, lembaga pendidikan, pasar yang terbuka dan transparan. Perusahaan menutup celah yang paling membatasi produktivitasnya sendiri, sering bersama mitra.","Yara berinvestasi $60 juta untuk pelabuhan dan jalan di koridor pertanian Mozambik dan Tanzania; Nestlé membangun koperasi, fasilitas wet-milling, dan penyuluhan; Research Triangle, North Carolina.","Koperasi susu, pos penampungan susu, dan penyuluhan teknis di sentra sapi perah Jawa Timur."],
+ core:["Shared value","Kebijakan dan praktik operasional yang meningkatkan daya saing perusahaan sekaligus memajukan kondisi ekonomi dan sosial komunitas tempat perusahaan beroperasi. Bukan redistribusi nilai yang sudah ada, tetapi memperbesar total nilai ekonomi dan sosial.","Ketiga cara saling memperkuat: klaster yang kuat memungkinkan pengadaan lokal; produk untuk pasar baru menuntut konfigurasi rantai nilai baru.","Patuh hukum dan etika serta mengurangi dampak buruk bisnis."]
+};
+function csv3(el){
+  var sel=el._sel||"core",W=wide(el),g;
+  function o(k,stroke){var on=sel===k;return {id:k,fill:on?"var(--gold-soft)":"var(--surface)",stroke:on?"var(--navy)":stroke,sw:on?3:2,fs:W?12:11,bold1:1}}
+  if(W){g=svgOpen(760,300,"Tiga cara menciptakan shared value");
+    g+=path("M215,95 Q 380,10 545,95",{arrow:1,dash:"4 3"})+path("M600,150 Q 560,250 470,262",{arrow:1,dash:"4 3"})+path("M290,262 Q 200,250 160,150",{arrow:1,dash:"4 3"});
+    g+=text(380,36,"saling memperkuat",{fs:10});
+    g+=box(20,92,240,70,"1. Merumuskan ulang\nproduk & pasar",o("pm","var(--navy)"));
+    g+=box(500,92,240,70,"2. Produktivitas\nrantai nilai",o("vc","var(--good)"));
+    g+=box(260,226,240,66,"3. Membangun\nklaster lokal",o("cl","var(--gold)"));
+    var on=sel==="core";g+='<g data-k="core" style="cursor:pointer" tabindex="0" role="button" aria-label="Shared value"><ellipse cx="380" cy="140" rx="104" ry="58" style="fill:'+(on?"var(--gold)":"var(--navy)")+'"/>'+text(380,128,"SHARED VALUE",{fs:13,fw:800,c:on?"var(--ink)":"var(--navy-ink)"})+text(380,146,"daya saing perusahaan",{fs:10.5,fw:700,c:on?"var(--ink)":"var(--navy-ink)"})+text(380,161,"+ kemajuan komunitas",{fs:10.5,fw:700,c:on?"var(--ink)":"var(--navy-ink)"})+'</g>';
+  }else{g=svgOpen(360,330,"Tiga cara menciptakan shared value");
+    var on2=sel==="core";g+='<g data-k="core" style="cursor:pointer" tabindex="0" role="button" aria-label="Shared value"><rect x="40" y="8" width="280" height="64" rx="32" style="fill:'+(on2?"var(--gold)":"var(--navy)")+'"/>'+text(180,34,"SHARED VALUE",{fs:13,fw:800,c:on2?"var(--ink)":"var(--navy-ink)"})+text(180,52,"daya saing + kemajuan komunitas",{fs:10.5,fw:700,c:on2?"var(--ink)":"var(--navy-ink)"})+'</g>';
+    g+=line(180,72,180,88,{arrow:1});
+    g+=box(20,90,320,62,"1. Merumuskan ulang\nproduk & pasar",o("pm","var(--navy)"));
+    g+=box(20,164,320,62,"2. Produktivitas\nrantai nilai",o("vc","var(--good)"));
+    g+=box(20,238,320,62,"3. Membangun\nklaster lokal",o("cl","var(--gold)"));
+    g+=path("M340,121 H 352 V 269 H 342",{dash:"4 3"})+text(180,320,"ketiganya saling memperkuat",{fs:10});
+  }
+  var K=CSV3[sel];
+  el.innerHTML=g+'</svg><div class="dgm-info"><b>'+esc(K[0])+'</b><p>'+esc(K[1])+'</p><p><b>'+(sel==="core"?"Catatan:":"Contoh artikel:")+'</b> '+esc(K[2])+'<br><b>'+(sel==="core"?"Prasyarat:":"🇮🇩 Contoh Indonesia:")+'</b> '+esc(K[3])+'</p></div><p class="dgm-cap">Diadaptasi dari Porter &amp; Kramer (2011), "Creating Shared Value", <em>Harvard Business Review</em>. Ketuk elemen untuk penjelasan.</p>';
+  bindSel(el,function(k){el._sel=k;csv3(el)});
+}
+
+/* ============ 17. Keterkaitan isu sosial dan produktivitas (ekshibit Porter & Kramer) ============ */
+var HUB=[["env","Dampak lingkungan","Emisi dan limbah adalah biaya, bukan hanya isu reputasi. Wal-Mart: kemasan lebih sedikit dan rute lebih pendek → emisi turun, biaya turun $200 juta."],
+ ["nrg","Penggunaan energi","Energi di proses, transportasi, gedung, dan rantai pasok. Marks & Spencer menargetkan penghematan £175 juta per tahun dari perombakan rantai pasok."],
+ ["wat","Penggunaan air","Coca-Cola menurunkan konsumsi air 9% dari baseline 2004; Dow menghemat satu miliar galon air tawar dan $4 juta."],
+ ["saf","Keselamatan kerja","Kecelakaan adalah biaya internal yang mahal."],
+ ["hlt","Kesehatan karyawan","J&J: program wellness menghemat $250 juta biaya kesehatan, imbal $2,71 untuk setiap $1 (2002–2008)."],
+ ["skl","Keterampilan karyawan","Pendidikan yang buruk memaksa perusahaan menanggung biaya pelatihan remedial."],
+ ["sup","Akses & kelangsungan\npemasok","Pemasok yang terpinggirkan tidak bisa produktif. Nestlé/Nespresso: penyuluhan, jaminan pinjaman, dan premi mutu bagi petani kopi."]];
+function csvhub(el){
+  var sel=el._sel||"hlt",W=wide(el),cx=W?380:180,cy=W?140:170,R=W?[250,108]:[0,0],g;
+  if(W){g=svgOpen(760,290,"Keterkaitan isu sosial dan produktivitas perusahaan");
+    HUB.forEach(function(h,i){var a=-Math.PI/2+i*2*Math.PI/HUB.length,x=cx+R[0]*Math.cos(a),y=cy+R[1]*Math.cos(a-Math.PI/2)*-1;y=cy+R[1]*Math.sin(a);g+=line(cx,cy,x,y,{dash:"3 3"})});
+    g+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="96" ry="40" style="fill:var(--navy)"/>'+text(cx,cy-3,"Produktivitas",{fs:12.5,fw:800,c:"var(--navy-ink)"})+text(cx,cy+13,"perusahaan",{fs:12.5,fw:800,c:"var(--navy-ink)"});
+    HUB.forEach(function(h,i){var a=-Math.PI/2+i*2*Math.PI/HUB.length,x=cx+R[0]*Math.cos(a),y=cy+R[1]*Math.sin(a),on=sel===h[0];g+=box(x-78,y-21,156,42,h[1],{id:h[0],fill:on?"var(--gold-soft)":"var(--surface)",stroke:on?"var(--navy)":"var(--good)",sw:on?3:1.6,fs:11,fw:700})});
+  }else{g=svgOpen(360,300,"Keterkaitan isu sosial dan produktivitas perusahaan");
+    g+='<rect x="90" y="6" width="180" height="40" rx="20" style="fill:var(--navy)"/>'+text(180,31,"Produktivitas perusahaan",{fs:12,fw:800,c:"var(--navy-ink)"});
+    HUB.forEach(function(h,i){var c=i%2,r=Math.floor(i/2),x=c?185:15,y=58+r*60,on=sel===h[0];if(i===6){x=100}g+=box(x,y,i===6?160:160,48,h[1],{id:h[0],fill:on?"var(--gold-soft)":"var(--surface)",stroke:on?"var(--navy)":"var(--good)",sw:on?3:1.6,fs:11,fw:700})});
+  }
+  var H=HUB.filter(function(h){return h[0]===sel})[0];
+  el.innerHTML=g+'</svg><div class="dgm-info"><b>'+esc(H[1].replace("\n"," "))+'</b><p>'+esc(H[2])+'</p></div><p class="dgm-cap">Diadaptasi dari ekshibit "The Connection Between Competitive Advantage and Social Issues" (Porter &amp; Kramer, 2011). Ketuk kotak untuk contoh.</p>';
+  bindSel(el,function(k){el._sel=k;csvhub(el)});
+}
+
 /* ============ registry ============ */
-var R={model:model,cycle:cycle,aims:aims,policies:policies,structs:structs,paymix:paymix,pos4p:pos4p,capstruct:capstruct,pfsflow:pfsflow,valsrc:valsrc,ratiowheel:ratiowheel,trend:trend,evalfw:evalfw,bsc6:bsc6,board:board};
+var R={model:model,cycle:cycle,aims:aims,policies:policies,structs:structs,paymix:paymix,pos4p:pos4p,capstruct:capstruct,pfsflow:pfsflow,valsrc:valsrc,ratiowheel:ratiowheel,trend:trend,evalfw:evalfw,bsc6:bsc6,board:board,csv3:csv3,csvhub:csvhub};
 function render(el){var f=R[el.dataset.dgm];if(!f)return;uid++;try{f(el)}catch(e){el.innerHTML='<p class="hint">Diagram gagal dimuat.</p>';if(window.console)console.error(e)}}
 function renderAll(root){Array.prototype.forEach.call((root||document).querySelectorAll(".dgm[data-dgm]"),render)}
 var lastW=window.innerWidth,t;
