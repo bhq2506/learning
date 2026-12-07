@@ -34,7 +34,7 @@ var STAGES={
  c7:{t:"Implementasi:\nManajemen &\nPemasaran\nBab 7",ph:"I",d:"Sasaran tahunan, kebijakan, alokasi sumber daya, struktur dan bagan organisasi, isu operasi, SDM, serta segmentasi dan positioning.",href:"../ch07/"},
  c8:{t:"Implementasi:\nKeuangan &\nAkuntansi\nBab 8",ph:"I",d:"Struktur modal (EPS/EBIT), laporan keuangan proyeksi, valuasi perusahaan, rasio keuangan, IPO, kas, dan obligasi.",href:"../ch08/"},
  c9:{t:"Evaluasi\nStrategi &\nTata Kelola\nBab 9",ph:"E",d:"Meninjau dasar strategi, mengukur kinerja (termasuk balanced scorecard), dan mengambil tindakan korektif; peran dewan dalam tata kelola.",href:"../ch09/"},
- c10:{t:"Bab 10: Etika Bisnis, Keberlanjutan Lingkungan, dan Tanggung Jawab Sosial",ph:"X",d:"Etika, keberlanjutan, dan CSR melingkupi seluruh tahap proses manajemen strategis, bukan tahap terpisah."},
+ c10:{t:"Bab 10: Etika Bisnis, Keberlanjutan Lingkungan, dan Tanggung Jawab Sosial",ph:"X",d:"Etika, keberlanjutan, dan CSR melingkupi seluruh tahap proses manajemen strategis, bukan tahap terpisah. Di aplikasi ini dilengkapi materi creating shared value (Porter & Kramer, 2011).",href:"../ch10/"},
  c11:{t:"Bab 11: Isu Global dan Internasional",ph:"X",d:"Perbedaan budaya, hukum, mata uang, dan pasar global memengaruhi setiap tahap, dari analisis hingga evaluasi."},
  fb:{t:"Umpan balik",ph:"X",d:"Garis umpan balik menunjukkan bahwa proses manajemen strategis berlangsung terus-menerus: hasil evaluasi dan perubahan di satu tahap dapat mengubah tahap lain."}
 };
@@ -81,7 +81,7 @@ function model(el){
   g+='</svg>';
   var S=STAGES[sel];
   var info='<div class="dgm-info"><b>'+esc(S.t.replace(/\n/g," "))+'</b> <span class="tag">'+PH[S.ph]+'</span><p>'+esc(S.d)+'</p>'+(S.href&&sel!==ch?'<a href="'+S.href+'">Buka materi '+esc(S.t.match(/Bab \d+/)[0])+' →</a>':(sel===ch?'<span class="hint" style="margin:0">Anda sedang mempelajari tahap ini.</span>':''))+'</div>';
-  el.innerHTML=g+'<p class="dgm-cap">Diadaptasi dari Gambar '+(ch==="c9"?"9-1":ch==="c8"?"8-1":"7-1")+' (David &amp; David, 2023). Ketuk kotak untuk melihat penjelasan.</p>'+info;
+  el.innerHTML=g+'<p class="dgm-cap">Diadaptasi dari Gambar '+(ch==="c10"?"10-1":ch==="c9"?"9-1":ch==="c8"?"8-1":"7-1")+' (David &amp; David, 2023). Ketuk kotak untuk melihat penjelasan.</p>'+info;
   bindSel(el,function(k){el._sel=k;model(el)});
 }
 function bindSel(el,fn){Array.prototype.forEach.call(el.querySelectorAll("[data-k]"),function(n){n.addEventListener("click",function(){fn(n.getAttribute("data-k"))});n.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();fn(n.getAttribute("data-k"))}})})}
@@ -95,7 +95,7 @@ function cycle(el){
    [ch==="8"?"Implementasi strategi:\nstruktur · sumber daya ·\nmotivasi & imbalan ·\npelanggan · KELOLA KEUANGAN":"Implementasi strategi:\nSTRUKTUR · SUMBER DAYA ·\nMOTIVASI & IMBALAN ·\nPELANGGAN · keuangan"],
    [ch==="9"?"EVALUASI & PANTAU HASIL:\nTINDAKAN KOREKTIF;\nadaptasi pada perubahan":"Evaluasi & pantau hasil:\ntindakan korektif;\nadaptasi pada perubahan"]
   ];
-  var HL=ch==="9"?3:2;
+  var HL=ch==="10"?-1:ch==="9"?3:2;
   var w=W?640:360,h=W?400:560,cx=w/2,cy=h/2,g=svgOpen(w,h,"Siklus meraih dan mempertahankan keunggulan bersaing");
   var bw=W?190:200,bh=W?80:84,pos=W?[[cx,58],[w-110,cy],[cx,h-58],[110,cy]]:[[cx,52],[cx,cy-92],[cx,h-52],[cx,cy+92]];
   if(W){g+=path("M"+(cx+bw/2)+",58 Q"+(w-110)+",58 "+(w-110)+","+(cy-bh/2-4),{arrow:1,w:2});g+=path("M"+(w-110)+","+(cy+bh/2)+" Q"+(w-110)+","+(h-58)+" "+(cx+bw/2+4)+","+(h-58),{arrow:1,w:2});g+=path("M"+(cx-bw/2)+","+(h-58)+" Q110,"+(h-58)+" 110,"+(cy+bh/2+4),{arrow:1,w:2});g+=path("M110,"+(cy-bh/2)+" Q110,58 "+(cx-bw/2-4)+",58",{arrow:1,w:2});
@@ -113,7 +113,7 @@ function cycle(el){
     g+='<rect x="276" y="180" width="80" height="110" rx="10" style="fill:var(--navy)"/>';["Raih &","pertahan-","kan","keung-","gulan"].forEach(function(t,i){g+=text(316,206+i*16,t,{fs:11,fw:800,c:"var(--navy-ink)"})});
   }
   g+='</svg>';
-  el.innerHTML=g+'<p class="dgm-cap">Diadaptasi dari Gambar '+(ch==="9"?"9-3":ch==="8"?"8-3":"7-13")+' (David &amp; David, 2023). Kotak yang disorot adalah fokus bab ini.</p>';
+  el.innerHTML=g+'<p class="dgm-cap">Diadaptasi dari Gambar '+(ch==="10"?"10-2":ch==="9"?"9-3":ch==="8"?"8-3":"7-13")+' (David &amp; David, 2023). '+(ch==="10"?'Seluruh siklus dirancang untuk meraih dan mempertahankan keunggulan bersaing, tetapi semuanya bisa hilang karena satu pelanggaran etika: "trees die from the top".':'Kotak yang disorot adalah fokus bab ini.')+'</p>';
 }
 
 /* ============ 3. Hierarki sasaran Stamus (Gambar 7-3) ============ */
@@ -406,9 +406,9 @@ function csv3(el){
     g+=box(20,92,240,70,"1. Merumuskan ulang\nproduk & pasar",o("pm","var(--navy)"));
     g+=box(500,92,240,70,"2. Produktivitas\nrantai nilai",o("vc","var(--good)"));
     g+=box(260,226,240,66,"3. Membangun\nklaster lokal",o("cl","var(--gold)"));
-    var on=sel==="core";g+='<g data-k="core" style="cursor:pointer" tabindex="0" role="button" aria-label="Shared value"><ellipse cx="380" cy="140" rx="104" ry="58" style="fill:'+(on?"var(--gold)":"var(--navy)")+'"/>'+text(380,128,"SHARED VALUE",{fs:13,fw:800,c:on?"var(--ink)":"var(--navy-ink)"})+text(380,146,"daya saing perusahaan",{fs:10.5,fw:700,c:on?"var(--ink)":"var(--navy-ink)"})+text(380,161,"+ kemajuan komunitas",{fs:10.5,fw:700,c:on?"var(--ink)":"var(--navy-ink)"})+'</g>';
+    var on=sel==="core";g+='<g data-k="core" style="cursor:pointer" tabindex="0" role="button" aria-label="Shared value"><ellipse cx="380" cy="140" rx="104" ry="58" style="fill:'+(on?"var(--gold-soft)":"var(--navy)")+';stroke:var(--navy);stroke-width:'+(on?3:0)+'"/>'+text(380,128,"SHARED VALUE",{fs:13,fw:800,c:on?"var(--ink)":"var(--navy-ink)"})+text(380,146,"daya saing perusahaan",{fs:10.5,fw:700,c:on?"var(--ink)":"var(--navy-ink)"})+text(380,161,"+ kemajuan komunitas",{fs:10.5,fw:700,c:on?"var(--ink)":"var(--navy-ink)"})+'</g>';
   }else{g=svgOpen(360,330,"Tiga cara menciptakan shared value");
-    var on2=sel==="core";g+='<g data-k="core" style="cursor:pointer" tabindex="0" role="button" aria-label="Shared value"><rect x="40" y="8" width="280" height="64" rx="32" style="fill:'+(on2?"var(--gold)":"var(--navy)")+'"/>'+text(180,34,"SHARED VALUE",{fs:13,fw:800,c:on2?"var(--ink)":"var(--navy-ink)"})+text(180,52,"daya saing + kemajuan komunitas",{fs:10.5,fw:700,c:on2?"var(--ink)":"var(--navy-ink)"})+'</g>';
+    var on2=sel==="core";g+='<g data-k="core" style="cursor:pointer" tabindex="0" role="button" aria-label="Shared value"><rect x="40" y="8" width="280" height="64" rx="32" style="fill:'+(on2?"var(--gold-soft)":"var(--navy)")+';stroke:var(--navy);stroke-width:'+(on2?3:0)+'"/>'+text(180,34,"SHARED VALUE",{fs:13,fw:800,c:on2?"var(--ink)":"var(--navy-ink)"})+text(180,52,"daya saing + kemajuan komunitas",{fs:10.5,fw:700,c:on2?"var(--ink)":"var(--navy-ink)"})+'</g>';
     g+=line(180,72,180,88,{arrow:1});
     g+=box(20,90,320,62,"1. Merumuskan ulang\nproduk & pasar",o("pm","var(--navy)"));
     g+=box(20,164,320,62,"2. Produktivitas\nrantai nilai",o("vc","var(--good)"));
@@ -443,8 +443,69 @@ function csvhub(el){
   bindSel(el,function(k){el._sel=k;csvhub(el)});
 }
 
+
+/* ============ 18. Triple bottom line & tiga konsep (Bab 10) ============ */
+var TBL={
+ people:["People · bottom line sosial","Kontribusi kepada karyawan dan komunitas tempat perusahaan beroperasi. Konsep terkait: tanggung jawab sosial, yaitu tindakan di luar yang diwajibkan hukum untuk melindungi atau meningkatkan kesejahteraan semua makhluk hidup, termasuk karyawan (contoh: penitipan anak, bantuan biaya kuliah karyawan)."],
+ planet:["Planet · bottom line lingkungan","Meminimalkan kerusakan lingkungan. Konsep terkait: keberlanjutan, yaitu sejauh mana operasi organisasi melindungi, memulihkan, dan melestarikan lingkungan alih-alih merusaknya (contoh: beralih ke tenaga surya)."],
+ profit:["Profit · bottom line keuangan","Laba bagi pemegang saham. Buku menegaskan tanggung jawab sosial pertama setiap bisnis adalah menghasilkan laba yang cukup untuk menutup biaya masa depannya; bila gagal, tidak ada kebutuhan sosial lain yang bisa dipenuhi."],
+ eth:["Etika bisnis · fondasi","Prinsip perilaku dalam organisasi yang memandu pengambilan keputusan dan perilaku: integritas, kejujuran, dan keadilan. Etika yang baik adalah prasyarat manajemen strategis yang baik: good ethics is good business."]
+};
+function tbl3(el){
+  var sel=el._sel||"eth",W=wide(el),g;
+  function o(k,c){var on=sel===k;return {id:k,fill:on?"var(--gold-soft)":"var(--surface)",stroke:on?"var(--navy)":c,sw:on?3:2,fs:W?12.5:11.5,bold1:1}}
+  if(W){g=svgOpen(760,270,"Triple bottom line");
+    g+=box(40,20,200,80,"People\nbottom line sosial",o("people","var(--navy)"))+box(280,20,200,80,"Planet\nbottom line lingkungan",o("planet","var(--good)"))+box(520,20,200,80,"Profit\nbottom line keuangan",o("profit","var(--gold)"));
+    [140,380,620].forEach(function(x){g+=line(x,100,x,150,{w:2})});
+    var on=sel==="eth";g+=box(40,152,680,70,"Etika bisnis: integritas · kejujuran · keadilan\nfondasi bagi ketiga bottom line",{id:"eth",fill:on?"var(--gold-soft)":"var(--navy)",stroke:"var(--navy)",sw:on?3:2,fs:13,fw:700,col:on?"var(--ink)":"var(--navy-ink)",bold1:1});
+    g+=text(380,252,"Kinerja organisasi lebih dari sekadar laba",{fs:11});
+  }else{g=svgOpen(360,330,"Triple bottom line");
+    g+=box(20,8,320,56,"People\nbottom line sosial",o("people","var(--navy)"))+box(20,74,320,56,"Planet\nbottom line lingkungan",o("planet","var(--good)"))+box(20,140,320,56,"Profit\nbottom line keuangan",o("profit","var(--gold)"));
+    g+=line(180,196,180,214,{w:2});var on2=sel==="eth";g+=box(20,216,320,76,"Etika bisnis\nintegritas · kejujuran · keadilan\nfondasi ketiganya",{id:"eth",fill:on2?"var(--gold-soft)":"var(--navy)",stroke:"var(--navy)",sw:on2?3:2,fs:12,fw:700,col:on2?"var(--ink)":"var(--navy-ink)",bold1:1});
+    g+=text(180,316,"Kinerja lebih dari sekadar laba",{fs:10.5});}
+  var K=TBL[sel];
+  el.innerHTML=g+'</svg><div class="dgm-info"><b>'+esc(K[0])+'</b><p>'+esc(K[1])+'</p></div><p class="dgm-cap">Disusun dari David &amp; David (2023, hlm. 328). Ketuk kotak untuk definisi.</p>';
+  bindSel(el,function(k){el._sel=k;tbl3(el)});
+}
+
+/* ============ 19. Hubungan U antara CSR dan kinerja keuangan ============ */
+function ushape(el){
+  var W=wide(el),w=W?640:360,h=W?280:260,L=W?70:52,R=w-20,T=24,B=h-58,g=svgOpen(w,h,"Hubungan berbentuk U antara CSR dan kinerja keuangan");
+  g+=line(L,B,R,B,{w:1.6})+line(L,B,L,T,{w:1.6});
+  g+=text((L+R)/2,h-22,"Tingkat CSR →",{fs:11,fw:700,c:"var(--ink)"});
+  g+='<text x="16" y="'+((T+B)/2)+'" transform="rotate(-90 16 '+((T+B)/2)+')" text-anchor="middle" font-family="inherit" font-size="11" font-weight="700" style="fill:var(--ink)">Kinerja keuangan →</text>';
+  var x1=L+20,x3=R-14,xm=(x1+x3)/2;
+  g+='<path d="M'+x1+','+(T+50)+' Q'+xm+','+(B+60)+' '+x3+','+(T+8)+'" style="fill:none;stroke:var(--navy);stroke-width:3"/>';
+  var P0=[x1,T+50],P1=[xm,B+60],P2=[x3,T+8];function bz(t){var u=1-t;return [u*u*P0[0]+2*t*u*P1[0]+t*t*P2[0],u*u*P0[1]+2*t*u*P1[1]+t*t*P2[1]]}
+  var L3=[[0.04,"CSR rendah","kinerja relatif tinggi",12,-16,"start"],[0.5,"CSR moderat","kinerja terendah",0,24,"middle"],[0.96,"CSR tertinggi","kinerja tertinggi",-14,-12,"end"]];
+  L3.forEach(function(q){var c=bz(q[0]);g+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="6" style="fill:var(--gold);stroke:var(--navy);stroke-width:2"/>';g+=text(c[0]+q[3],c[1]+q[4],q[1],{a:q[5],fs:W?11.5:10.5,fw:800,c:"var(--ink)"})+text(c[0]+q[3],c[1]+q[4]+14,q[2],{a:q[5],fs:W?10.5:9.5})});
+  el.innerHTML=g+'</svg><p class="dgm-cap">Ilustrasi konseptual dari temuan yang diringkas David &amp; David (2023, hlm. 338–339): perusahaan dengan CSR terbesar umumnya berkinerja keuangan tertinggi, dan perusahaan dengan CSR terendah cenderung berkinerja lebih baik daripada yang CSR-nya moderat. Bukan plot data.</p>';
+}
+
+/* ============ 20. Tangga: dari kepatuhan ke shared value ============ */
+var LAD=[
+ ["l1","Kepatuhan hukum & etika bisnis","Fondasi: kode etik, whistle-blowing, anti-suap dan gratifikasi, pencegahan pelecehan. Porter & Kramer mengasumsikan lapisan ini sudah terpenuhi; Crane dkk. justru mengingatkan bahwa di sinilah perusahaan sering gagal.","Bab 10, LO 10.1–10.2"],
+ ["l2","Keberlanjutan & mitigasi dampak","Laporan keberlanjutan (GRI; di Indonesia POJK 51/2017), ISO 14001, dua belas strategi lingkungan, PROPER.","Bab 10, LO 10.3"],
+ ["l3","CSR & filantropi","Kontribusi di luar kewajiban hukum: beasiswa, donasi, program komunitas (TOMS, Merck). Sering berorientasi reputasi dan dibatasi anggaran CSR. Di Indonesia, TJSL wajib bagi perseroan di bidang sumber daya alam (UU 40/2007 Pasal 74).","Bab 10, LO 10.4"],
+ ["l4","Creating shared value","Isu sosial menjadi sumber inovasi, produktivitas, dan keunggulan bersaing melalui tiga cara: produk & pasar, rantai nilai, klaster lokal.","Porter & Kramer (2011)"]
+];
+function ladder(el){
+  var sel=el._sel||"l4",W=wide(el),g,w=W?700:360;
+  g=svgOpen(w,W?250:300,"Dari kepatuhan ke shared value");
+  LAD.forEach(function(l,i){var lvl=3-i,on=sel===l[0];
+    var bw=W?(640-lvl*0+0):340,x,y,bh=W?50:62;
+    if(W){bw=630-i*130;x=30+i*65;y=190-i*58;}
+    else{x=10+i*14;bw=340-i*28;y=232-i*72;}
+    g+=box(x,y,bw,bh,(i+1)+". "+l[1],{id:l[0],fill:on?"var(--gold-soft)":(i===3?"var(--navy-soft)":"var(--surface)"),stroke:on?"var(--navy)":(i===3?"var(--navy)":"var(--line)"),sw:on?3:1.6,fs:W?12.5:11.5,fw:700});
+  });
+  if(W)g+=path("M"+(w-16)+",236 V 20",{arrow:1,w:2})+'<text x="'+(w-6)+'" y="128" transform="rotate(-90 '+(w-6)+' 128)" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--muted)">makin terintegrasi dengan strategi</text>';
+  var L=LAD.filter(function(x){return x[0]===sel})[0];
+  el.innerHTML=g+'</svg><div class="dgm-info"><b>'+esc(L[1])+'</b><p>'+esc(L[2])+'</p><p class="hint" style="margin:4px 0 0">'+esc(L[3])+'</p></div><p class="dgm-cap">Sintesis Bab 10 dan Porter &amp; Kramer (2011). Lapisan bawah adalah prasyarat lapisan atas, bukan alternatif. Ketuk lapisan untuk penjelasan.</p>';
+  bindSel(el,function(k){el._sel=k;ladder(el)});
+}
+
 /* ============ registry ============ */
-var R={model:model,cycle:cycle,aims:aims,policies:policies,structs:structs,paymix:paymix,pos4p:pos4p,capstruct:capstruct,pfsflow:pfsflow,valsrc:valsrc,ratiowheel:ratiowheel,trend:trend,evalfw:evalfw,bsc6:bsc6,board:board,csv3:csv3,csvhub:csvhub};
+var R={model:model,cycle:cycle,aims:aims,policies:policies,structs:structs,paymix:paymix,pos4p:pos4p,capstruct:capstruct,pfsflow:pfsflow,valsrc:valsrc,ratiowheel:ratiowheel,trend:trend,evalfw:evalfw,bsc6:bsc6,board:board,csv3:csv3,csvhub:csvhub,tbl3:tbl3,ushape:ushape,ladder:ladder};
 function render(el){var f=R[el.dataset.dgm];if(!f)return;uid++;try{f(el)}catch(e){el.innerHTML='<p class="hint">Diagram gagal dimuat.</p>';if(window.console)console.error(e)}}
 function renderAll(root){Array.prototype.forEach.call((root||document).querySelectorAll(".dgm[data-dgm]"),render)}
 var lastW=window.innerWidth,t;
