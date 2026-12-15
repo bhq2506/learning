@@ -1,0 +1,1872 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bab 11 · Strategi di Lingkungan Global</title>
+<meta name="description" content="Web-app belajar mandiri Manajemen Strategi (Magister Manajemen ITS) — Bab 11: Strategy in the Global Environment, berbasis Jones, Schilling &amp; Hill (2019) Bab 8, dengan studi kasus Indonesia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#F3F5FA; --surface:#FFFFFF; --sunk:#E8ECF5; --ink:#0F1B33; --muted:#56627A; --line:#D5DCEA;
+  --navy:#013880; --navy-ink:#FFFFFF; --navy-soft:#E1E9F7;
+  --gold:#B07A00; --gold-bg:#FFC72C; --gold-soft:#FFF4D4;
+  --good:#17784E; --good-soft:#DCF2E6; --bad:#B4372F; --bad-soft:#F9E2DF;
+  --dig:#5B3FB0; --dig-soft:#ECE7FA;
+  --idn:#B4372F; --idn-soft:#FBEAE8;
+  --f:"Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  --r:12px;
+  --shadow:0 1px 2px rgba(15,27,51,.06), 0 4px 16px rgba(15,27,51,.05);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0B1222; --surface:#131C30; --sunk:#1A2540; --ink:#E6EBF5; --muted:#9AA6BF; --line:#28344F;
+  --navy:#7FA6F0; --navy-ink:#0B1222; --navy-soft:#1C2B4D;
+  --gold:#F2C14E; --gold-bg:#F2C14E; --gold-soft:#3A2F12;
+  --good:#52C48F; --good-soft:#123327; --bad:#F07D72; --bad-soft:#3C1C1A;
+  --dig:#B8A4F5; --dig-soft:#261F45; --idn:#F29A90; --idn-soft:#3A1E1C;
+  --shadow:none; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0B1222; --surface:#131C30; --sunk:#1A2540; --ink:#E6EBF5; --muted:#9AA6BF; --line:#28344F;
+  --navy:#7FA6F0; --navy-ink:#0B1222; --navy-soft:#1C2B4D;
+  --gold:#F2C14E; --gold-bg:#F2C14E; --gold-soft:#3A2F12;
+  --good:#52C48F; --good-soft:#123327; --bad:#F07D72; --bad-soft:#3C1C1A;
+  --dig:#B8A4F5; --dig-soft:#261F45; --idn:#F29A90; --idn-soft:#3A1E1C;
+  --shadow:none; color-scheme:dark }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.65}
+img{max-width:100%}
+[hidden]{display:none!important}
+a{color:var(--navy)}
+h1,h2,h3,h4{line-height:1.2;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(1.45rem,1.1rem + 1.3vw,1.95rem);font-weight:800}
+h3{font-size:1.12rem;font-weight:700;margin-top:1.6em}
+p{margin:0 0 1em}
+em{font-style:italic}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold-bg);outline-offset:2px;border-radius:6px}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;padding-top:max(10px,env(safe-area-inset-top))}
+:root[data-theme="dark"] .top{background:#0E1A36}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .top{background:#0E1A36}}
+.top .brand{display:flex;flex-direction:column;line-height:1.2;min-width:0;flex:1}
+.top .brand b{font-size:.95rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .brand small{font-size:.72rem;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{display:flex;align-items:center;gap:8px;font-size:.78rem;white-space:nowrap}
+.prog .bar{width:110px;height:8px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:#FFC72C;border-radius:99px;width:0;transition:width .4s}
+.iconbtn{background:rgba(255,255,255,.12);border:0;border-radius:8px;width:34px;height:34px;display:grid;place-items:center;color:#fff;flex:none}
+.iconbtn:hover{background:rgba(255,255,255,.22)}
+.menubtn{display:none}
+@media (max-width:899px){.menubtn{display:grid}.prog .bar{width:64px}}
+@media (max-width:420px){.prog .lbl{display:none}}
+
+/* ---------- layout ---------- */
+.shell{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1200px;margin:0 auto}
+@media (max-width:899px){.shell{grid-template-columns:minmax(0,1fr)}}
+nav.side{position:sticky;top:54px;align-self:start;height:calc(100vh - 54px);overflow:auto;padding:20px 12px 40px 16px;border-right:1px solid var(--line)}
+@media (max-width:899px){
+  nav.side{position:fixed;inset:54px 0 0 0;height:auto;background:var(--bg);z-index:15;border:0;transform:translateX(-100%);transition:transform .25s;padding:16px}
+  nav.side.open{transform:none}
+}
+.side .grp{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 8px 6px}
+.side .grp:first-child{margin-top:0}
+.side a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:.9rem;font-weight:500;line-height:1.3}
+.side a:hover{background:var(--sunk)}
+.side a.on{background:var(--navy-soft);color:var(--navy);font-weight:700}
+.side a .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:700;background:var(--sunk);color:var(--muted);border:1.5px solid var(--line)}
+.side a.done .n{background:var(--good);border-color:var(--good);color:#fff}
+.side a.on .n{border-color:var(--navy)}
+.side a .n.ico{font-size:.8rem}
+
+main{padding:28px 16px 80px;min-width:0}
+@media (min-width:900px){main{padding:36px 40px 100px}}
+.view{max-width:760px;margin:0 auto;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:0;text-transform:none;padding:2px 8px;border-radius:99px;background:var(--sunk);color:var(--muted)}
+.lead{font-size:1.05rem;color:var(--muted)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:18px 0;box-shadow:var(--shadow)}
+.card h3:first-child,.card h4:first-child{margin-top:0}
+
+/* reading box */
+.read{border:2px solid var(--navy);background:var(--navy-soft);border-radius:var(--r);padding:16px 18px;margin:20px 0}
+.read .hd{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.read .pg{font-family:var(--mono);font-size:.82rem;background:var(--navy);color:var(--navy-ink);padding:2px 9px;border-radius:6px}
+.read ul{margin:.3em 0 .8em;padding-left:1.2em}
+.read li{margin:.2em 0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:9px;background:var(--surface);border:1px solid var(--line);cursor:pointer;font-weight:600;font-size:.92rem}
+.chk input{width:20px;height:20px;accent-color:var(--good);margin:1px 0 0;flex:none}
+
+/* callouts */
+.co{border-left:4px solid var(--dig);background:var(--dig-soft);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0;font-size:.95rem}
+.co b.t{color:var(--dig)}
+.co.idn{border-color:var(--idn);background:var(--idn-soft)}
+.co.idn b.t{color:var(--idn)}
+.co.book{border-color:var(--gold);background:var(--gold-soft)}
+.co.book b.t{color:var(--gold)}
+.co p:last-child{margin:0}
+
+/* tables */
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--sunk);font-weight:700;font-size:.8rem;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.terms span{font-size:.78rem;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-style:italic}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:.92rem;background:var(--navy);color:var(--navy-ink);text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.gold{background:var(--gold-bg);color:#1b1400}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* quiz */
+.qwrap{position:relative}
+.qwrap.locked .qbody{filter:blur(3px);pointer-events:none;user-select:none;opacity:.6}
+.lockmsg{display:none;position:absolute;inset:0;z-index:2;align-items:center;justify-content:center;text-align:center;padding:16px}
+.qwrap.locked .lockmsg{display:flex}
+.lockmsg div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;max-width:380px;box-shadow:0 6px 30px rgba(0,0,0,.12);font-size:.92rem}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--surface)}
+.q .qt{font-weight:600;margin-bottom:10px}
+.q .kind{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:5px;margin-bottom:6px;background:var(--sunk);color:var(--muted)}
+.q .kind.rb{background:var(--gold-soft);color:var(--gold)}
+.opts{display:grid;gap:7px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:9px 12px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);font-size:.92rem;line-height:1.45}
+.opt:hover:not([disabled]){border-color:var(--navy)}
+.opt .L{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:700;background:var(--sunk)}
+.opt.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.ok .L{background:var(--good);color:#fff}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .L{background:var(--bad);color:#fff}
+.opt.sel{border-color:var(--navy);background:var(--navy-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;font-size:.88rem;padding:9px 12px;border-radius:8px}
+.fb.ok{background:var(--good-soft);color:var(--ink)}
+.fb.no{background:var(--bad-soft);color:var(--ink)}
+.fb b{margin-right:4px}
+.retry{margin-top:8px;font-size:.82rem;background:none;border:0;color:var(--navy);font-weight:700;padding:0;text-decoration:underline}
+
+/* classify widget */
+.cls .it{padding:12px 0;border-bottom:1px dashed var(--line)}
+.cls .it:last-child{border-bottom:0}
+.cls .it p{margin:0 0 8px;font-size:.93rem;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:99px;padding:5px 12px;font-size:.8rem;font-weight:600}
+.chip:hover:not([disabled]){border-color:var(--navy)}
+.chip.ok{background:var(--good);border-color:var(--good);color:#fff}
+.chip.no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.chip[disabled]{cursor:default}
+.cls .why{font-size:.84rem;color:var(--muted);margin-top:6px}
+.score{font-size:.85rem;font-weight:700;color:var(--muted)}
+
+/* simulator */
+.sim svg{width:100%;height:auto;display:block}
+.sim .ctl{display:grid;gap:10px;margin-top:10px}
+.sim input[type=range]{width:100%;accent-color:var(--navy)}
+.sim .out{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.sim .out div{background:var(--sunk);border-radius:9px;padding:8px 10px;font-size:.78rem;color:var(--muted)}
+.sim .out b{display:block;font-size:1.05rem;color:var(--ink)}
+.state{font-weight:800;padding:8px 12px;border-radius:9px;text-align:center}
+.state.sh{background:var(--bad-soft);color:var(--bad)}
+.state.su{background:var(--gold-soft);color:var(--gold)}
+.state.eq{background:var(--good-soft);color:var(--good)}
+.tog{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600}
+.tog input{width:18px;height:18px;accent-color:var(--dig)}
+
+/* calc */
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.calc{grid-template-columns:minmax(0,1fr)}}
+.calc label{font-size:.8rem;font-weight:600;color:var(--muted);display:grid;gap:4px}
+.calc input{font:inherit;font-size:.95rem;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.res{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--sunk);font-size:.92rem}
+.res big{font-size:1.4rem;font-weight:800;display:block}
+
+/* case */
+details.ans{margin-top:10px;border-radius:10px;border:1px dashed var(--gold);background:var(--gold-soft)}
+details.ans summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--gold);font-size:.9rem}
+details.ans>div{padding:0 14px 12px;font-size:.92rem}
+details.ans.lock summary{color:var(--muted);cursor:not-allowed}
+textarea{font:inherit;font-size:.92rem;width:100%;min-height:92px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{border-color:var(--navy);outline:none}
+.cq{margin:18px 0}
+.cq>b{display:block;margin-bottom:6px;font-size:.95rem}
+.hint{font-size:.78rem;color:var(--muted);margin-top:4px}
+
+/* flashcards */
+.fc{perspective:1200px;margin:16px 0}
+.fc .inner{position:relative;min-height:230px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.fc.flip .inner{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid var(--line);box-shadow:var(--shadow)}
+.fc .front{background:var(--navy);color:#fff}
+:root[data-theme="dark"] .fc .front{background:#1C2B4D;color:var(--ink)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fc .front{background:#1C2B4D;color:var(--ink)}}
+.fc .front b{font-size:1.5rem;font-style:italic}
+.fc .back{background:var(--surface);transform:rotateY(180deg);font-size:1.02rem}
+.fc small{opacity:.7;font-size:.75rem;margin-top:10px}
+
+/* final */
+.big{font-size:2.6rem;font-weight:800;line-height:1}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold-bg);color:#1b1400;font-weight:800;padding:6px 14px;border-radius:99px}
+
+/* home */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+@media (max-width:620px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.steps>div>b{display:block;font-size:1rem;margin-bottom:2px}
+.steps span{font-size:.85rem;color:var(--muted)}
+.steps i{font-style:normal;font-size:1.4rem}
+.plan td:nth-child(3){font-family:var(--mono);font-size:.8rem;white-space:nowrap}
+.plan .st{font-size:.75rem;font-weight:700;white-space:nowrap}
+.st.y{color:var(--good)}.st.n{color:var(--muted)}
+.hero{background:linear-gradient(135deg,#013880 0%,#0a4fa8 100%);color:#fff;border-radius:16px;padding:24px 22px;margin-bottom:20px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(1.6rem,1.2rem + 1.8vw,2.3rem);font-weight:800;margin:4px 0 8px}
+.hero p{opacity:.92;margin:0;max-width:56ch}
+.hero .eyebrow{color:#FFC72C}
+.hero::after{content:"";position:absolute;right:-40px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:28px solid rgba(255,199,44,.18)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:.88rem;font-weight:600;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.foot{font-size:.78rem;color:var(--muted);margin-top:40px}
+ol.ref li{margin:.4em 0;font-size:.9rem}
+/* self-test (pola serviceman) */
+.quiz{scroll-margin-top:70px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow)}
+.qz-setup{display:flex;flex-direction:column;gap:14px}
+.qz-setup p{margin:0}
+.qz-lbl{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;font-size:.88rem;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
+.qz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.qz-top .qz-lbl{margin:0}
+.qz-prog{height:6px;background:var(--sunk);border-radius:99px;overflow:hidden}
+.qz-prog i{display:block;height:100%;background:var(--navy);width:0;transition:width .3s}
+.qz-q{font-size:1.18rem;font-weight:700;margin:0;line-height:1.4}
+.qz-opts{display:flex;flex-direction:column;gap:8px}
+.qz-opts button{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;font-size:.95rem;line-height:1.45}
+.qz-opts button .k{font-family:var(--mono);font-size:.8rem;color:var(--muted);flex:none;padding-top:2px}
+.qz-opts button:hover:not(:disabled){border-color:var(--navy)}
+.qz-opts button:disabled{cursor:default}
+.qz-opts button.right{border-color:var(--good);background:var(--good-soft)}
+.qz-opts button.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.qz-exp{border-radius:10px;padding:12px 14px;font-size:.93rem}
+.qz-exp.ok{background:var(--good-soft)}.qz-exp.no{background:var(--bad-soft)}
+.qz-exp b{display:block;margin-bottom:2px}
+.qz-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.res-big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.res-big .pct{font-weight:800;font-size:3.4rem;line-height:1}
+.lo-bars{display:flex;flex-direction:column;gap:8px}
+.lo-row{display:grid;grid-template-columns:minmax(0,1fr) 110px 44px;gap:10px;align-items:center;font-size:.86rem}
+@media (max-width:520px){.lo-row{grid-template-columns:minmax(0,1fr) 70px 40px}}
+.lo-row .b{height:8px;background:var(--sunk);border-radius:99px;overflow:hidden}
+.lo-row .b i{display:block;height:100%}
+.lo-row .v{font-family:var(--mono);font-size:.78rem;text-align:right}
+.review{display:flex;flex-direction:column;gap:8px}
+.review details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.review summary{cursor:pointer;font-size:.92rem}
+.review .mk{font-family:var(--mono);font-weight:700;margin-right:6px}
+.review .mk.ok{color:var(--good)}.review .mk.no{color:var(--bad)}
+.review p{font-size:.88rem;margin:6px 0 0}
+.muted{color:var(--muted)}
+/* umpan balik studi kasus */
+.btn.sm{padding:7px 12px;font-size:.84rem}
+.fbk{margin-top:8px}
+.fbres{margin-top:10px}
+.gbox{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 16px}
+.ghead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.meter{display:flex;gap:4px}
+.meter i{width:22px;height:10px;border-radius:3px;background:var(--sunk)}
+.meter i.on{background:var(--navy)}
+.glv{font-weight:800}
+.gnote{font-size:.72rem;color:var(--muted);margin-left:auto}
+.crit{list-style:none;padding:0;margin:6px 0;display:grid;gap:5px}
+.crit li{font-size:.86rem;display:flex;gap:8px;align-items:flex-start}
+.crit li .m{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:800;margin-top:2px}
+.crit li.y .m{background:var(--good);color:#fff}
+.crit li.n .m{background:var(--sunk);color:var(--muted);border:1.5px dashed var(--muted)}
+.crit li.n span.h{color:var(--muted)}
+.gwarn{font-size:.84rem;background:var(--gold-soft);border-radius:8px;padding:8px 10px;margin-top:8px}
+.selfc{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.selfc label{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;margin:6px 0;cursor:pointer}
+.selfc input{width:18px;height:18px;accent-color:var(--navy);flex:none;margin-top:2px}
+.stale{font-size:.8rem;color:var(--gold);font-weight:700;margin-top:6px}
+.csum{font-family:var(--mono);font-size:.75rem;font-weight:500;background:var(--sunk);color:var(--muted);padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
+
+/* widget topik 3 */
+.mlbl{display:grid;gap:4px;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+.mlbl input,.mlbl textarea{font:inherit;font-size:.9rem;font-weight:400;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.mlbl textarea{min-height:70px}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:620px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.mmap{margin-top:12px;background:var(--sunk);border-radius:12px;padding:14px}
+.mtitle{font-weight:800;margin-bottom:8px}
+.mflow{display:flex;align-items:stretch;gap:6px}
+@media (max-width:700px){.mflow{flex-direction:column}.marrow{transform:rotate(90deg);align-self:center}}
+.mnode{flex:1;min-width:0;background:var(--surface);border:1.5px dashed var(--line);border-radius:10px;padding:10px;font-size:.82rem;display:flex;flex-direction:column;gap:4px}
+.mnode.on{border-style:solid;border-color:var(--navy)}
+.mnode b{font-size:.78rem;color:var(--navy)}
+.mnode span{color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.mnode.on span{color:var(--ink)}
+.marrow{align-self:center;color:var(--muted);font-weight:800}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;font-size:.85rem;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
+.chain{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.cnode{padding:12px 14px;border-radius:10px;background:var(--navy-soft);border:1.5px solid var(--navy);font-weight:700;font-size:.9rem;color:var(--navy)}
+.cnode.cut{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);text-decoration:line-through;opacity:.75}
+.cnode.new{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
+.carrow{color:var(--muted);font-weight:800}
+.bmc{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-areas:"kp kp ka ka vp vp cr cr cs cs" "kp kp kr kr vp vp ch ch cs cs" "co co co co co rs rs rs rs rs";gap:6px}
+.bmc label{display:flex;flex-direction:column;gap:4px;background:var(--sunk);border-radius:10px;padding:8px}
+.bmc label span{font-size:.72rem;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.03em}
+.bmc textarea{min-height:92px;font-size:.84rem;padding:7px 8px;flex:1}
+.b-kp{grid-area:kp}.b-ka{grid-area:ka}.b-kr{grid-area:kr}.b-vp{grid-area:vp}.b-cr{grid-area:cr}.b-ch{grid-area:ch}.b-cs{grid-area:cs}.b-co{grid-area:co}.b-rs{grid-area:rs}
+.b-vp{background:var(--gold-soft)!important}
+.bmc textarea::placeholder,.mlbl textarea::placeholder,.mlbl input::placeholder{font-style:italic;opacity:.55}
+@media (max-width:760px){.bmc{grid-template-columns:minmax(0,1fr);grid-template-areas:"vp" "cs" "cr" "ch" "kp" "ka" "kr" "co" "rs"}}
+.calc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.calc3{grid-template-columns:minmax(0,1fr)}}
+.calc3 fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 10px 10px;margin:0;display:grid;gap:6px}
+.calc3 legend{font-size:.78rem;font-weight:800;color:var(--navy);padding:0 4px}
+.calc3 label{display:grid;gap:2px;font-size:.75rem;font-weight:600;color:var(--muted)}
+.calc3 input{font:inherit;font-size:.88rem;padding:6px 8px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.rvbar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-bottom:10px;background:var(--surface)}
+.rvbar i{display:block;min-width:0}
+.rvrow{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:8px;align-items:center;font-size:.88rem;padding:3px 0}
+.rvrow span i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.rvrow .hint{text-align:right}
+.rvrow.tot{border-top:1px solid var(--line);margin-top:4px;padding-top:6px;font-weight:800}
+.ukc{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;margin:5px 0;cursor:pointer}
+.ukc input{width:18px;height:18px;accent-color:var(--navy);flex:none;margin-top:2px}
+
+/* logo ITS & tombol beranda */
+.top .logo{display:flex;align-items:center;flex:none;line-height:0}
+.top .logo img{height:44px;width:auto;display:block}
+.top .logo .mk{display:none}
+@media (max-width:640px){.top .logo .full{display:none}.top .logo .mk{display:block;height:34px}}
+.homebtn{flex:none;display:inline-flex;align-items:center;gap:6px;background:#FFC72C;color:#013880;font-weight:800;font-size:.82rem;line-height:1;text-decoration:none;padding:9px 13px;border-radius:9px;box-shadow:0 0 0 2px rgba(255,255,255,.28);white-space:nowrap}
+.homebtn:hover{background:#FFD65C}
+.homebtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (max-width:560px){.homebtn .t{display:none}.homebtn{padding:9px 11px;font-size:.95rem}}
+
+/* ===== widget bersama ===== */
+.fig2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0;background:var(--surface);font-size:.86rem}
+.fig2 div{padding:8px 12px;border-bottom:1px solid var(--line)}
+.fig2 .h{font-weight:800;background:var(--navy);color:var(--navy-ink);font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+.fig2 div:nth-child(odd){border-right:1px solid var(--line)}
+.fig2 div:nth-last-child(-n+2){border-bottom:0}
+/* hierarchy of aims */
+.aims{display:grid;gap:10px}
+.aims .lt{background:var(--navy);color:var(--navy-ink);border-radius:10px;padding:10px 14px;font-weight:700;font-size:.9rem;text-align:center}
+.aims .divs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:620px){.aims .divs{grid-template-columns:minmax(0,1fr)}}
+.aims .dv{background:var(--sunk);border-radius:10px;padding:10px 12px;font-size:.82rem;display:grid;gap:6px}
+.aims .dv b{color:var(--navy);font-size:.85rem}
+.aims label{display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:center;gap:6px;font-weight:600;color:var(--muted);font-size:.76rem}
+.aims label input{grid-column:1/-1;width:100%;accent-color:var(--navy)}
+.aims label output{font-family:var(--mono);color:var(--ink);text-align:right;grid-row:1;grid-column:2}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;font-size:.92rem}
+.verdict.ok{background:var(--good-soft);color:var(--good)}
+.verdict.no{background:var(--bad-soft);color:var(--bad)}
+.verdict.mid{background:var(--gold-soft);color:var(--gold)}
+/* objective doctor */
+.odx{display:grid;gap:6px;margin-top:10px}
+.odx div{display:flex;gap:8px;align-items:flex-start;font-size:.88rem}
+.odx .m{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800;margin-top:1px}
+.odx .y .m{background:var(--good);color:#fff}
+.odx .n .m{background:var(--bad-soft);color:var(--bad);border:1.5px solid var(--bad)}
+.odx .s .m{background:var(--sunk);color:var(--muted);border:1.5px dashed var(--muted)}
+.ex-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+/* org chart doctor */
+.orgt{width:100%;border-collapse:collapse;font-size:.86rem}
+.orgt td{padding:4px;border-bottom:1px dashed var(--line);vertical-align:middle}
+.orgt td:first-child{width:38px;font-family:var(--mono);font-weight:700;color:var(--muted);text-align:center}
+.orgt td:nth-child(3){width:96px}
+.orgt td:last-child{width:34px;text-align:center}
+.orgt input{font:inherit;font-size:.86rem;width:100%;padding:6px 8px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.orgt .del{background:none;border:0;color:var(--muted);font-size:1rem;padding:2px 6px;border-radius:6px}
+.orgt .del:hover{background:var(--bad-soft);color:var(--bad)}
+.tree{margin-top:12px;background:var(--sunk);border-radius:12px;padding:14px;overflow-x:auto}
+.tree ul{list-style:none;margin:0;padding-left:22px;position:relative}
+.tree>ul{padding-left:0}
+.tree li{position:relative;padding:4px 0 4px 14px}
+.tree>ul>li{padding-left:0}
+.tree ul ul li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid var(--line)}
+.tree ul ul li:last-child::before{bottom:auto;height:18px}
+.tree ul ul li::after{content:"";position:absolute;left:0;top:18px;width:12px;border-top:2px solid var(--line)}
+.onode{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:9px;padding:5px 10px;font-size:.84rem;font-weight:600;white-space:nowrap}
+.onode .no{font-family:var(--mono);font-size:.72rem;background:var(--navy);color:var(--navy-ink);border-radius:5px;padding:1px 6px}
+.onode.fn{border-color:var(--gold)}
+.onode.dv{border-color:var(--good)}
+.onode.top{border-color:var(--navy)}
+.onode.warn{border-color:var(--bad);background:var(--bad-soft)}
+.olegend{display:flex;gap:12px;flex-wrap:wrap;font-size:.75rem;color:var(--muted);margin-top:8px}
+.olegend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:2px solid;margin-right:4px;vertical-align:-2px}
+.issues{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.issues li{font-size:.87rem;padding:8px 10px;border-radius:9px;display:flex;gap:8px;align-items:flex-start}
+.issues li.bad{background:var(--bad-soft)}
+.issues li.ok{background:var(--good-soft)}
+.issues li.info{background:var(--gold-soft)}
+.issues li b.g{font-family:var(--mono);font-size:.72rem;flex:none;padding:2px 6px;border-radius:5px;background:var(--surface);margin-top:1px}
+/* location scoring */
+.locg{width:100%;border-collapse:collapse;font-size:.84rem}
+.locg th,.locg td{padding:6px;border-bottom:1px solid var(--line);text-align:center}
+.locg th{background:var(--sunk);font-size:.75rem}
+.locg td:first-child,.locg th:first-child{text-align:left;font-weight:600}
+.locg input{font:inherit;width:100%;max-width:120px;padding:5px 6px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
+.locg select{font:inherit;font-size:.84rem;padding:5px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.locg thead input{font-weight:700;max-width:none}
+.lbars{display:grid;gap:8px;margin-top:12px}
+.lbar{display:grid;grid-template-columns:140px minmax(0,1fr) 54px;gap:8px;align-items:center;font-size:.86rem}
+@media (max-width:520px){.lbar{grid-template-columns:90px minmax(0,1fr) 46px}}
+.lbar .b{height:14px;background:var(--sunk);border-radius:7px;overflow:hidden}
+.lbar .b i{display:block;height:100%;background:var(--navy);border-radius:7px;transition:width .3s}
+.lbar.win .b i{background:var(--good)}
+.lbar span:last-child{font-family:var(--mono);text-align:right}
+/* perceptual map */
+.pmap svg{width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.pm-ax{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+@media (max-width:620px){.pm-ax{grid-template-columns:minmax(0,1fr)}}
+.pm-ax label{display:grid;gap:3px;font-size:.75rem;font-weight:700;color:var(--muted)}
+.pm-ax input{font:inherit;font-size:.86rem;font-weight:400;padding:6px 8px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.pm-rows{display:grid;gap:6px;margin-top:10px}
+.pm-row{display:grid;grid-template-columns:22px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 28px;gap:8px;align-items:center;font-size:.8rem}
+@media (max-width:620px){.pm-row{grid-template-columns:22px minmax(0,1fr) 28px;}.pm-row .rg{grid-column:2/3}}
+.pm-row input[type=text]{font:inherit;font-size:.85rem;padding:5px 8px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.pm-row input[type=radio]{accent-color:var(--gold);width:18px;height:18px}
+.pm-row .rg{display:grid;grid-template-columns:20px minmax(0,1fr) 22px;gap:4px;align-items:center;color:var(--muted);font-weight:700}
+.pm-row .rg input{width:100%;accent-color:var(--navy)}
+.pm-row .rg output{font-family:var(--mono);color:var(--ink)}
+.pm-head{font-size:.72rem;color:var(--muted);font-weight:700}
+.legal{font-size:.78rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.stp{display:flex;gap:6px;align-items:stretch;margin:12px 0}
+@media (max-width:620px){.stp{flex-direction:column}}
+.stp div{flex:1;border-radius:10px;padding:10px 12px;font-size:.84rem;background:var(--navy-soft);border:1.5px solid var(--navy)}
+.stp div b{display:block;color:var(--navy);font-size:.9rem}
+.stp .ar{flex:none;align-self:center;border:0;background:none;padding:0;color:var(--muted);font-weight:800}
+.order{display:grid;gap:6px;margin-top:6px}
+.order button{text-align:left}
+.tbl-sm td,.tbl-sm th{font-size:.83rem}
+
+/* ===== widget Bab 8 ===== */
+.calc-in{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0 12px}
+.calc-in label{display:grid;gap:3px;font-size:.74rem;font-weight:700;color:var(--muted)}
+.calc-in input{font:inherit;font-size:.9rem;font-weight:500;padding:6px 8px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%;font-family:var(--mono)}
+.calc-in input:focus{border-color:var(--navy);outline:none}
+.calc-in .wide{grid-column:1/-1}
+.calc-in .rng{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:6px;align-items:center}
+.calc-in .rng input[type=range]{accent-color:var(--navy);padding:0;border:0;background:none}
+.calc-in .rng output{font-family:var(--mono);font-size:.85rem;color:var(--ink);text-align:right}
+.unit-note{font-size:.76rem;color:var(--muted);margin:-4px 0 8px}
+.ftab{width:100%;border-collapse:collapse;font-size:.8rem;font-family:var(--mono);min-width:640px}
+.ftab th,.ftab td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.ftab th{background:var(--sunk);font-family:var(--f);font-size:.72rem}
+.ftab td:first-child,.ftab th:first-child{text-align:left;font-family:var(--f);font-weight:600;position:sticky;left:0;background:var(--surface)}
+.ftab th:first-child{background:var(--sunk)}
+.ftab tr.key td{font-weight:800;color:var(--navy)}
+.ftab td.best{background:var(--good-soft);color:var(--good);font-weight:800}
+.ftab .grp th{background:var(--navy);color:var(--navy-ink);text-align:center}
+.ftab .grp th:first-child{background:var(--navy)}
+.ftab td.neg{color:var(--bad)}
+.ftab.narrow{min-width:0}
+.chartbox svg{width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.kpi{background:var(--sunk);border-radius:10px;padding:10px 12px}
+.kpi small{display:block;font-size:.72rem;color:var(--muted);font-weight:700}
+.kpi b{font-family:var(--mono);font-size:1.05rem}
+.kpi.warn{background:var(--bad-soft)}
+.kpi.ok{background:var(--good-soft)}
+.kpi span{display:block;font-size:.72rem;color:var(--muted)}
+.ordw{display:grid;gap:6px}
+.ordw button{text-align:left;font:inherit;font-size:.88rem;padding:9px 12px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.ordw button .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-family:var(--mono);font-size:.75rem;font-weight:700}
+.ordw button.done{border-color:var(--good);background:var(--good-soft)}
+.ordw button.done .n{background:var(--good);color:#fff}
+.ordw button.shake{border-color:var(--bad);background:var(--bad-soft)}
+.formula{font-family:var(--mono);font-size:.86rem;background:var(--sunk);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.vbars{display:grid;gap:8px;margin-top:12px}
+.vbar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,120px);gap:8px;align-items:center;font-size:.84rem}
+@media (max-width:560px){.vbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.vbar .b{grid-column:1/-1;grid-row:2}}
+.vbar .b{height:14px;background:var(--sunk);border-radius:7px;overflow:hidden;position:relative}
+.vbar .b i{display:block;height:100%;background:var(--navy);border-radius:7px}
+.vbar.neg .b i{background:var(--bad)}
+.vbar.avg .b i{background:var(--gold-bg)}
+.vbar span:last-child{font-family:var(--mono);text-align:right}
+
+/* ===== diagram & peta konsep ===== */
+.dgm{margin:14px 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.dgm svg text{user-select:none}
+.dgm [data-k]:focus-visible rect,.dgm [data-k]:focus-visible path{stroke:#FFC72C!important;stroke-width:3!important}
+.dgm-cap{font-size:.76rem;color:var(--muted);margin:8px 0 0}
+.dgm-info{background:var(--sunk);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:.88rem}
+.dgm-info p{margin:4px 0 0}
+.dgm-info .tag{margin-left:6px}
+.dgm-scroll{overflow-x:auto;margin-top:8px}
+.dgm-scroll svg{min-width:520px}
+.dgm-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:620px){.dgm-two{grid-template-columns:minmax(0,1fr)}}
+.dgm-sl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem;font-weight:600;margin-top:8px}
+.dgm-sl input{flex:1;min-width:140px;accent-color:var(--navy)}
+.pol{display:grid;gap:4px}
+.pol-row{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.4fr);gap:10px;align-items:center;margin-left:calc(var(--lv)*18px)}
+@media (max-width:620px){.pol-row{grid-template-columns:minmax(0,1fr);margin-left:0}.pol-arrow{display:none}}
+.pol-obj{background:var(--navy-soft);border:1.5px solid var(--navy);border-radius:10px;padding:8px 12px;font-size:.86rem}
+.pol-obj small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.pol-arrow{font-size:.72rem;color:var(--muted);font-weight:700;white-space:nowrap}
+.pol-pols{display:grid;gap:4px}
+.pol-pols span{background:var(--gold-soft);border-radius:8px;padding:6px 10px;font-size:.82rem}
+.pol-down{font-size:.72rem;color:var(--muted);font-weight:700;text-align:center;padding:2px 0}
+.cmap{display:grid;gap:10px;margin:12px 0}
+.cmap-core{background:var(--navy);color:var(--navy-ink);border-radius:14px;padding:14px 16px;text-align:center;font-weight:800;font-size:1.02rem}
+.cmap-core small{display:block;font-weight:500;opacity:.85;font-size:.82rem;margin-top:2px}
+.cmap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.cmap-node{background:var(--surface);border:1.5px solid var(--line);border-top:4px solid var(--navy);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit;display:block}
+.cmap-node:hover{border-color:var(--navy)}
+.cmap-node b{display:block;font-size:.9rem}
+.cmap-node small{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.cmap-node .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.cmap-node .chips span{font-size:.72rem;background:var(--sunk);border-radius:99px;padding:2px 8px}
+.kc-filter{font:inherit;width:100%;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);margin:6px 0 10px}
+.kc{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.kc summary{cursor:pointer;padding:11px 14px;font-weight:700;display:flex;gap:10px;align-items:baseline;list-style:none}
+.kc summary::-webkit-details-marker{display:none}
+.kc summary::before{content:"▸";color:var(--muted);transition:transform .2s}
+.kc[open] summary::before{transform:rotate(90deg)}
+.kc summary small{margin-left:auto;font-family:var(--mono);font-size:.7rem;color:var(--muted);font-weight:500;white-space:nowrap}
+.kc .kb{padding:0 14px 12px 32px;font-size:.9rem}
+.kc .kb p{margin:0 0 6px}
+.kc .kb .why{color:var(--muted)}
+/* rasio */
+.rtab td,.rtab th{font-size:.82rem;vertical-align:top}
+.rtab td:nth-child(2){font-family:var(--mono);font-size:.78rem;white-space:nowrap}
+.rtab tr[hidden]{display:none}
+.rcat{display:inline-block;font-size:.66rem;font-weight:800;color:#fff;border-radius:5px;padding:1px 6px;margin-right:4px;vertical-align:1px}
+.rres td input{font:inherit;font-family:var(--mono);font-size:.8rem;width:70px;padding:3px 5px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:right}
+.rres td.up{color:var(--good)} .rres td.down{color:var(--bad)}
+.rres td.flag{font-family:var(--f);font-size:.75rem;white-space:normal;min-width:150px;text-align:left}
+.dup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch;margin-top:10px}
+@media (max-width:620px){.dup{grid-template-columns:minmax(0,1fr)}}
+.dup div{background:var(--sunk);border-radius:10px;padding:10px 12px;font-size:.84rem}
+.dup b{display:block;font-family:var(--mono);font-size:1.15rem}
+.dup-res{margin-top:10px;background:var(--navy);color:var(--navy-ink);border-radius:10px;padding:12px 14px;font-weight:700;text-align:center}
+.dup-res b{font-family:var(--mono);font-size:1.3rem}
+.ftab input.ri{font:inherit;font-family:var(--mono);font-size:.8rem;width:110px;padding:4px 6px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:right}
+#raScale{font:inherit;padding:4px 8px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+/* ===== widget Bab 9 ===== */
+.m91q{display:grid;gap:6px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.m91q b{font-size:.9rem;font-weight:600}
+.m91q .seg{margin:0}
+#m91Var{margin-top:10px}
+.ftab input.vn{font:inherit;font-size:.82rem;width:100%;min-width:230px;padding:4px 6px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.ftab select{font:inherit;font-size:.78rem;padding:3px 4px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+#varTab td.vv{font-size:.78rem;line-height:1.3}
+#varTab td.vs{font-family:var(--f);font-size:.76rem;white-space:normal;min-width:150px;text-align:left;line-height:1.35}
+#varTab tr.neg-row td{background:var(--bad-soft)}
+#varTab tr.neg-row td:first-child{background:var(--bad-soft)}
+#varTab input.ri{width:84px}
+.bsc-org{font:inherit;font-weight:400;font-size:.88rem;padding:6px 9px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-width:240px;max-width:100%}
+.bsct{min-width:620px}
+.bsct td{vertical-align:top;white-space:normal;text-align:left;font-family:var(--f);padding:5px 6px;border-bottom:1px solid var(--line)}
+.bsct th{text-align:left;font-size:.74rem;background:var(--sunk);padding:6px}
+.bsct td:first-child{width:120px;font-size:.78rem}
+.bsct textarea,.bsct input{font:inherit;font-size:.8rem;width:100%;padding:5px 7px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.bsct textarea{min-width:220px;min-height:44px}
+.bsct input{min-width:90px}
+.brd-cb{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;margin:4px 0 8px}
+.brd-cb label{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;background:var(--sunk);border-radius:8px;padding:7px 10px;cursor:pointer}
+.brd-cb input{accent-color:var(--navy);width:17px;height:17px;flex:none;margin-top:2px}
+.ctg-row{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;display:grid;gap:6px;background:var(--bg)}
+.ctg-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ctg-hd .seg{margin:0}
+.ctg-hd .seg button{padding:4px 10px;font-size:.78rem}
+.ctg-row label{display:grid;gap:3px;font-size:.74rem;font-weight:700;color:var(--muted)}
+.ctg-row textarea{font:inherit;font-size:.86rem;font-weight:400;padding:6px 8px;border-radius:7px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);resize:vertical;min-height:40px}
+.g17r{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-size:.86rem}
+.g17r .n{font-family:var(--mono);font-size:.74rem;color:var(--muted);font-weight:700}
+.g17r .sc{display:flex;gap:3px}
+.g17r .sc button{width:28px;height:28px;border-radius:7px;border:1.5px solid var(--line);background:var(--surface);font-size:.78rem;font-weight:700;padding:0}
+.g17r .sc button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
+@media (max-width:560px){.g17r{grid-template-columns:22px minmax(0,1fr)}.g17r .sc{grid-column:2}}
+
+/* ===== tambahan (warisan template) ===== */
+.g17r.eth{grid-template-columns:70px minmax(0,1fr) auto}
+.g17r.eth .n{font-size:.68rem;text-transform:uppercase;letter-spacing:.02em}
+.g17r.eth .sc button{font-size:.72rem}
+@media (max-width:560px){.g17r.eth{grid-template-columns:minmax(0,1fr)}.g17r.eth .sc{grid-column:1;flex-wrap:wrap}}
+#romTab select{font:inherit;font-size:.8rem;padding:3px 4px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+#romTab tr.sum td{font-weight:800}
+/* ---- Bab 11 ---- */
+.flow5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0}
+.flow5 a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px;position:relative}
+.flow5 a:hover{border-color:var(--navy)}
+.flow5 small{font-family:var(--mono);font-weight:800;color:var(--gold)}
+.flow5 b{display:block;font-size:.9rem;margin:2px 0}
+.flow5 span{display:block;font-size:.78rem;line-height:1.4;color:var(--muted)}
+.motif4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.motif4.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.motif4>div{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px}
+.motif4 small{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--navy-ink);font-weight:800;font-size:.78rem;margin-bottom:4px}
+.motif4 b{display:block;margin-bottom:3px}
+.motif4 span{display:block;font-size:.86rem}
+.motif4 em{display:block;font-size:.78rem;color:var(--muted);margin-top:6px}
+.vchain{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:8px 0}
+.vchain span{background:var(--sunk);border-radius:8px;padding:7px;font-size:.76rem;text-align:center}
+.vchain b{display:block;font-size:.8rem;color:var(--navy)}
+[data-theme="dark"] .vchain b{color:var(--gold)}
+.cage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.cage>div{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.cage b{display:block;font-size:1.6rem;color:var(--gold);line-height:1}
+.cage span{display:block;font-weight:700;font-size:.88rem}
+.cage small{display:block;color:var(--muted);font-size:.76rem;line-height:1.4}
+.dia-grid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:14px;align-items:start}
+.dia-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.dia-row small{display:block;font-size:.76rem;color:var(--muted)}
+.dia-row .sc{display:flex;gap:3px}
+.dia-row .sc button{width:30px;height:30px;border-radius:7px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;padding:0;color:var(--ink)}
+.dia-row .sc button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
+.dia-row input{grid-column:1/-1;min-width:0;width:100%}
+.dia-chart svg{width:100%;height:auto;display:block}
+.gs-out{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:start}
+.gs-out svg{width:100%;height:auto;display:block}
+.emq{margin:8px 0}
+.emq b{display:block;font-size:.86rem;margin-bottom:4px}
+.em-bars{margin-top:12px;display:grid;gap:6px}
+.emb{display:grid;grid-template-columns:200px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:.86rem}
+.emb i{height:12px;background:var(--sunk);border-radius:6px;overflow:hidden;display:block}
+.emb em{display:block;height:100%;background:var(--line)}
+.emb.top em{background:var(--navy)}
+.emb.top span{font-weight:800}
+.emb b{font-family:var(--mono);text-align:right}
+@media (max-width:760px){.flow5{grid-template-columns:repeat(2,minmax(0,1fr))}.vchain{grid-template-columns:repeat(3,minmax(0,1fr))}.motif4.three{grid-template-columns:1fr}.dia-grid,.gs-out{grid-template-columns:1fr}.dia-chart{max-width:260px;margin:0 auto}.gs-out>div:first-child{max-width:300px}}
+@media (max-width:560px){.motif4,.cage{grid-template-columns:repeat(2,minmax(0,1fr))}.motif4{grid-template-columns:1fr}.emb{grid-template-columns:120px minmax(0,1fr) 34px;font-size:.8rem}.dia-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <button class="iconbtn menubtn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
+  <a class="logo" href="../" aria-label="Beranda mata kuliah Manajemen Strategi, ITS"><img class="full" src="../assets/its-logo-white.png" alt="Institut Teknologi Sepuluh Nopember" width="77" height="44"><img class="mk" src="../assets/its-mark-white.png" alt="ITS" width="23" height="34"></a>
+  <div class="brand"><b>Bab 11 · Strategi di Lingkungan Global</b><small>Manajemen Strategi · Magister Manajemen ITS</small></div>
+  <div class="prog" title="Kemajuan belajar"><span class="lbl" id="progLbl">0%</span><span class="bar"><i id="progBar"></i></span></div>
+  <a class="homebtn" href="../" title="Kembali ke beranda mata kuliah"><span aria-hidden="true">⌂</span><span class="t">Beranda</span></a>
+  <button class="iconbtn" id="themeBtn" aria-label="Ganti tema terang/gelap">◐</button>
+</header>
+
+<div class="shell">
+<nav class="side" id="side" aria-label="Navigasi materi"></nav>
+<main id="main">
+
+<!-- ================= HOME ================= -->
+<section class="view" data-view="home">
+  <div class="hero">
+    <div class="eyebrow">Bab 11 · Belajar Mandiri</div>
+    <h1>Strategi di Lingkungan Global</h1>
+    <p>Hambatan perdagangan dan investasi yang turun selama setengah abad telah menyatukan pasar nasional menjadi pasar global, dan kini arus balik proteksionisme mengubahnya lagi. Bab ini membahas <b>mengapa perusahaan go global</b>, bagaimana menyeimbangkan <b>tekanan pengurangan biaya dan tekanan responsivitas lokal</b>, memilih di antara <b>empat strategi global</b>, menentukan <b>mode masuk</b> ke pasar luar negeri, dan mengelola <b>aliansi strategis global</b>.</p>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Capaian pembelajaran bab ini</h3>
+    <p style="margin:0 0 6px">Setelah menyelesaikan aplikasi ini, Anda mampu:</p>
+    <ol style="margin:0;padding-left:1.2em;font-size:.93rem">
+      <li>Memahami proses globalisasi dan dampaknya pada strategi perusahaan, termasuk Porter's diamond (LO 8.1).</li>
+      <li>Menjelaskan motif ekspansi internasional (LO 8.2).</li>
+      <li>Membandingkan empat strategi bersaing di pasar global berdasarkan tekanan biaya dan responsivitas lokal (LO 8.3).</li>
+      <li>Menilai kelebihan dan kekurangan mode masuk pasar luar negeri serta aliansi strategis global (LO 8.4).</li>
+    </ol>
+    <p class="hint" style="margin:8px 0 0">Nomor LO mengikuti Bab 8 buku Jones, Schilling &amp; Hill (2019), yang menjadi sumber Bab 11 mata kuliah ini.</p>
+  </div>
+
+  <h3>Cara memakai aplikasi ini</h3>
+  <p>Aplikasi ini <b>bukan pengganti buku</b>. Setiap unit mengikuti tiga langkah:</p>
+  <div class="steps">
+    <div><i>📖</i><b>1. Baca</b><span>Buka bagian Bab 8 buku Jones, Schilling &amp; Hill yang ditunjuk, dengan pertanyaan pemandu sebagai fokus.</span></div>
+    <div><i>✅</i><b>2. Cek</b><span>Centang "sudah membaca" untuk membuka soal. Soal berlabel <span style="font-weight:700">Cek Bacaan</span> hanya bisa dijawab dari buku.</span></div>
+    <div><i>🧭</i><b>3. Terapkan</b><span>Gunakan penilai diamond, pemilih strategi global, penasihat mode masuk, dan perancang aliansi, lalu kerjakan studi kasus.</span></div>
+  </div>
+  <p class="hint">Kemajuan dan isian Anda tersimpan otomatis di peramban ini (bukan di server). Menu <b>Catatan &amp; Referensi</b> memungkinkan Anda menyalin atau mengunduh semuanya.</p>
+
+  <h3>Rencana belajar (± 6 jam)</h3>
+  <div class="tw"><table class="plan">
+    <thead><tr><th>#</th><th>Unit</th><th>Bacaan</th><th>Status</th></tr></thead>
+    <tbody id="planBody"></tbody>
+  </table></div>
+  <p class="hint">Bacaan utama: Jones, G. R., Schilling, M. A., &amp; Hill, C. W. L. (2019/2020). <em>Strategic Management: Theory &amp; Cases, An Integrated Approach</em> (13th ed.). Cengage Learning. Bab 8: <em>Strategy in the Global Environment</em>, hlm. 236–273. Dilengkapi artikel <em>Harvard Business Review</em> (Porter, 1990; Levitt, 1983; Ghemawat, 2001, 2007; Bartlett &amp; Ghoshal, 1986; Hamel, Doz &amp; Prahalad, 1989; Ahrendts, 2013) dan data terbaru dari slide kuliah.</p>
+
+  <div class="co idn"><b class="t">🇮🇩 Kasus di bab ini.</b> Kasus pembuka <b>One Ford</b> dan kasus penutup <b>globalisasi Starbucks</b> dari buku, ditambah tiga kasus Indonesia: <b>platform DNGA Toyota–Daihatsu</b> yang menjadikan Indonesia basis ekspor, <b>Indomie</b> yang masuk lebih dari 100 negara lewat ekspor, lisensi, joint venture, dan akuisisi, serta <b>Porter's diamond untuk nikel dan baterai kendaraan listrik</b>.</div>
+
+  <h3>🔥 Pemanasan: seberapa global hidup Anda? (5 menit)</h3>
+  <div class="card">
+    <p>Tuliskan tiga produk atau jasa yang Anda pakai pagi ini. Untuk masing-masing, tebak: di mana dirancang, di mana diproduksi, dan siapa pemiliknya?</p>
+    <div class="cq"><b>Tiga produk dan tebakan Anda</b><textarea data-note="warm_products" placeholder="1. … — dirancang di …, diproduksi di …, dimiliki …"></textarea></div>
+    <div class="cq"><b>Produk mana yang tampak lokal tetapi rantai nilainya global? Mana yang tampak global tetapi diproduksi di Indonesia?</b><textarea data-note="warm_reflect" placeholder="Contoh: Avanza tampak merek Jepang, tetapi …"></textarea></div>
+  </div>
+  <div class="pager"><a class="btn ghost" href="#konsep">🧭 Lihat peta konsep</a><a class="btn" href="#u1">Mulai Unit 1 →</a></div>
+</section>
+
+<!-- ================= KONSEP INTI ================= -->
+<section class="view" data-view="konsep">
+  <div class="eyebrow">Peta Konsep</div>
+  <h2>Konsep Inti Bab 11</h2>
+  <p class="lead">Gunakan halaman ini sebagai peta sebelum masuk ke unit, dan sebagai ringkasan untuk mengulang. Diagram digambar ulang dan diadaptasi dari buku; rujukan gambar tercantum di setiap diagram.</p>
+
+  <h3>Alur keputusan strategi global</h3>
+  <div class="flow5">
+    <a href="#u1"><small>1</small><b>Pahami lingkungan</b><span>Globalisasi produksi &amp; pasar; diamond negara asal dan tujuan</span></a>
+    <a href="#u2"><small>2</small><b>Tentukan motif</b><span>Pasar, skala, lokasi, kompetensi anak perusahaan</span></a>
+    <a href="#u3"><small>3</small><b>Nilai dua tekanan</b><span>Pengurangan biaya vs responsivitas lokal</span></a>
+    <a href="#u4"><small>4</small><b>Pilih strategi</b><span>Global, lokal, transnasional, internasional, dan antisipasi perubahan</span></a>
+    <a href="#u5"><small>5</small><b>Pilih mode masuk</b><span>Ekspor sampai anak perusahaan; atau aliansi strategis</span></a>
+  </div>
+  <p class="hint">Pesan kunci: tidak ada strategi global yang terbaik secara universal. Kesesuaiannya ditentukan posisi perusahaan pada dua tekanan, sifat kompetensi khasnya, dan dinamika pesaing.</p>
+
+  <h3>Porter's diamond</h3>
+  <div class="dgm" data-dgm="diamond4"></div>
+
+  <h3>Empat strategi global</h3>
+  <div class="dgm" data-dgm="strat4"></div>
+
+  <h3>Lima mode masuk</h3>
+  <div class="dgm" data-dgm="modes"></div>
+
+  <h3>Konsep kunci</h3>
+  <input class="kc-filter" type="search" placeholder="Cari konsep, mis. 'lisensi' atau 'transnational'…" data-kcf aria-label="Cari konsep">
+  <div data-kclist>
+    <details class="kc"><summary>Globalisasi produksi dan pasar <small>hlm. 239</small></summary><div class="kb"><p>Produksi: menyebar aktivitas ke lokasi dengan biaya dan mutu faktor terbaik. Pasar: pasar nasional melebur menjadi satu pasar global untuk produk dasar yang sama.</p><p class="why"><a href="#u1">Unit 1 →</a></p></div></details>
+    <details class="kc"><summary>Porter's diamond <small>hlm. 242–244 · Fig 8.1</small></summary><div class="kb"><p>Kondisi faktor, kondisi permintaan, industri terkait dan pendukung, serta strategi, struktur, dan rivalitas. Sistem yang saling memperkuat.</p><p class="why"><a href="#u1">Unit 1 →</a></p></div></details>
+    <details class="kc"><summary>Perusahaan multinasional <small>hlm. 245</small></summary><div class="kb"><p>Perusahaan yang berbisnis di dua atau lebih pasar nasional.</p><p class="why"><a href="#u2">Unit 2 →</a></p></div></details>
+    <details class="kc"><summary>Location economies <small>hlm. 246–247</small></summary><div class="kb"><p>Manfaat ekonomi dari menjalankan aktivitas penciptaan nilai di lokasi optimal untuk aktivitas itu, dengan memperhitungkan biaya transportasi dan hambatan dagang.</p><p class="why"><a href="#u2">Unit 2 →</a></p></div></details>
+    <details class="kc"><summary>Kompetensi anak perusahaan global <small>hlm. 247–248</small></summary><div class="kb"><p>Kompetensi bisa lahir di mana saja dalam jaringan global (McDonald's Prancis), lalu ditransfer ke unit lain.</p><p class="why"><a href="#u2">Unit 2 →</a></p></div></details>
+    <details class="kc"><summary>Tekanan biaya vs responsivitas lokal <small>hlm. 248–253 · Fig 8.2</small></summary><div class="kb"><p>Biaya: kuat pada produk komoditas dan kebutuhan universal. Lokal: selera, infrastruktur, saluran distribusi, tuntutan pemerintah tuan rumah; plus regionalisme.</p><p class="why"><a href="#u3">Unit 3 →</a></p></div></details>
+    <details class="kc"><summary>Empat strategi global <small>hlm. 253–258 · Fig 8.3–8.4</small></summary><div class="kb"><p>Global standardization, localization, transnational, international. Saat pesaing efisien muncul, international dan localization makin tidak layak.</p><p class="why"><a href="#u4">Unit 4 →</a></p></div></details>
+    <details class="kc"><summary>Mode masuk <small>hlm. 258–266 · Tbl 8.1</small></summary><div class="kb"><p>Ekspor, lisensi, waralaba, joint venture, anak perusahaan milik penuh. Pilihan bergantung pada sifat kompetensi (teknologi vs manajemen) dan tekanan biaya.</p><p class="why"><a href="#u5">Unit 5 →</a></p></div></details>
+    <details class="kc"><summary>Aliansi strategis global <small>hlm. 266–270</small></summary><div class="kb"><p>Kerja sama antara perusahaan dari negara berbeda yang merupakan pesaing aktual atau potensial. Kunci: pemilihan mitra, struktur, dan pengelolaan (termasuk belajar dari mitra).</p><p class="why"><a href="#u6">Unit 6 →</a></p></div></details>
+    <details class="kc"><summary>CAGE <small>Ghemawat, HBR 2001</small></summary><div class="kb"><p>Jarak antarnegara dalam empat dimensi: Cultural, Administrative, Geographic, Economic. Pelengkap di luar buku untuk menimbang debat Levitt.</p><p class="why"><a href="#u4">Unit 4 →</a></p></div></details>
+  </div>
+  <div class="pager"><a class="btn ghost" href="#home">← Beranda</a><a class="btn" href="#u1">Unit 1 →</a></div>
+</section>
+
+<!-- ================= UNIT 1 ================= -->
+<section class="view" data-view="u1" data-unit="1">
+  <div class="eyebrow">Unit 1 <span class="tag">LO 8.1</span><span class="tag">± 70 menit</span></div>
+  <h2>Lingkungan Global dan Nasional</h2>
+  <div class="read" data-read="1">
+    <div class="hd">📖 Bacaan wajib <span class="pg">JSH Bab 8 · hlm. 236–245 · Opening Case · Strategy in Action 8.1 · Figure 8.1</span></div>
+    <p style="margin:0 0 4px">Opening Case <em>Ford's Global Strategy</em>, 8-1 <em>Overview</em>, dan 8-2 <em>Global and National Environments</em>. Cari jawaban:</p>
+    <ul>
+      <li>Apa beda globalisasi produksi dan globalisasi pasar, dan apa tiga implikasinya bagi persaingan?</li>
+      <li>Mengapa Apple merakit iPhone di Tiongkok, jika bukan terutama karena upah?</li>
+      <li>Apa empat atribut Porter's diamond, dan apa tiga kegunaannya bagi manajer?</li>
+    </ul>
+    <label class="chk"><input type="checkbox" data-readchk="1"> Saya sudah membaca bagian tersebut</label>
+  </div>
+
+  <h3>Globalisasi produksi dan pasar</h3>
+  <p>Selama setengah abad, hambatan perdagangan dan investasi turun drastis: rata-rata tarif barang manufaktur antarnegara maju turun dari sekitar <b>40% menjadi di bawah 4%</b>. Antara 2000 dan 2017, volume perdagangan dunia lebih dari dua kali lipat, sementara produksi industri global hanya naik sekitar 50%; arus FDI naik dari $250 miliar (1990) menjadi $1,59 triliun (2016). Dua tren lahir dari sini:</p>
+  <div class="dgm-two">
+    <div class="co" style="margin:0"><b class="t">Globalisasi produksi</b><p style="margin:.3em 0 0;font-size:.9rem">Menyebar aktivitas produksi ke lokasi dengan biaya dan mutu faktor terbaik (tenaga kerja, energi, lahan, modal). Contoh: pemasok asing membuat sekitar 65% nilai Boeing 787; tiga perusahaan Jepang membuat 35%.</p></div>
+    <div class="co book" style="margin:0"><b class="t">Globalisasi pasar</b><p style="margin:.3em 0 0;font-size:.9rem">Pasar nasional melebur menjadi satu pasar global; pelanggan di banyak negara memakai produk dasar yang sama (Coca-Cola, Starbucks, IKEA, iPhone). Gagasan ini berakar pada Levitt, "The Globalization of Markets", <em>HBR</em> 1983, yang akan kita kritisi di Unit 4.</p></div>
+  </div>
+  <div class="card">
+    <h4>📱 Strategy in Action 8.1: merakit iPhone</h4>
+    <div class="vchain">
+      <span><b>AS</b>desain, perangkat lunak, pemasaran</span><span><b>Jerman &amp; Taiwan</b>semikonduktor canggih</span><span><b>Korea &amp; Jepang</b>memori</span><span><b>Korea &amp; Taiwan</b>panel layar &amp; sirkuit</span><span><b>Eropa</b>chipset</span><span><b>Tiongkok (Foxconn)</b>perakitan akhir</span>
+    </div>
+    <p style="font-size:.92rem">Sekitar 90% komponen iPhone dibuat di luar AS. Menurut Apple, biaya tenaga kerja hanya porsi kecil dari nilai produk dan <b>bukan</b> penentu utama lokasi. Yang lebih penting: kemampuan subkontraktor Tiongkok menaikkan dan menurunkan produksi dengan sangat cepat; ketersediaan insinyur (sekitar 8.700 insinyur industri untuk mengawasi 200.000 pekerja dapat direkrut dalam 15 hari, dibanding perkiraan sembilan bulan di AS); dan klaster pemasok yang berdekatan. Slide kuliah menambahkan pembaruan 2025: sekitar 25% iPhone kini dirakit di India.</p>
+  </div>
+  <p>Implikasinya bagi persaingan: (1) <b>batas industri melewati batas negara</b>, sehingga pesaing potensial ada di luar negeri; (2) <b>rivalitas makin intens</b>: oligopoli nasional berubah menjadi industri global yang terfragmentasi atau oligopoli global (konsol game, ponsel pintar); (3) <b>peluang terbuka</b> di pasar yang dulu tertutup, misalnya Asia Tenggara.</p>
+
+  <h3>Arus balik globalisasi</h3>
+  <p>Buku sudah mencatat arus balik sejak 2016: Brexit, penarikan AS dari Trans-Pacific Partnership, renegosiasi NAFTA, dan tarif atas panel surya, mesin cuci, baja, dan aluminium. Buku menyatakan, bila tren ini berlanjut, banyak perusahaan perlu mengubah strategi globalnya.</p>
+  <div class="co idn"><b class="t">🇮🇩 Pembaruan 2024–2026 (dari slide kuliah).</b> Menurut data yang dihimpun di slide: FDI global 2025 naik 6% menjadi sekitar <b>$1,6 triliun</b>, tetapi lebih dari 80% mengalir ke 20 negara teratas (UNCTAD WIR 2026); tarif efektif rata-rata AS melonjak dari 2,3% (Jan 2025) ke sekitar 18% pada puncak 2025, lalu turun ke sekitar 9,1% setelah Mahkamah Agung AS membatalkan tarif berbasis IEEPA pada Februari 2026 (Yale Budget Lab; Penn Wharton). Di Indonesia, realisasi investasi 2025 mencapai <b>Rp1.931,2 triliun (+12,7%)</b>, tetapi PMA stagnan (Rp900,2 T → Rp900,9 T), PMDN tumbuh 26,6% dan kini 53,4% dari total, dan hilirisasi menyumbang Rp584,1 T (30,2%) (BKPM). Pertanyaan: globalisasi sedang mundur, atau hanya berubah bentuk (friend-shoring, nearshoring, hilirisasi)? Angka-angka ini perlu diperbarui setiap semester.</div>
+
+  <h3>Keunggulan kompetitif nasional: Porter's diamond</h3>
+  <p>Meski produksi dan pasar mengglobal, perusahaan paling sukses di industri tertentu masih berkumpul di sedikit negara: bioteknologi dan komputer di AS, elektronik konsumen di Jepang, Taiwan, Korea Selatan, dan Tiongkok, kimia dan rekayasa di Jerman. Michael Porter mengidentifikasi empat atribut lingkungan nasional yang membentuk "diamond":</p>
+  <div class="dgm" data-dgm="diamond4"></div>
+  <p>Diamond berguna untuk (1) memprediksi dari mana pesaing global akan muncul (klaster TI Bangalore melahirkan Infosys dan Wipro), (2) memilih lokasi aktivitas (pusat riset bioteknologi di San Diego, Boston, Seattle), dan (3) menilai sulitnya memasuki pasar negara lain (ritel AS sulit ditembus peritel asing).</p>
+
+  <div class="card" id="diaTool">
+    <h4>🧮 Penilai diamond industri Indonesia</h4>
+    <p class="hint" style="margin-top:-4px">Pilih satu industri, beri skor 1–5 untuk setiap atribut beserta bukti singkat. Bedakan faktor dasar dari faktor lanjutan: Porter berpendapat keunggulan berkelanjutan berasal dari faktor lanjutan dan atribut yang saling memperkuat.</p>
+    <div class="seg" id="diaPreset">
+      <button data-p="nikel" aria-pressed="false">Nikel &amp; baterai EV</button>
+      <button data-p="kopi" aria-pressed="false">Kopi spesialti</button>
+      <button data-p="tekstil" aria-pressed="false">Tekstil &amp; garmen</button>
+      <button data-p="fintech" aria-pressed="false">Fintech &amp; dompet digital</button>
+      <button data-p="mine" aria-pressed="false">Industri lain</button>
+    </div>
+    <div class="row" style="margin-bottom:6px"><label style="font-weight:700;font-size:.85rem">Industri: <input id="diaName" class="bsc-org"></label></div>
+    <div class="dia-grid">
+      <div id="diaRows"></div>
+      <div id="diaChart" class="dia-chart"></div>
+    </div>
+    <div class="res" id="diaRes"></div>
+  </div>
+
+  <h3>✅ Cek pemahaman</h3>
+  <div class="qwrap" data-quiz="u1"></div>
+  <div class="pager"><a class="btn ghost" href="#home">← Beranda</a><a class="btn" href="#u2">Unit 2 →</a></div>
+</section>
+
+<!-- ================= UNIT 2 ================= -->
+<section class="view" data-view="u2" data-unit="2">
+  <div class="eyebrow">Unit 2 <span class="tag">LO 8.2</span><span class="tag">± 45 menit</span></div>
+  <h2>Mengapa Perusahaan Go Global?</h2>
+  <div class="read" data-read="2">
+    <div class="hd">📖 Bacaan wajib <span class="pg">JSH Bab 8 · hlm. 245–248</span></div>
+    <p style="margin:0 0 4px">8-3 <em>Global Expansion, Profitability, and Profit Growth</em>. Cari jawaban:</p>
+    <ul>
+      <li>Apa empat cara ekspansi global menaikkan profitabilitas dan pertumbuhan laba?</li>
+      <li>Dari mana datangnya penghematan biaya dari volume global?</li>
+      <li>Apa empat tantangan bagi manajer korporat bila kompetensi lahir di anak perusahaan?</li>
+    </ul>
+    <label class="chk"><input type="checkbox" data-readchk="2"> Saya sudah membaca bagian tersebut</label>
+  </div>
+
+  <h3>Empat cara ekspansi global menaikkan profitabilitas</h3>
+  <div class="motif4">
+    <div><small>1</small><b>Memperluas pasar</b><span>Menjual produk dan kompetensi khas (sumber daya yang bernilai, langka, sulit ditiru) ke pasar baru yang pesaing lokalnya tidak punya produk sebanding.</span><em>Toyota (mutu &amp; keandalan), P&amp;G (pemasaran massal), Starbucks (replikasi model bisnis)</em></div>
+    <div><small>2</small><b>Skala dari volume global</b><span>Menyebar biaya tetap, utilisasi aset lebih tinggi (dua shift, tujuh hari), daya tawar ke pemasok, dan efek pembelajaran yang lebih cepat.</span><em>Windows 10: biaya pengembangan $5–10 miliar dibagi ke pasar dunia; Intel; Wal-Mart</em></div>
+    <div><small>3</small><b>Location economies</b><span>Menempatkan setiap aktivitas di lokasi optimal untuk menekan biaya atau meningkatkan diferensiasi, dengan memperhitungkan biaya transportasi dan hambatan dagang.</span><em>iPhone: desain di California, perakitan di Tiongkok; produksi pindah dari Asia ke Meksiko karena NAFTA</em></div>
+    <div><small>4</small><b>Kompetensi anak perusahaan</b><span>Sumber daya dan kompetensi bernilai bisa lahir di anak perusahaan mana pun, lalu ditransfer ke jaringan global.</span><em>McDonald's Prancis</em></div>
+  </div>
+  <p>Bukti empiris rata-rata menunjukkan ekspansi internasional terkait dengan profitabilitas yang lebih tinggi. Namun location economies bisa dibatalkan oleh biaya transportasi dan hambatan dagang: Selandia Baru mungkin unggul untuk perakitan mobil berbiaya rendah, tetapi biaya transportasinya membuatnya tidak ekonomis untuk melayani pasar global.</p>
+  <div class="card cls" data-widget="motif4"><h4>🧩 Latihan: motif ekspansi yang mana?</h4></div>
+
+  <h3>Pelajaran McDonald's Prancis</h3>
+  <p>Menghadapi pertumbuhan yang lambat, franchisee McDonald's di Prancis bereksperimen: menghilangkan lengkungan emas, memakai lantai kayu, dinding bata ekspos, dan kursi berlengan, serta menambah sandwich premium yang sekitar 30% lebih mahal dari burger rata-rata. Pertumbuhan penjualan toko yang sama naik dari <b>1% menjadi 3,4%</b> per tahun, dan kantor pusat mempertimbangkan menerapkannya di pasar lain, termasuk AS.</p>
+  <div class="co book"><b class="t">📖 Empat tantangan bagi manajer korporat.</b> (1) Rendah hati: sumber daya bernilai bisa lahir di mana saja, bukan hanya di pusat. (2) Sistem insentif yang mendorong eksperimen dan tidak menghukum risiko yang gagal. (3) Proses untuk mengenali kompetensi baru di anak perusahaan. (4) Berperan sebagai fasilitator transfer pengetahuan. Rujukan <em>HBR</em>: Bartlett &amp; Ghoshal, "Tap Your Subsidiaries for Global Reach" (1986).</div>
+  <div class="cq"><b>Refleksi: pernahkah inovasi dari cabang, fakultas, atau unit daerah di organisasi Anda diadopsi kantor pusat? Apa yang menghambatnya?</b><textarea data-note="u2_reflect" placeholder="Contoh dan hambatannya…"></textarea></div>
+
+  <h3>✅ Cek pemahaman</h3>
+  <div class="qwrap" data-quiz="u2"></div>
+  <div class="pager"><a class="btn ghost" href="#u1">← Unit 1</a><a class="btn" href="#u3">Unit 3 →</a></div>
+</section>
+
+<!-- ================= UNIT 3 ================= -->
+<section class="view" data-view="u3" data-unit="3">
+  <div class="eyebrow">Unit 3 <span class="tag">LO 8.3</span><span class="tag">± 45 menit</span></div>
+  <h2>Tekanan Biaya vs Tekanan Responsivitas Lokal</h2>
+  <div class="read" data-read="3">
+    <div class="hd">📖 Bacaan wajib <span class="pg">JSH Bab 8 · hlm. 248–253 · Figure 8.2</span></div>
+    <p style="margin:0 0 4px">8-4 <em>Cost Pressures and Pressures for Local Responsiveness</em>. Cari jawaban:</p>
+    <ul>
+      <li>Di industri seperti apa tekanan pengurangan biaya paling kuat?</li>
+      <li>Apa empat sumber tekanan responsivitas lokal?</li>
+      <li>Mengapa regionalisme penting bagi tingkat lokalisasi?</li>
+    </ul>
+    <label class="chk"><input type="checkbox" data-readchk="3"> Saya sudah membaca bagian tersebut</label>
+  </div>
+
+  <h3>Dua tekanan yang saling bertentangan</h3>
+  <p>Perusahaan yang bersaing secara global menghadapi <b>tekanan pengurangan biaya</b> (meminimalkan biaya unit: produksi di lokasi termurah, produk standar untuk skala dan pembelajaran) dan <b>tekanan responsivitas lokal</b> (diferensiasi produk dan pemasaran per negara, yang menimbulkan duplikasi dan produksi lebih kecil sehingga menaikkan biaya). Sebagian perusahaan menghadapi tekanan biaya tinggi dan lokal rendah (Perusahaan A di Figure 8.2), sebagian sebaliknya (B), dan banyak yang menghadapi keduanya tinggi (C). Menangani tekanan yang bertentangan ini adalah tantangan strategis yang sulit, karena responsivitas lokal cenderung menaikkan biaya.</p>
+  <p><b>Tekanan biaya</b> paling kuat pada produk komoditas yang sulit didiferensiasi dan memenuhi <b>kebutuhan universal</b> (kimia curah, minyak bumi, baja, gula; juga chip semikonduktor, PC, layar LCD), di industri dengan pesaing utama di lokasi berbiaya rendah, kelebihan kapasitas yang persisten, dan pembeli yang kuat dengan biaya beralih rendah.</p>
+
+  <h3>Empat sumber tekanan responsivitas lokal</h3>
+  <div class="motif4">
+    <div><small>1</small><b>Selera &amp; preferensi</b><span>Pikap populer di Amerika Utara, tetapi di Eropa dianggap kendaraan niaga. Gagasan "world car" sering kandas pada realitas konsumen.</span></div>
+    <div><small>2</small><b>Infrastruktur &amp; kebiasaan</b><span>Listrik 110 vs 240 volt; setir kanan vs kiri; standar GSM vs CDMA.</span></div>
+    <div><small>3</small><b>Saluran distribusi</b><span>Porsi supermarket dalam ritel makanan: Brasil 36%, Polandia 18%, Rusia di bawah 1%; obat di Inggris dan Jepang dijual dengan <em>soft sell</em>.</span></div>
+    <div><small>4</small><b>Tuntutan pemerintah tuan rumah</b><span>Uji klinis dan registrasi obat lokal, kontrol harga, proteksionisme, aturan kandungan lokal.</span></div>
+  </div>
+  <p>Sebagian pengamat (Levitt, <em>HBR</em> 1983) berargumen selera dunia sedang menyatu, dengan McDonald's, Coca-Cola, dan iPhone sebagai bukti. Buku menilai perbedaan selera antarnegara <b>masih nyata</b> dan belum bisa diabaikan manajer.</p>
+  <div class="co idn"><b class="t">🇮🇩 Regionalisme dan ASEAN.</b> Buku membahas <b>munculnya regionalisme</b>: konvergensi selera, infrastruktur, saluran distribusi, dan regulasi di kawasan seperti Uni Eropa, Amerika Utara, Amerika Latin, Greater China, dan Timur Tengah. Lokalisasi tingkat kawasan bisa memberi skala lebih besar daripada lokalisasi per negara, tetapi jangan didorong terlalu jauh: perbedaan budaya Inggris, Prancis, Jerman, dan Italia tetap besar. Untuk perusahaan Indonesia, pertanyaan yang sama berlaku bagi ASEAN: kapan cukup satu produk untuk Asia Tenggara, dan kapan Malaysia, Filipina, dan Vietnam perlu produk berbeda?</div>
+  <div class="card cls" data-widget="grid8"><h4>🧩 Latihan: petakan produk ke grid dua tekanan</h4></div>
+  <p class="hint">Beberapa produk bisa diperdebatkan; bacalah penjelasannya setelah menjawab, dan diskusikan bila Anda berbeda pendapat.</p>
+
+  <h3>✅ Cek pemahaman</h3>
+  <div class="qwrap" data-quiz="u3"></div>
+  <div class="pager"><a class="btn ghost" href="#u2">← Unit 2</a><a class="btn" href="#u4">Unit 4 →</a></div>
+</section>
+
+<!-- ================= UNIT 4 ================= -->
+<section class="view" data-view="u4" data-unit="4">
+  <div class="eyebrow">Unit 4 <span class="tag">LO 8.3</span><span class="tag">± 60 menit</span></div>
+  <h2>Empat Strategi Bersaing di Pasar Global</h2>
+  <div class="read" data-read="4">
+    <div class="hd">📖 Bacaan wajib <span class="pg">JSH Bab 8 · hlm. 253–258 · Figure 8.3, 8.4</span></div>
+    <p style="margin:0 0 4px">8-5 <em>Choosing a Global Strategy</em>. Cari jawaban:</p>
+    <ul>
+      <li>Kapan setiap strategi paling tepat, dan apa kelemahannya?</li>
+      <li>Bagaimana Caterpillar menjalankan strategi transnasional?</li>
+      <li>Apa "tumit Achilles" strategi internasional menurut kasus Xerox vs Canon?</li>
+    </ul>
+    <label class="chk"><input type="checkbox" data-readchk="4"> Saya sudah membaca bagian tersebut</label>
+  </div>
+
+  <h3>Empat strategi dasar</h3>
+  <div class="dgm" data-dgm="strat4"></div>
+  <div class="tw"><table class="tbl-sm">
+    <thead><tr><th>Strategi</th><th>Tepat bila…</th><th>Keunggulan</th><th>Risiko / kelemahan</th></tr></thead>
+    <tbody>
+      <tr><td><b>Global standardization</b></td><td>Tekanan biaya tinggi, kebutuhan lokal rendah</td><td>Skala dan location economies; harga agresif</td><td>Tidak responsif terhadap selera lokal</td></tr>
+      <tr><td><b>Localization</b></td><td>Kebutuhan lokal tinggi, tekanan biaya rendah–sedang</td><td>Nilai produk lebih tinggi di pasar lokal</td><td>Duplikasi fungsi; sulit menekan biaya</td></tr>
+      <tr><td><b>Transnational</b></td><td>Kedua tekanan sama-sama tinggi</td><td>Biaya rendah, diferensiasi, dan pembelajaran global</td><td>Sangat sulit diimplementasikan (struktur dan kontrol)</td></tr>
+      <tr><td><b>International</b></td><td>Kedua tekanan rendah; produk unik dilindungi paten</td><td>Mengeksploitasi kompetensi inti tanpa banyak perubahan</td><td>Rentan saat pesaing efisien muncul</td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">Disarikan dari Jones, Schilling &amp; Hill (2019), Bagian 8-5a–8-5d.</p>
+
+  <h3>Transnational dalam praktik: Caterpillar</h3>
+  <p>Bartlett dan Ghoshal berpendapat persaingan global begitu ketat sehingga perusahaan harus sekaligus meraih location economies dan skala, mentransfer kompetensi ke segala arah, dan responsif terhadap kebutuhan lokal. Caterpillar menghadapi tekanan biaya dari Komatsu dan tekanan lokal dari perbedaan praktik konstruksi dan regulasi. Jawabannya: <b>mendesain ulang produk dengan banyak komponen identik</b>, diproduksi di sedikit pabrik komponen berskala besar di lokasi menguntungkan, lalu <b>pabrik perakitan di setiap pasar utama</b> menambahkan fitur lokal. Sejak 1980-an, output per karyawan berlipat dua, sementara Komatsu dan Hitachi yang tetap Jepang-sentris kehilangan pangsa. Namun buku mengingatkan: membangun organisasi untuk strategi transnasional sangat kompleks (dibahas di Bab 12 buku).</p>
+
+  <h3>Strategi berubah seiring munculnya pesaing</h3>
+  <p>Xerox menjual produk yang sama di seluruh dunia dengan harga tinggi karena paten melindunginya. Canon akhirnya mengakali paten, berproduksi sangat efisien, menjual lebih murah, dan merebut pangsa global. Menurut buku, kegagalan Xerox <b>bukan karena munculnya pesaing</b> (itu pasti terjadi), tetapi karena <b>gagal menurunkan struktur biaya sebelum pesaing datang</b>. Pesannya: seiring persaingan menguat, strategi international dan localization makin tidak layak, dan manajer perlu bergeser ke global standardization atau transnational lebih dulu.</p>
+  <div class="card" id="gsTool">
+    <h4>🧮 Pemilih strategi global</h4>
+    <p class="hint" style="margin-top:-4px">Nilai kedua tekanan yang dihadapi perusahaan (1 = sangat rendah, 5 = sangat tinggi), lalu jawab apakah pesaing efisien kemungkinan masuk dalam 3–5 tahun.</p>
+    <div class="seg" id="gsPreset">
+      <button data-p="ford06" aria-pressed="false">Ford sebelum 2006</button>
+      <button data-p="cat" aria-pressed="false">Caterpillar</button>
+      <button data-p="xerox" aria-pressed="false">Xerox 1960-an</button>
+      <button data-p="indomie" aria-pressed="false">🇮🇩 Indomie</button>
+      <button data-p="mine" aria-pressed="false">Perusahaan saya</button>
+    </div>
+    <div class="row" style="margin-bottom:6px"><label style="font-weight:700;font-size:.85rem">Perusahaan: <input id="gsName" class="bsc-org"></label></div>
+    <div class="calc-in">
+      <label>Tekanan pengurangan biaya<span class="rng"><input type="range" min="1" max="5" step="1" id="gsCost"><output></output></span></label>
+      <label>Tekanan responsivitas lokal<span class="rng"><input type="range" min="1" max="5" step="1" id="gsLocal"><output></output></span></label>
+      <label>Strategi yang sedang dijalankan<select id="gsNow" class="bsc-org" style="min-width:0"><option value="">— pilih —</option><option value="gs">Global standardization</option><option value="lo">Localization</option><option value="tn">Transnational</option><option value="in">International</option></select></label>
+    </div>
+    <div class="brd-cb"><label><input type="checkbox" id="gsEntry"> Pesaing efisien kemungkinan masuk dalam 3–5 tahun</label></div>
+    <div class="gs-out"><div id="gsPlot"></div><div id="gsRes" class="res" style="margin:0"></div></div>
+  </div>
+
+  <h3>Debat: apakah dunia "datar"?</h3>
+  <div class="dgm-two">
+    <div class="co" style="margin:0"><b class="t">Kubu A: pasar mengglobal</b><p style="margin:.3em 0 0;font-size:.9rem">Theodore Levitt, "The Globalization of Markets", <em>HBR</em> 1983: teknologi menyatukan selera; perusahaan yang menjual produk standar dengan biaya rendah akan menang.</p></div>
+    <div class="co book" style="margin:0"><b class="t">Kubu B: jarak masih penting</b><p style="margin:.3em 0 0;font-size:.9rem">Pankaj Ghemawat, "Distance Still Matters", <em>HBR</em> 2001: perbedaan antarnegara tetap besar, dan jarak harus dinilai dalam empat dimensi CAGE.</p></div>
+  </div>
+  <div class="cage">
+    <div><b>C</b><span>Cultural</span><small>Bahasa, agama, norma</small></div>
+    <div><b>A</b><span>Administrative</span><small>Hukum, regulasi, hubungan politik</small></div>
+    <div><b>G</b><span>Geographic</span><small>Jarak fisik, iklim, infrastruktur</small></div>
+    <div><b>E</b><span>Economic</span><small>Pendapatan, biaya faktor</small></div>
+  </div>
+  <p class="hint">CAGE berada di luar buku Jones dkk.; ditambahkan sebagai pelengkap. Ghemawat (2007, <em>HBR</em>, "Managing Differences") juga menawarkan strategi AAA: adaptation, aggregation, arbitrage.</p>
+  <div class="cq"><b>Mosi: "Perusahaan Indonesia sebaiknya mengejar standardisasi global, bukan lokalisasi." Di kubu mana Anda, dan mengapa? Gunakan posisi industri pada grid dua tekanan.</b><textarea data-note="u4_debate" placeholder="Saya di kubu … karena …"></textarea></div>
+  <div class="card cls" data-widget="strat4c"><h4>🧩 Latihan: strategi global yang mana?</h4></div>
+
+  <h3>✅ Cek pemahaman</h3>
+  <div class="qwrap" data-quiz="u4"></div>
+  <div class="pager"><a class="btn ghost" href="#u3">← Unit 3</a><a class="btn" href="#u5">Unit 5 →</a></div>
+</section>
+
+<!-- ================= UNIT 5 ================= -->
+<section class="view" data-view="u5" data-unit="5">
+  <div class="eyebrow">Unit 5 <span class="tag">LO 8.4</span><span class="tag">± 60 menit</span></div>
+  <h2>Memilih Mode Masuk Pasar Luar Negeri</h2>
+  <div class="read" data-read="5">
+    <div class="hd">📖 Bacaan wajib <span class="pg">JSH Bab 8 · hlm. 258–266 · Strategy in Action 8.2 · Table 8.1</span></div>
+    <p style="margin:0 0 4px">8-6 <em>The Choice of Entry Mode</em>. Cari jawaban:</p>
+    <ul>
+      <li>Apa kelebihan dan kekurangan setiap mode masuk (Table 8.1)?</li>
+      <li>Mengapa Burberry menghentikan lisensinya di Jepang?</li>
+      <li>Bagaimana sifat kompetensi khas (teknologi vs manajemen) dan tekanan biaya memengaruhi pilihan mode masuk?</li>
+    </ul>
+    <label class="chk"><input type="checkbox" data-readchk="5"> Saya sudah membaca bagian tersebut</label>
+  </div>
+
+  <h3>Lima mode masuk</h3>
+  <div class="dgm" data-dgm="modes"></div>
+  <p>Kebanyakan perusahaan manufaktur memulai ekspansi global dengan <b>ekspor</b>, lalu beralih ke mode lain. <b>Lisensi</b> adalah perjanjian ketika lisensee asing membeli hak memproduksi produk perusahaan dengan imbalan royalti; risikonya terbesar ada pada kendali teknologi (RCA melisensikan teknologi TV warna ke perusahaan Jepang yang kemudian merebut pasar AS), yang bisa dikurangi dengan <b>cross-licensing</b> (Amgen–Kirin). <b>Waralaba</b> adalah bentuk lisensi khusus untuk jasa dengan aturan ketat; masalah utamanya kendali mutu, yang dikurangi dengan anak perusahaan regional (McDonald's, KFC, Hilton). <b>Joint venture</b> umumnya 50/50 atau mayoritas 51/49. <b>Anak perusahaan milik penuh</b> bisa greenfield atau akuisisi; Texas Instruments memilihnya di Jepang karena strategi koordinasi globalnya menuntut anak perusahaan siap merugi atas instruksi pusat, sesuatu yang tidak akan diterima mitra JV.</p>
+
+  <div class="card">
+    <h4>👜 Strategy in Action 8.2: Burberry menarik lisensi di Jepang</h4>
+    <div class="kpis"><div class="kpi"><small>Pendapatan lisensi Sanyo Shokai</small><b>±$800 jt/th</b></div><div class="kpi"><small>Royalti untuk Burberry</small><b>±$80 jt/th</b></div><div class="kpi warn"><small>Toko berlisensi ditutup (2015)</small><b>±400</b></div><div class="kpi ok"><small>Target toko sendiri (2018)</small><b>35–50</b></div></div>
+    <p style="font-size:.92rem">Lisensee menjual segalanya dari tas golf, rok mini, sampai boneka Barbie berbalut Burberry dengan harga jauh di bawah harga Burberry di Inggris, sementara pembeli makin sering membeli online dan saat berwisata ke Inggris. "In luxury, ubiquity will kill you," kata CEO Angela Ahrendts. Burberry rela menerima penurunan penjualan jangka pendek; toko barunya menawarkan produk kelas atas dengan harga sekitar 10 kali lebih tinggi. Jepang adalah pasar barang mewah terbesar kedua di dunia. Rujukan <em>HBR</em>: Ahrendts (2013).</p>
+  </div>
+
+  <h3>Logika memilih mode masuk</h3>
+  <div class="tw"><table class="tbl-sm">
+    <thead><tr><th>Sumber keunggulan / kondisi</th><th>Mode yang dianjurkan buku</th><th>Alasan</th></tr></thead>
+    <tbody>
+      <tr><td><b>Know-how teknologi</b> (kekayaan intelektual)</td><td>Anak perusahaan milik penuh; hindari lisensi dan JV</td><td>Risiko kehilangan kendali teknologi. Pengecualian: bila teknologi diperkirakan cepat ditiru, melisensikannya secepatnya bisa menjadikannya standar dominan dan sumber royalti.</td></tr>
+      <tr><td><b>Know-how manajemen</b> (merek, proses)</td><td>Waralaba + anak perusahaan regional (sering JV) yang mengendalikan franchisee</td><td>Merek dilindungi hukum merek dagang, sehingga risiko "bocor" kecil; JV lebih diterima secara politik dan membawa pengetahuan lokal.</td></tr>
+      <tr><td><b>Tekanan biaya sangat tinggi</b></td><td>Ekspor dari lokasi optimal + anak perusahaan pemasaran milik penuh</td><td>Meraih location dan scale economies serta kendali ketat untuk koordinasi global.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="card" id="emTool">
+    <h4>🧮 Penasihat mode masuk</h4>
+    <p class="hint" style="margin-top:-4px">Jawab tujuh pertanyaan; aplikasi menimbang kelima mode dengan logika Table 8.1 dan Bagian 8-6f, lalu memberi peringkat beserta alasannya. Hasilnya bahan diskusi, bukan jawaban pasti.</p>
+    <div class="seg" id="emPreset">
+      <button data-p="s1" aria-pressed="false">Skenario 1: kopi kekinian</button>
+      <button data-p="s2" aria-pressed="false">Skenario 2: komponen baterai EV</button>
+      <button data-p="s3" aria-pressed="false">Skenario 3: SaaS UMKM</button>
+      <button data-p="burb" aria-pressed="false">Burberry di Jepang</button>
+      <button data-p="mine" aria-pressed="false">Kasus saya</button>
+    </div>
+    <p class="hint" id="emDesc" style="margin:4px 0 8px"></p>
+    <div id="emQs"></div>
+    <div id="emRes"></div>
+  </div>
+
+  <h3>✅ Cek pemahaman</h3>
+  <div class="qwrap" data-quiz="u5"></div>
+  <div class="pager"><a class="btn ghost" href="#u4">← Unit 4</a><a class="btn" href="#u6">Unit 6 →</a></div>
+</section>
+
+<!-- ================= UNIT 6 ================= -->
+<section class="view" data-view="u6" data-unit="6">
+  <div class="eyebrow">Unit 6 <span class="tag">LO 8.4</span><span class="tag">± 45 menit</span></div>
+  <h2>Aliansi Strategis Global</h2>
+  <div class="read" data-read="6">
+    <div class="hd">📖 Bacaan wajib <span class="pg">JSH Bab 8 · hlm. 266–271 · Takeaways</span></div>
+    <p style="margin:0 0 4px">8-7 <em>Global Strategic Alliances</em> dan <em>Takeaways for Strategic Managers</em>. Cari jawaban:</p>
+    <ul>
+      <li>Apa empat manfaat aliansi strategis, dan apa kritik "hollowing out"?</li>
+      <li>Apa tiga faktor keberhasilan aliansi?</li>
+      <li>Apa pelajaran dari asimetri belajar GM–Toyota?</li>
+    </ul>
+    <label class="chk"><input type="checkbox" data-readchk="6"> Saya sudah membaca bagian tersebut</label>
+  </div>
+
+  <h3>Manfaat dan risiko</h3>
+  <p><b>Aliansi strategis global</b> adalah perjanjian kerja sama antara perusahaan dari negara berbeda yang merupakan <b>pesaing aktual atau potensial</b>, dari JV berbasis ekuitas sampai kontrak jangka pendek. Manfaatnya: (1) memudahkan masuk pasar asing (Warner Bros dengan dua mitra Tiongkok mendapat proses persetujuan film yang lebih ringkas); (2) berbagi biaya tetap dan risiko (Boeing dengan perusahaan Jepang untuk investasi 787 sekitar $8 miliar); (3) menggabungkan keahlian komplementer (Microsoft dan Nokia); (4) menetapkan standar teknologi (upaya menjadikan Windows standar ponsel pintar).</p>
+  <p>Kritiknya: aliansi memberi pesaing jalan murah ke teknologi dan pasar, sehingga perusahaan bisa <b>"hollowed out"</b> (contoh yang dikutip: aliansi AS–Jepang di mesin perkakas dan semikonduktor). Buku menilai kritik ini <b>berlebihan</b>, karena banyak aliansi menguntungkan kedua pihak (Boeing–Mitsubishi, Fuji–Xerox). Namun tingkat kegagalannya tinggi: satu studi atas 49 aliansi internasional menemukan dua pertiga bermasalah serius dalam dua tahun, dan 33% dinilai gagal oleh para pihaknya.</p>
+
+  <h3>Tiga kunci keberhasilan aliansi</h3>
+  <div class="motif4 three">
+    <div><small>1</small><b>Pemilihan mitra</b><span>Membantu mencapai tujuan strategis (kapabilitas yang tidak kita miliki); berbagi visi tentang tujuan aliansi; tidak oportunistik, yaitu punya reputasi bermain adil (IBM). Riset calon mitra: data publik, pihak ketiga (bankir, mitra sebelumnya, mantan karyawan), dan pertemuan tatap muka manajer senior.</span></div>
+    <div><small>2</small><b>Struktur aliansi</b><span>"Wall off" teknologi inti (GE–Snecma, Boeing–Jepang); klausul kontrak anti-oportunisme (TRW); saling bertukar teknologi (cross-licensing); minta komitmen kredibel (Xerox–Fuji JV 50/50).</span></div>
+    <div><small>3</small><b>Pengelolaan</b><span>Peka perbedaan budaya; membangun kepercayaan dan <em>relational capital</em> (Ford–Mazda); belajar dari mitra dan menyebarkan pengetahuan ke seluruh organisasi.</span></div>
+  </div>
+  <div class="co book"><b class="t">📖 Asimetri belajar: GM–Toyota (NUMMI).</b> Toyota belajar tentang pemasok dan transportasi AS serta percaya diri mengelola pekerja AS, dan pengetahuan itu segera ditransfer ke pabriknya sendiri di Georgetown, Kentucky. GM mendapat produk baru (Chevrolet Nova), tetapi manajer yang mempelajari sistem Jepang disebar ke berbagai anak perusahaan sehingga pengetahuan itu tidak pernah dimanfaatkan. Hamel, Doz, dan Prahalad ("Collaborate with Your Competitors and Win", <em>HBR</em> 1989) menemukan dalam studi 15 aliansi: setiap kali mitra Jepang keluar lebih kuat, ia berusaha lebih keras untuk belajar; mitra Barat memandang aliansi hanya sebagai pembagian biaya dan risiko.</div>
+  <div class="card" id="alTool">
+    <h4>🧮 Perancang aliansi</h4>
+    <p class="hint" style="margin-top:-4px">Untuk aliansi yang sedang Anda rancang atau nilai (misalnya kerja sama universitas–industri atau BUMN–mitra asing), centang butir yang sudah terpenuhi.</p>
+    <div class="row" style="margin-bottom:6px"><label style="font-weight:700;font-size:.85rem">Aliansi: <input id="alName" class="bsc-org" placeholder="mis. kerja sama riset kampus dengan produsen baterai asing"></label></div>
+    <div id="alRows"></div>
+    <div class="res" id="alRes"></div>
+  </div>
+  <div class="cq"><b>Refleksi: dalam kerja sama universitas–industri atau BUMN–mitra asing yang Anda kenal, siapa yang lebih banyak belajar? Mekanisme apa yang membuat pengetahuan menyebar ke dalam organisasi?</b><textarea data-note="u6_reflect"></textarea></div>
+
+  <h3>Takeaways for strategic managers</h3>
+  <ul>
+    <li>Ekspansi internasional memberi imbal hasil lebih tinggi dengan mentransfer kompetensi khas ke pasar yang pesaing lokalnya tidak memilikinya, serta melalui location economies, skala, dan efek pembelajaran.</li>
+    <li>Strategi terbaik bergantung pada tekanan biaya dan tekanan responsivitas lokal; banyak industri kini begitu kompetitif sehingga perusahaan harus mengadopsi strategi transnasional, meski sulit diimplementasikan.</li>
+    <li>Pilihan mode masuk bergantung pada strategi perusahaan; aliansi memudahkan masuk pasar, berbagi biaya dan risiko, menggabungkan keahlian, dan menetapkan standar, tetapi berisiko memberi know-how kepada mitra bila mitra dan strukturnya tidak dipilih dengan cermat.</li>
+  </ul>
+
+  <h3>✅ Cek pemahaman</h3>
+  <div class="qwrap" data-quiz="u6"></div>
+  <div class="pager"><a class="btn ghost" href="#u5">← Unit 5</a><a class="btn" href="#cases">Studi Kasus →</a></div>
+</section>
+
+<!-- ================= CASES ================= -->
+<section class="view" data-view="cases">
+  <div class="eyebrow">Penerapan <span class="tag">± 120 menit</span></div>
+  <h2>Studi Kasus</h2>
+  <p class="lead">Dua kasus dari buku dan tiga kasus Indonesia. Alur setiap pertanyaan: <b>tulis jawaban → minta umpan balik aplikasi → nilai diri dengan checklist → buka arah jawaban</b>.</p>
+  <div class="co book"><b class="t">ℹ️ Tentang umpan balik otomatis.</b> Aplikasi memeriksa apakah konsep kunci dan penalaran ("karena", "sehingga") muncul dalam jawaban Anda. Aplikasi <b>tidak</b> bisa menilai apakah argumen Anda benar. Skor 0–4 ini hanya umpan balik belajar, <b>bukan nilai</b>.</div>
+  <div id="caseList"></div>
+  <div class="pager"><a class="btn ghost" href="#u6">← Unit 6</a><a class="btn" href="#final">Kuis Akhir →</a></div>
+</section>
+
+<!-- ================= FINAL ================= -->
+<section class="view" data-view="final">
+  <div class="eyebrow">Self-test</div>
+  <h2>Kuis Akhir: Uji Pemahaman</h2>
+  <div class="quiz" id="finalBox"></div>
+</section>
+
+<!-- ================= FLASH ================= -->
+<section class="view" data-view="cards">
+  <div class="eyebrow">Penguatan</div>
+  <h2>Flashcard Istilah Kunci</h2>
+  <p class="lead">Ketuk kartu untuk membalik. Tandai yang sudah Anda kuasai; sisanya akan muncul lagi.</p>
+  <div class="row" style="justify-content:space-between"><span class="score" id="fcCount"></span><button class="btn ghost" id="fcShuffle" style="padding:6px 12px">⤮ Acak</button></div>
+  <div class="fc" id="fc" tabindex="0" role="button" aria-label="Balik kartu"><div class="inner"><div class="face front"><b id="fcF"></b><small>ketuk untuk membalik</small></div><div class="face back"><div id="fcB"></div></div></div></div>
+  <div class="row" style="justify-content:center">
+    <button class="btn ghost" id="fcPrev">←</button>
+    <button class="btn gold" id="fcKnow">✓ Sudah hafal</button>
+    <button class="btn ghost" id="fcNext">→</button>
+  </div>
+  <p class="hint" style="text-align:center;margin-top:10px"><button class="retry" id="fcReset">Ulang semua kartu</button></p>
+</section>
+
+<!-- ================= NOTES & REFS ================= -->
+<section class="view" data-view="notes">
+  <div class="eyebrow">Rangkuman</div>
+  <h2>Catatan Saya &amp; Referensi</h2>
+  <div class="card">
+    <h3>📝 Semua jawaban Anda</h3>
+    <p class="hint">Gabungan pemanasan, penilai diamond, pemilih strategi global, penasihat mode masuk, perancang aliansi, refleksi, dan studi kasus. Salin atau unduh untuk dikumpulkan bila diminta dosen.</p>
+    <div class="cq"><b>Nama &amp; NRP</b><textarea data-note="identity" style="min-height:44px" placeholder="Nama — NRP"></textarea></div>
+    <div class="row"><button class="btn" id="copyNotes">📋 Salin</button><button class="btn ghost" id="dlNotes">⬇ Unduh .txt</button><button class="btn ghost" id="resetAll" style="border-color:var(--bad);color:var(--bad)">Hapus semua kemajuan</button></div>
+    <pre id="notesPrev" style="white-space:pre-wrap;font-family:var(--f);font-size:.85rem;background:var(--sunk);padding:12px;border-radius:10px;margin-top:14px;max-height:300px;overflow:auto"></pre>
+  </div>
+
+  <h3>🧩 Ringkasan</h3>
+  <ul>
+    <li>Turunnya hambatan perdagangan dan investasi melahirkan globalisasi produksi dan pasar: batas industri melewati batas negara, rivalitas makin intens, dan peluang baru terbuka. Sejak 2016 muncul arus balik proteksionisme yang perlu dipantau.</li>
+    <li>Porter's diamond (faktor, permintaan, industri terkait, rivalitas) menjelaskan mengapa perusahaan kelas dunia berkumpul di negara tertentu, dan membantu manajer memprediksi pesaing, memilih lokasi, dan menilai sulitnya masuk pasar.</li>
+    <li>Ekspansi global menaikkan profitabilitas lewat perluasan pasar, skala dan pembelajaran, location economies, dan kompetensi anak perusahaan.</li>
+    <li>Tekanan biaya dan tekanan responsivitas lokal menentukan pilihan di antara global standardization, localization, transnational, dan international; seiring munculnya pesaing efisien, strategi bergeser ke arah biaya rendah.</li>
+    <li>Mode masuk (ekspor, lisensi, waralaba, JV, anak perusahaan) dipilih berdasarkan sifat kompetensi khas dan tekanan biaya; aliansi strategis berhasil bila mitra dipilih cermat, strukturnya melindungi kompetensi inti, dan perusahaan sungguh-sungguh belajar.</li>
+  </ul>
+
+  <h3>Referensi</h3>
+  <ol class="ref">
+    <li>Jones, G. R., Schilling, M. A., &amp; Hill, C. W. L. (2019/2020). <em>Strategic management: Theory &amp; cases, an integrated approach</em> (13th ed.). Cengage Learning. Bab 8: <em>Strategy in the global environment</em>, hlm. 236–273, termasuk Opening Case Ford, Strategy in Action 8.1–8.2, dan Closing Case Starbucks.</li>
+    <li>Porter, M. E. (1990). The competitive advantage of nations. <em>Harvard Business Review, 68</em>(2), 73–93.</li>
+    <li>Levitt, T. (1983). The globalization of markets. <em>Harvard Business Review, 61</em>(3), 92–102.</li>
+    <li>Ghemawat, P. (2001). Distance still matters: The hard reality of global expansion. <em>Harvard Business Review, 79</em>(8), 137–147.</li>
+    <li>Ghemawat, P. (2007). Managing differences: The central challenge of global strategy. <em>Harvard Business Review, 85</em>(3), 58–68.</li>
+    <li>Bartlett, C. A., &amp; Ghoshal, S. (1986). Tap your subsidiaries for global reach. <em>Harvard Business Review, 64</em>(6), 87–94.</li>
+    <li>Hamel, G., Doz, Y. L., &amp; Prahalad, C. K. (1989). Collaborate with your competitors and win. <em>Harvard Business Review, 67</em>(1), 133–139.</li>
+    <li>Ahrendts, A. (2013). Burberry's CEO on turning an aging British icon into a global luxury brand. <em>Harvard Business Review, 91</em>(1/2), 39–42.</li>
+    <li>Slide kuliah "Strategy in the Global Environment" (JSH Bab 8), Manajemen Strategi MM ITS, 2026, untuk data pembaruan 2024–2026 (WTO, UNCTAD WIR 2026, Yale Budget Lab, Penn Wharton Budget Model, BKPM) dan kasus DNGA (siaran pers Toyota–Daihatsu 2016; detikOto 2025–2026). Verifikasi angka terbaru sebelum dikutip.</li>
+    <li><a href="https://www.cnbcindonesia.com/market/20200828182541-17-182901/sah-indofood-resmi-akuisisi-saham-pinehill" target="_blank" rel="noopener">CNBC Indonesia. (2020, 28 Agustus). Sah! Indofood resmi akuisisi saham Pinehill.</a></li>
+    <li><a href="https://market.bisnis.com/read/20200526/192/1244752/resmi-kerja-sama-dengan-pinehill-group-ini-penampakan-indomie-di-nigeria" target="_blank" rel="noopener">Bisnis.com. (2020, 26 Mei). Resmi kerja sama dengan Pinehill Group, ini penampakan Indomie di Nigeria.</a></li>
+    <li><a href="https://market.bisnis.com/read/20200523/192/1244093/indofood-pinehill-dan-ambisi-jadi-raja-mi-instan-dunia" target="_blank" rel="noopener">Bisnis.com. (2020, 23 Mei). Indofood, Pinehill, dan ambisi jadi raja mi instan dunia.</a></li>
+    <li><a href="https://www.dufil.com/about-us" target="_blank" rel="noopener">Dufil Prima Foods. (t.t.). About us.</a></li>
+    <li><a href="https://thebusinessyear.com/interview/using-your-noodle/" target="_blank" rel="noopener">The Business Year. (t.t.). Using your noodle: Interview with Deepak Singhal, Dufil Prima Foods.</a></li>
+    <li><a href="https://indofood.com/business/consumer-branded-products" target="_blank" rel="noopener">Indofood. (t.t.). Consumer branded products.</a></li>
+    <li><a href="https://www.cnbcindonesia.com/news/20230707080332-4-452143/bikin-bangga-perusahaan-ri-ini-buka-pabrik-di-eropa-india" target="_blank" rel="noopener">CNBC Indonesia. (2023, 7 Juli). Bikin bangga, perusahaan RI ini buka pabrik di Eropa.</a></li>
+  </ol>
+  <p class="foot">Materi ini adalah ringkasan dan adaptasi untuk keperluan pembelajaran mata kuliah Manajemen Strategi, Magister Manajemen ITS. Mahasiswa tetap wajib membaca bab asli pada buku acuan. Skor contoh pada alat interaktif bersifat ilustratif untuk diperdebatkan; data pembaruan 2024–2026 diambil dari slide kuliah dan perlu diverifikasi ulang setiap semester. Pengembang materi: Dr. Imam Baihaqi.</p>
+</section>
+
+</main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="../assets/sm-diagrams.js"></script>
+
+<script>
+(function(){
+"use strict";
+/* ---------------- storage (safe) ---------------- */
+var KEY="stratman-ch11-v1", S={read:{},q:{},done:{},cls:{},notes:{},final:null,known:{},cs:{},ord:{},dia:null,gs:null,em:null,al:null};
+try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); for(var k in o) S[k]=o[k];}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} updateProgress();}
+try{var th=localStorage.getItem("stratman-theme"); if(th) document.documentElement.setAttribute("data-theme",th);}catch(e){}
+
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("on")},1800)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a}
+function num(n,d){if(!isFinite(n))return "–";return Number(n).toLocaleString("id-ID",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+
+/* ---------------- units meta ---------------- */
+var UNITS=[
+ {id:"u1",t:"Lingkungan Global & Nasional",pg:"hlm. 236–245"},
+ {id:"u2",t:"Mengapa Go Global?",pg:"hlm. 245–248"},
+ {id:"u3",t:"Tekanan Biaya vs Lokal",pg:"hlm. 248–253"},
+ {id:"u4",t:"Empat Strategi Global",pg:"hlm. 253–258"},
+ {id:"u5",t:"Mode Masuk",pg:"hlm. 258–266"},
+ {id:"u6",t:"Aliansi Strategis Global",pg:"hlm. 266–271"}
+];
+
+/* ---------------- unit quizzes ---------------- */
+var QZ={
+u1:[
+ {k:"c",q:"Sebuah perusahaan elektronik merancang produknya di AS, membeli memori dari Korea, layar dari Taiwan, dan merakit di Tiongkok. Ini contoh…",o:["Globalisasi pasar","Globalisasi produksi","Strategi lokalisasi","Lisensi"],a:1,e:"Globalisasi produksi: menyebar aktivitas ke lokasi dengan biaya dan mutu faktor terbaik, seperti iPhone di Strategy in Action 8.1."},
+ {k:"c",q:"Mana yang BUKAN atribut Porter's diamond?",o:["Kondisi faktor","Kondisi permintaan lokal","Kebijakan suku bunga bank sentral","Strategi, struktur, dan rivalitas perusahaan"],a:2,e:"Empat atribut: faktor; permintaan; industri terkait dan pendukung; strategi, struktur, dan rivalitas."},
+ {k:"c",q:"Menurut Porter, jenis faktor produksi yang paling menentukan keunggulan kompetitif adalah…",o:["Faktor dasar seperti lahan dan bahan baku","Faktor lanjutan seperti know-how teknologi dan kecanggihan manajerial","Upah buruh yang murah","Kurs mata uang yang lemah"],a:1,e:"Faktor lanjutan adalah hasil investasi individu, perusahaan, dan pemerintah, dan lebih sulit ditiru."},
+ {k:"r",pg:"hlm. 240",q:"Menurut Strategy in Action 8.1, berapa lama Apple memperkirakan waktu merekrut sekitar 8.700 insinyur industri di Tiongkok, dibanding sembilan bulan di AS?",o:["3 hari","15 hari","2 bulan","6 bulan"],a:1,e:"Kecepatan rekrutmen dan klaster pemasok, bukan upah, yang menurut Apple menjadi alasan utama."}
+],
+u2:[
+ {k:"c",q:"Microsoft mengeluarkan $5–10 miliar untuk mengembangkan Windows 10 lalu menjualnya ke seluruh dunia. Motif ekspansi yang paling tepat adalah…",o:["Location economies","Skala dari volume global: biaya tetap disebar ke volume yang lebih besar","Kompetensi anak perusahaan","Responsivitas lokal"],a:1,e:"Biaya tetap yang besar disebar ke pasar dunia sehingga biaya rata-rata per unit turun."},
+ {k:"c",q:"Location economies bisa hilang terutama karena…",o:["Biaya transportasi dan hambatan perdagangan","Terlalu banyak paten","Rivalitas domestik yang tinggi","Konsumen yang terlalu canggih"],a:0,e:"Contoh buku: Selandia Baru mungkin murah untuk perakitan mobil, tetapi biaya transportasi ke pasar dunia membatalkannya."},
+ {k:"r",pg:"hlm. 248",q:"Setelah eksperimen franchisee McDonald's di Prancis (lantai kayu, dinding bata, sandwich premium), pertumbuhan penjualan toko yang sama naik dari 1% menjadi…",o:["2,1%","3,4%","5,0%","10%"],a:1,e:"Kantor pusat kemudian mempertimbangkan mengadopsinya di pasar lain."}
+],
+u3:[
+ {k:"c",q:"Tekanan pengurangan biaya paling kuat di industri yang produknya…",o:["Sangat terdiferensiasi sesuai selera lokal","Berupa komoditas yang memenuhi kebutuhan universal","Diatur ketat oleh pemerintah tuan rumah","Dijual lewat saluran distribusi yang berbeda di tiap negara"],a:1,e:"Contoh: kimia curah, baja, gula, chip semikonduktor, PC."},
+ {k:"c",q:"Perbedaan standar listrik 110 vs 240 volt dan setir kanan vs kiri adalah contoh sumber tekanan responsivitas lokal berupa…",o:["Selera dan preferensi","Infrastruktur dan praktik tradisional","Saluran distribusi","Tuntutan pemerintah tuan rumah"],a:1,e:"Infrastruktur dan kebiasaan yang berbeda antarnegara."},
+ {k:"r",pg:"hlm. 252",q:"Menurut buku, porsi supermarket dalam ritel makanan di Rusia adalah…",o:["Di bawah 1%","18%","36%","Lebih dari 60%"],a:0,e:"Dibanding Brasil 36% dan Polandia 18%: saluran distribusi menuntut responsivitas lokal."}
+],
+u4:[
+ {k:"c",q:"Strategi yang paling tepat bila tekanan biaya tinggi dan tekanan responsivitas lokal juga tinggi adalah…",o:["International","Localization","Global standardization","Transnational"],a:3,e:"Transnational mengejar biaya rendah, diferensiasi lokal, dan aliran keterampilan ke segala arah."},
+ {k:"c",q:"Pelajaran Xerox vs Canon menurut buku adalah…",o:["Paten melindungi perusahaan selamanya","Kegagalan Xerox adalah tidak menurunkan struktur biaya sebelum pesaing efisien datang","Xerox seharusnya beralih ke lokalisasi","Canon gagal karena meniru"],a:1,e:"Munculnya pesaing tidak terelakkan; yang fatal adalah tidak bersiap."},
+ {k:"r",pg:"hlm. 256–257",q:"Bagaimana Caterpillar menjalankan strategi transnasional?",o:["Membuat produk berbeda total di setiap negara","Komponen identik diproduksi di sedikit pabrik berskala besar, lalu dirakit dan dilokalkan di pabrik perakitan setiap pasar utama","Melisensikan seluruh desainnya kepada Komatsu","Mengekspor semua produk dari AS"],a:1,e:"Output per karyawan berlipat dua, sementara Komatsu dan Hitachi kehilangan pangsa."}
+],
+u5:[
+ {k:"c",q:"Perusahaan yang keunggulannya terletak pada teknologi proprietary yang sulit dilindungi paten sebaiknya menghindari…",o:["Anak perusahaan milik penuh","Lisensi dan joint venture","Ekspor","Riset pasar"],a:1,e:"Risiko kehilangan kendali know-how teknologi, seperti RCA."},
+ {k:"c",q:"Untuk perusahaan jasa dengan keunggulan berupa merek dan sistem manajemen, buku menganjurkan…",o:["Ekspor","Lisensi teknologi","Waralaba yang dikendalikan anak perusahaan regional atau JV","Tidak ekspansi"],a:2,e:"Merek dilindungi hukum merek dagang; anak perusahaan regional mengendalikan mutu."},
+ {k:"r",pg:"hlm. 262",q:"Mengapa Burberry menghentikan lisensinya dengan Sanyo Shokai di Jepang?",o:["Royalti terlalu tinggi","Produk dijual di mana-mana dengan harga murah sehingga merusak citra mewah","Pemerintah Jepang melarang lisensi","Sanyo Shokai bangkrut"],a:1,e:"\"In luxury, ubiquity will kill you\" (Angela Ahrendts)."}
+],
+u6:[
+ {k:"c",q:"Aliansi strategis global adalah kerja sama antara perusahaan dari negara berbeda yang merupakan…",o:["Pemasok dan pembeli","Pesaing aktual atau potensial","Anak perusahaan dari induk yang sama","Pemerintah dan swasta"],a:1,e:"Bentuknya bisa JV berbasis ekuitas sampai kontrak jangka pendek."},
+ {k:"c",q:"Berikut cara menstrukturkan aliansi untuk mengurangi oportunisme, KECUALI…",o:["Walling off teknologi inti","Klausul kontrak anti-oportunisme","Cross-licensing","Menyerahkan seluruh R&D kepada mitra"],a:3,e:"Tiga cara lain: wall off, kontrak, saling tukar teknologi, dan komitmen kredibel."},
+ {k:"r",pg:"hlm. 268",q:"Dalam studi 49 aliansi internasional yang dikutip buku, berapa yang bermasalah serius dalam dua tahun?",o:["Sekitar sepertiga","Sekitar dua pertiga","Hampir semua","Kurang dari 10%"],a:1,e:"Dan 33% dinilai gagal oleh para pihaknya."}
+]
+};
+
+/* ---------------- classify widgets ---------------- */
+var CL={
+motif4:{o:["Perluasan pasar","Skala & pembelajaran","Location economies","Kompetensi anak perusahaan"],it:[
+ ["Starbucks mereplikasi format kedai dan pengalaman 'third place' di puluhan negara.","Perluasan pasar","Mentransfer kompetensi khas ke pasar baru."],
+ ["Intel menjalankan pabrik chip dua shift tujuh hari seminggu untuk memenuhi permintaan global.","Skala & pembelajaran","Utilisasi aset dan biaya tetap yang tersebar."],
+ ["Apple merancang di California dan merakit di Tiongkok yang punya klaster pemasok dan insinyur.","Location economies","Setiap aktivitas di lokasi optimal."],
+ ["Format restoran McDonald's Prancis diadopsi kantor pusat untuk pasar lain.","Kompetensi anak perusahaan","Inovasi lahir di anak perusahaan."],
+ ["Wal-Mart memakai volume belanja global untuk menekan harga pemasok.","Skala & pembelajaran","Daya tawar dari volume."],
+ ["Pabrikan memindahkan perakitan dari Asia ke Meksiko agar dekat pasar AS dan menghindari tarif.","Location economies","Biaya transportasi dan hambatan dagang ikut dihitung."],
+ ["Toyota membawa keunggulan mutu dan keandalannya ke pasar Amerika Utara dan Eropa.","Perluasan pasar","Kompetensi khas dijual di pasar baru."]
+]},
+grid8:{o:["Biaya ↑ · lokal ↓","Biaya ↓ · lokal ↑","Keduanya ↑","Keduanya ↓"],it:[
+ ["Chip semikonduktor","Biaya ↑ · lokal ↓","Komoditas dengan kebutuhan universal; contoh buku."],
+ ["Semen","Biaya ↑ · lokal ↓","Produk curah yang sulit dibedakan. Namun biaya angkutnya tinggi sehingga produksi tetap regional."],
+ ["Mi instan","Keduanya ↑","Persaingan harga ketat, tetapi rasa harus disesuaikan per negara (Indomie Nigeria berbeda dari Indonesia)."],
+ ["Obat resep","Keduanya ↑","Tuntutan uji klinis dan registrasi lokal (buku) ditambah tekanan harga dari obat generik dan pembeli besar."],
+ ["Kosmetik halal","Biaya ↓ · lokal ↑","Preferensi budaya, regulasi halal, dan saluran distribusi berbeda per pasar."],
+ ["Perbankan ritel","Biaya ↓ · lokal ↑","Regulasi, bahasa, dan perilaku nasabah sangat lokal. Bisa diperdebatkan: digitalisasi menaikkan tekanan biaya."],
+ ["Ride-hailing","Biaya ↓ · lokal ↑","Regulasi transportasi, metode pembayaran, dan kebiasaan lokal menentukan. Bisa diperdebatkan: perang tarif menaikkan tekanan biaya."],
+ ["Perangkat lunak ERP","Keduanya ↓","Inti produk dikembangkan di pusat dan dijual relatif sama (pola international), dengan modul pajak lokal yang terbatas. Bisa diperdebatkan."]
+]},
+strat4c:{o:["Global standardization","Localization","Transnational","International"],it:[
+ ["Intel menjual chip prosesor yang sama di seluruh dunia dari sedikit pabrik berskala besar.","Global standardization","Contoh buku."],
+ ["MTV India menayangkan program kriket dan musik Bollywood dengan presenter lokal.","Localization","Contoh buku."],
+ ["Caterpillar memakai komponen identik dari sedikit pabrik dan merakit dengan fitur lokal di setiap pasar utama.","Transnational","Contoh buku."],
+ ["Xerox 1960-an menjual mesin fotokopi yang sama di semua negara dengan harga tinggi, terlindung paten.","International","Contoh buku."],
+ ["Ford setelah 2006 memangkas platform global dari 15 menjadi 8 dan menjual model yang sama di banyak kawasan.","Global standardization","Opening Case One Ford."],
+ ["Ford sebelum 2006: setiap kawasan merancang modelnya sendiri dengan otonomi tinggi.","Localization","Lebih tepatnya lokalisasi tingkat kawasan."],
+ ["Microsoft mengembangkan produk di Redmond lalu menjualnya ke seluruh dunia dengan kustomisasi bahasa yang terbatas.","International","Contoh buku."]
+]}
+};
+var ORD={};
+
+/* ---------------- cases ---------------- */
+var CASES=[
+ {id:"c1",t:"Studi Kasus 1 — One Ford: dari lokalisasi regional ke standardisasi global",src:"Jones, Schilling & Hill (2019), Opening Case, hlm. 236–237; epilog dari slide kuliah (Ford 2021)",
+  body:"<p>Sebelum 2006, Ford menjalankan strategi yang berakar pada <b>otonomi regional</b>: Ford Eropa, Ford Amerika Utara, dan kawasan lain merancang dan memproduksi modelnya sendiri. Akibatnya Ford menanggung banyak platform, duplikasi biaya pengembangan, dan skala yang kecil per model. CEO baru Alan Mulally bertanya, \"Can you imagine having one Boeing 737 for Europe and one 737 for the United States?\"</p><p>Di bawah slogan <b>One Ford</b>, jumlah platform dipangkas dari <b>15 (2006) menjadi 8</b>, dan rata-rata model per platform naik dari <b>3,9 (2007) menjadi 5,7 (2019)</b>. Biaya pengembangan model baru yang sekitar $1 miliar bisa dipangkas sekitar sepertiga. Ford juga membangun pabrik-pabrik yang identik sehingga pembelajaran dari satu pabrik mudah ditransfer ke pabrik lain. Model seperti Focus dan Fiesta dijual dengan sedikit penyesuaian di banyak kawasan.</p><p><b>Epilog (dari slide kuliah):</b> pada 2021 Ford menutup tiga pabriknya di Brasil dengan beban sekitar $4,1 miliar, dan menghentikan produksi di India setelah kerugian operasional lebih dari $2 miliar dalam sepuluh tahun. Pasar India didominasi Maruti Suzuki, dengan rata-rata harga mobil baru sekitar $10.000.</p>",
+  qs:[
+   ["Posisikan Ford sebelum 2006 dan sesudah One Ford pada grid dua tekanan (Figure 8.3). Mengapa Ford berpindah, dan motif ekspansi global mana (Unit 2) yang ingin diraihnya?","Sebelum 2006: localization tingkat kawasan; responsivitas tinggi tetapi biaya tinggi karena duplikasi platform. Sesudah: bergerak ke global standardization (atau transnational bila mempertahankan sedikit penyesuaian). Alasan: tekanan biaya naik karena pesaing efisien (Toyota, Hyundai) dan biaya pengembangan model yang besar. Motif: skala (biaya pengembangan $1 miliar dibagi ke volume global, platform lebih sedikit), efek pembelajaran (pabrik identik), dan location economies. Jawaban kuat menyebut angka 15 → 8 platform dan 3,9 → 5,7 model per platform."],
+   ["Epilog Brasil dan India menunjukkan batas standardisasi. Gunakan empat sumber tekanan responsivitas lokal dan CAGE untuk menjelaskan mengapa produk global Ford gagal di India.","Selera dan daya beli: pasar India sangat sensitif harga (rata-rata harga mobil baru sekitar $10.000) dan didominasi mobil kecil murah; produk global Ford terlalu mahal. Distribusi dan layanan: jaringan Maruti Suzuki sangat luas. Jarak ekonomi (E pada CAGE) besar antara AS dan India; jarak administratif (tarif, regulasi) juga. Kesimpulan: standardisasi global efektif di pasar yang mirip, tetapi pasar berkembang dengan selera dan daya beli berbeda menuntut produk lokal atau mitra lokal. Jawaban kuat menyebut bahwa keluar dari pasar juga keputusan strategi yang sah."],
+   ["Bila Anda penasihat Ford sebelum keluar dari India, apa alternatif selain menutup pabrik? Timbang mode masuk dan aliansi dari Unit 5–6.","Alternatif: aliansi atau JV dengan produsen lokal untuk platform berbiaya rendah (Ford sempat menjajaki kerja sama dengan Mahindra); menjadikan India basis ekspor dengan location economies; fokus pada segmen sempit (pikap, SUV, EV); atau beralih ke impor terbatas. Timbang risiko JV: kehilangan kendali teknologi, perbedaan tujuan. Jawaban kuat membandingkan setidaknya dua opsi dengan biaya, risiko, dan kendali, lalu merekomendasikan satu dengan alasan."]
+  ]},
+ {id:"c2",t:"Studi Kasus 2 — Globalisasi Starbucks: mode masuk yang berbeda untuk pasar yang berbeda",src:"Jones, Schilling & Hill (2019), Closing Case, hlm. 272–273",
+  body:"<p>Starbucks memiliki lebih dari <b>24.000 gerai</b>, sekitar 40% di antaranya di sekitar 70 negara di luar AS. Inspirasinya datang dari kedai espresso Italia yang dialami Howard Schultz; konsep \"third place\" (tempat ketiga antara rumah dan kantor) menjadi inti modelnya. Pada 1995 Starbucks sudah punya sekitar 700 gerai di AS dan mulai mencari pertumbuhan di luar negeri.</p><p><b>Jepang (1996):</b> Starbucks membentuk <b>JV 50/50 dengan Sazaby</b>, peritel lokal; investasi awal sekitar $10 juta, Starbucks melisensikan format, memberi pelatihan, dan sejak 2001 memberi opsi saham kepada karyawan Jepang. Pada 2014 Starbucks Jepang memiliki 1.034 gerai. <b>Inggris (1998):</b> Starbucks <b>mengakuisisi Seattle Coffee Company</b> (60 gerai) senilai $84 juta; pada 2014 ada sekitar 530 gerai. Di banyak negara Asia lain Starbucks memakai <b>lisensi</b>, sementara di Eropa (Swiss, Prancis, Jerman) memakai JV.</p><p>Di Prancis, Starbucks menyesuaikan resep minuman dan menambah tempat duduk karena kebiasaan minum kopi yang berbeda. Starbucks juga membeli kopi Fair Trade sejak 2000, dan pada 2017 sekitar 95,3% kopinya bersumber secara etis.</p>",
+  qs:[
+   ["Mengapa Starbucks memilih JV di Jepang, akuisisi di Inggris, dan lisensi di banyak negara Asia? Kaitkan dengan logika mode masuk di Unit 5.","Keunggulan Starbucks adalah know-how manajemen dan merek, sehingga lisensi dan JV relatif aman karena merek dilindungi hukum merek dagang. Jepang: JV membawa pengetahuan lokal (lokasi, sewa, budaya) dan berbagi risiko. Inggris: akuisisi Seattle Coffee memberi jaringan siap pakai dan kendali penuh di pasar yang mirip. Asia lain: lisensi memberi ekspansi cepat dengan modal kecil di pasar yang beragam. Jawaban kuat juga menyebut kekurangan setiap mode (kendali mutu pada lisensi, berbagi laba pada JV, biaya dan risiko integrasi pada akuisisi)."],
+   ["Di mana posisi Starbucks pada grid dua tekanan? Apakah penyesuaian di Prancis mengubah strateginya menjadi lokalisasi?","Starbucks sebagian besar menstandarkan merek, format, dan menu inti (cenderung global standardization atau transnational), dengan penyesuaian terbatas (resep di Prancis, tempat duduk lebih banyak, menu lokal di Asia). Penyesuaian tidak otomatis berarti lokalisasi; pertanyaannya apakah inti produk dan rantai nilai tetap global. Jawaban kuat menimbang tekanan biaya (pengadaan kopi global, skala) dan tekanan lokal (budaya minum kopi), lalu memilih transnational dengan alasan."],
+   ["Rancang strategi masuk Starbucks atau jaringan kopi serupa ke satu negara ASEAN yang belum jenuh. Mode apa, dengan mitra seperti apa, dan bagaimana mengelola risikonya?","Contoh: lisensi atau JV dengan grup ritel lokal yang kuat (pola yang lazim di ASEAN) karena pengetahuan lokasi dan regulasi. Kriteria mitra: membantu tujuan strategis, visi sama, reputasi tidak oportunistik. Struktur: standar operasional dan audit mutu, hak pemutusan bila mutu turun (pelajaran Burberry), insentif bagi staf lokal. Jawaban kuat menyebut cara mengukur keberhasilan (pertumbuhan gerai, penjualan per gerai, skor mutu)."]
+  ]},
+ {id:"c3",t:"Studi Kasus 3 — 🇮🇩 DNGA Toyota–Daihatsu: Indonesia sebagai basis platform dan ekspor",src:"Slide kuliah (siaran pers Toyota–Daihatsu 4 Okt 2016; Daihatsu DNGA 2019; detikOto 2025 dan 28 Jul 2026)",
+  body:"<p>Toyota mengambil alih seluruh saham Daihatsu pada 2016 dan, sejak Januari 2017, menyerahkan pengembangan mobil kompak untuk pasar berkembang kepada Daihatsu (<em>Emerging-market Compact Car Company</em>). Pada 2019 Daihatsu meluncurkan <b>DNGA (Daihatsu New Global Architecture)</b>, platform modular untuk mobil kecil.</p><p>Platform <b>DNGA-B</b> dipakai Toyota Avanza, Veloz, Daihatsu Xenia, dan Perodua Alza (Malaysia); <b>DNGA-A</b> dipakai Raize/Rocky/Ativa dan Agya/Ayla/Axia. Menurut data di slide, berbagi komponen antarmodel di atas 80%, pengembangan sekitar 1,5 kali lebih cepat, dan penghematan sekitar 30% untuk belanja modal dan waktu pengembangan.</p><p>Indonesia menjadi basis ekspor: Toyota menyumbang sekitar 61% ekspor mobil utuh (CBU) Indonesia pada 2024 ke lebih dari 80 negara. Pada Januari–Juni 2026, Avanza dan Veloz diekspor 32.571 unit, dengan tujuan Asia 57,8%, Amerika 29,5%, dan Timur Tengah 12,0%. Catatan risiko: pada Desember 2023 terungkap manipulasi uji keselamatan di Daihatsu, yang sempat menghentikan pengiriman sejumlah model.</p>",
+  qs:[
+   ["Apakah DNGA lebih tepat disebut global standardization atau transnational? Bandingkan dengan One Ford dan Caterpillar.","Argumen transnational: platform dan komponen bersama (>80%) memberi skala, tetapi produk akhirnya dirancang untuk kebutuhan pasar berkembang (MPV tujuh penumpang, harga terjangkau) dan diberi variasi merek dan fitur per pasar (Avanza, Xenia, Alza); kompetensi mengalir dari anak perusahaan (Daihatsu dan Indonesia) ke jaringan, mirip Caterpillar. Argumen global standardization: arsitektur seragam dan ekspor dari satu basis. Jawaban kuat memilih satu dengan alasan dan menunjukkan bedanya dengan One Ford (yang menstandarkan untuk pasar maju dan gagal di India)."],
+   ["Motif ekspansi apa yang membuat Indonesia dipilih sebagai basis produksi dan ekspor? Gunakan location economies dan Porter's diamond.","Location economies: pasar domestik besar untuk MPV (kondisi permintaan), klaster pemasok otomotif di Jawa Barat (industri terkait dan pendukung), tenaga kerja terampil dan biaya kompetitif (faktor), serta rivalitas ketat di segmen LCGC/MPV. Skala: volume domestik plus ekspor menurunkan biaya per unit. Kompetensi anak perusahaan: Daihatsu dan Toyota Indonesia memiliki keahlian mobil kompak. Jawaban kuat juga menyebut hambatan: biaya logistik, kurs, dan tarif di negara tujuan."],
+   ["Skandal uji keselamatan Daihatsu (2023) menunjukkan risiko strategi platform bersama. Apa risikonya, dan bagaimana tata kelola seharusnya dirancang?","Risiko: masalah di satu titik (desain atau pengujian platform) menular ke banyak model, merek, dan negara sekaligus; reputasi Toyota ikut terdampak; ekspor terganggu. Tata kelola: pengujian independen, audit oleh induk dan regulator di setiap pasar, budaya yang membolehkan bawahan menolak tekanan target (kaitkan dengan Bab 10), serta rencana kontinjensi pasokan. Jawaban kuat mengaitkan bahwa makin terstandar, makin penting kendali mutu terpusat."]
+  ]},
+ {id:"c4",t:"Studi Kasus 4 — 🇮🇩 Indomie: dari ekspor ke lisensi, joint venture, dan akuisisi",src:"CNBC Indonesia (28 Agu 2020; 7 Jul 2023); Bisnis.com (23 & 26 Mei 2020); Dufil Prima Foods; The Business Year; Indofood",
+  body:"<p>Indomie mulai diekspor ke negara tetangga sejak 1980-an dan kini dijual di lebih dari 80–100 negara. Jalurnya ke pasar global tidak satu:</p><ul><li><b>Nigeria:</b> Tolaram Group (Singapura) memperkenalkan Indomie ke Nigeria lewat impor pada 1988, ketika mi hampir tidak dikenal di sana. Produksi lokal dimulai sebagai <b>joint venture Tolaram–Salim Group</b> (pemegang saham utama Indofood); Dufil Prima Foods berawal sebagai JV 50:50 sampai 2018, ketika Kellogg's ikut berinvestasi melalui Tolaram Africa Foods. Rasa dikembangkan khusus untuk lidah Nigeria, dan Dufil kini mengoperasikan beberapa pabrik di sana.</li><li><b>Timur Tengah, Afrika, Eropa Tenggara:</b> Pinehill Company memproduksi mi instan di Arab Saudi, Nigeria, Turki, Mesir, Kenya, Maroko, dan Serbia dengan merek Indomie berdasarkan <b>perjanjian lisensi</b> dengan Indofood Sukses Makmur.</li><li><b>2020:</b> Indofood CBP (ICBP) <b>mengakuisisi seluruh saham Pinehill</b> senilai sekitar US$2,99 miliar (± Rp41,6 triliun), sebagian besar didanai pinjaman sindikasi. Pada hari pengumuman rencana akuisisi (Februari 2020), saham ICBP turun sekitar 6%.</li></ul><p>Situs Indofood menyebut divisi mi sebagai pemimpin pasar di Indonesia, Arab Saudi, Mesir, Nigeria, Uni Emirat Arab, dan Turki.</p>",
+  qs:[
+   ["Petakan perjalanan Indomie pada spektrum lima mode masuk. Mengapa urutan ekspor → JV/lisensi → akuisisi masuk akal menurut logika buku?","Ekspor: biaya dan risiko rendah untuk menguji pasar, tetapi biaya transportasi dan tarif tinggi untuk produk murah dan bervolume (mi instan), sehingga produksi lokal dibutuhkan. JV dengan Tolaram: pengetahuan pasar dan distribusi lokal di negara yang belum mengenal mi, berbagi risiko politik dan biaya. Lisensi ke Pinehill: ekspansi cepat dengan modal kecil; keunggulan Indomie berupa merek dan resep (know-how manajemen dan pemasaran) relatif aman dilisensikan. Akuisisi Pinehill: mengambil kendali penuh atas arus kas, koordinasi strategi global, dan skala setelah pasar terbukti. Jawaban kuat menyebut kekurangan tiap tahap."],
+   ["Akuisisi US$2,99 miliar membuat saham ICBP turun saat diumumkan. Apa risiko berpindah dari lisensi ke kepemilikan penuh, dan apa yang diperoleh ICBP?","Risiko: biaya dan risiko tertinggi (Table 8.1), utang besar dan beban bunga, risiko kurs dan politik di negara Timur Tengah dan Afrika, integrasi organisasi. Yang diperoleh: kendali penuh atas merek di pasar besar (risiko merek seperti Burberry berkurang), konsolidasi laba yang sebelumnya hanya royalti, platform untuk ekspansi baru, dan koordinasi pengadaan. Jawaban kuat menimbang apakah harga yang dibayar sebanding dengan kendali dan pertumbuhan, serta menyebut kemungkinan konflik kepentingan karena transaksi terjadi di dalam grup yang sama (afiliasi Salim)."],
+   ["Posisikan Indomie pada grid dua tekanan. Apakah strateginya global standardization, localization, atau transnational?","Tekanan biaya tinggi (produk murah, persaingan harga, bahan baku gandum global) dan tekanan lokal juga tinggi (rasa, ukuran kemasan, dan halal berbeda; Indomie Nigeria berbeda dari Indonesia). Strategi mendekati transnational: merek, teknologi produksi, dan pengadaan dikelola sebagai jaringan, sementara rasa dan pemasaran dilokalkan, dan pengetahuan pasar Afrika dari mitra lokal mengalir ke grup. Jawaban kuat memberi bukti dari kasus dan mengakui bahwa struktur kepemilikan yang tersebar (JV, lisensi, afiliasi) menyulitkan koordinasi transnasional."]
+  ]},
+ {id:"c5",t:"Studi Kasus 5 — 🇮🇩 Baterai kendaraan listrik: Porter's diamond, mode masuk, dan aliansi",src:"Slide kuliah; Bisnis.com (17 & 23 Apr 2025; 19 Sep 2025); CNBC Indonesia (28 Apr 2025); Katadata (2025); Fortune IDN (2025); Antara (2025)",
+  body:"<p>Sejak melarang ekspor bijih nikel pada 2020, Indonesia ingin naik dari penambang menjadi pembuat baterai kendaraan listrik. Proyek terpadu dari tambang sampai sel baterai disusun bersama Indonesia Battery Corporation (IBC), konsorsium BUMN, dan mitra asing dalam bentuk beberapa <b>joint venture</b>.</p><p>Pada 3 Juli 2024 diresmikan pabrik sel baterai pertama di Karawang, PT HLI Green Power, <b>JV Hyundai Motor Group dan LG Energy Solution</b>. Namun pada April 2025, konsorsium LG keluar dari proyek terpadu \"Titan\" (komitmen sekitar US$9,8 miliar) dengan alasan kondisi pasar dan iklim investasi; pemerintah menyatakan justru meminta LG mundur karena negosiasi terlalu lama. Posisinya diambil alih <b>Huayou</b> (Tiongkok) bersama IBC dan Antam; groundbreaking-nya beberapa kali mundur. Proyek lain bersama anak usaha CATL (\"Dragon\") tetap berjalan, termasuk pabrik sel 15 GWh di Karawang yang mulai dibangun pada 2024. LG tetap melanjutkan HLI Green Power.</p>",
+  qs:[
+   ["Nilai diamond Indonesia untuk industri baterai kendaraan listrik (gunakan penilai di Unit 1). Atribut mana yang kuat dan mana yang lemah? Bedakan faktor dasar dan faktor lanjutan.","Faktor dasar kuat: cadangan nikel besar. Faktor lanjutan lemah–sedang: teknologi pemurnian dan sel baterai sebagian besar milik mitra asing; SDM teknik dan riset baterai masih terbatas. Permintaan lokal: pasar EV domestik masih kecil, sehingga kurang mendorong inovasi. Industri terkait: klaster otomotif di Jawa Barat dan kawasan smelter, tetapi pemasok bahan kimia dan prekursor belum lengkap. Rivalitas: didominasi beberapa konsorsium besar dengan dukungan negara. Jawaban kuat menyimpulkan bahwa keunggulan berbasis faktor dasar rentan, dan menyebut investasi yang menaikkan faktor lanjutan."],
+   ["Dari sudut pandang LG, CATL, atau Huayou, mengapa joint venture dengan BUMN dipilih, bukan anak perusahaan milik penuh? Apa risikonya bagi masing-masing pihak?","Bagi investor asing: akses cadangan nikel dan izin, penerimaan politik, berbagi biaya dan risiko (buku: JV kadang satu-satunya mode yang diterima secara politik). Risiko: kehilangan kendali teknologi (pemurnian, kimia katoda, sel), perbedaan tujuan dan kecepatan keputusan (tercermin pada negosiasi LG yang lama), risiko politik dan perubahan kebijakan. Bagi Indonesia: akses teknologi dan pasar, tetapi risiko menjadi mitra pasif bila tidak belajar (asimetri GM–Toyota). Jawaban kuat menimbang keduanya."],
+   ["Rancang aliansi baterai yang memaksimalkan pembelajaran bagi pihak Indonesia, dengan tiga kunci aliansi (Unit 6). Apa indikator bahwa Indonesia benar-benar belajar, bukan sekadar menjadi lokasi produksi?","Pemilihan mitra: kapabilitas teknologi, visi jangka panjang yang sama (pasar EV, bukan hanya akses bijih), reputasi tidak oportunistik. Struktur: kesepakatan transfer teknologi dan pelatihan, porsi manajer dan insinyur Indonesia di posisi teknis inti, hak lisensi teknologi bertahap, klausul keluar yang jelas. Pengelolaan: tim pembelajaran khusus yang memusatkan dan menyebarkan pengetahuan (pelajaran Toyota di Georgetown), kerja sama dengan perguruan tinggi untuk riset baterai. Indikator: jumlah insinyur lokal di R&D, paten bersama atau paten lokal, porsi komponen dan prekursor buatan dalam negeri, kemampuan merancang sel sendiri."]
+  ]}
+];
+
+var LO_NAMES={1:"Lingkungan global & diamond",2:"Motif ekspansi",3:"Tekanan biaya vs lokal",4:"Empat strategi global",5:"Mode masuk",6:"Aliansi strategis"};
+var FINAL=[
+ [1,"Globalisasi pasar berarti…",["Produksi dipindah ke negara berupah rendah","Pasar nasional yang terpisah melebur menjadi satu pasar global untuk produk dasar yang sama","Pemerintah menghapus semua tarif","Perusahaan hanya menjual di dalam negeri"],1,"Contoh: Coca-Cola, Starbucks, iPhone."],
+ [1,"Menurut buku, rata-rata tarif barang manufaktur antarnegara maju turun dari sekitar 40% menjadi…",["Sekitar 20%","Sekitar 10%","Di bawah 4%","Nol"],2,"Turunnya hambatan perdagangan dan investasi mendorong globalisasi."],
+ [1,"Implikasi globalisasi bagi persaingan menurut buku, KECUALI…",["Batas industri melewati batas negara","Rivalitas makin intens","Peluang pasar baru terbuka","Pesaing asing tidak lagi relevan"],3,"Justru pesaing potensial bisa datang dari luar negeri."],
+ [1,"Ketiadaan pesaing domestik yang kuat menurut Porter cenderung…",["Melahirkan pesaing kelas dunia","Melemahkan dorongan berinovasi; rivalitas domestik yang ketat justru melahirkan pemain kelas dunia","Tidak berpengaruh","Menurunkan biaya faktor"],1,"Atribut strategi, struktur, dan rivalitas."],
+ [1,"Contoh 'industri terkait dan pendukung' dalam buku adalah…",["Baja khusus Swedia yang mendukung industri bantalan bola","Konsumen kamera Jepang","Insinyur di puncak perusahaan Jerman","Upah murah di Tiongkok"],0,"Juga industri pewarna Swiss yang melahirkan farmasi."],
+ [1,"Contoh arus balik globalisasi yang dicatat buku adalah…",["Pembentukan WTO","Brexit dan penarikan AS dari TPP","Penurunan tarif ASEAN","Kenaikan FDI 1990-an"],1,"Juga tarif AS atas panel surya, mesin cuci, baja, dan aluminium."],
+ [2,"Perusahaan multinasional adalah perusahaan yang…",["Dimiliki investor asing","Berbisnis di dua atau lebih pasar nasional","Berkantor pusat di negara maju","Hanya mengekspor"],1,"Definisi buku hlm. 245."],
+ [2,"Location economies adalah…",["Diskon dari pemasok lokal","Manfaat ekonomi dari menjalankan aktivitas penciptaan nilai di lokasi optimal","Insentif pajak daerah","Biaya sewa gedung yang rendah"],1,"Bisa menurunkan biaya atau meningkatkan diferensiasi."],
+ [2,"Empat cara ekspansi global menaikkan profitabilitas menurut buku adalah perluasan pasar, skala, location economies, dan…",["Penghindaran pajak","Memanfaatkan kompetensi anak perusahaan global","Lobi politik","Pengurangan karyawan"],1,"Contoh McDonald's Prancis."],
+ [2,"Tantangan bagi manajer korporat agar kompetensi anak perusahaan bisa dimanfaatkan, KECUALI…",["Rendah hati bahwa inovasi bisa lahir di mana saja","Sistem insentif yang mendorong eksperimen","Melarang anak perusahaan bereksperimen","Menjadi fasilitator transfer pengetahuan"],2,"Buku justru menganjurkan eksperimen."],
+ [2,"Wal-Mart memakai volume global untuk menekan harga pemasok. Ini termasuk sumber…",["Location economies","Skala: daya tawar dari volume","Responsivitas lokal","Lisensi"],1,"Bagian dari skala dari volume global."],
+ [3,"Berikut kondisi yang memperkuat tekanan pengurangan biaya, KECUALI…",["Produk komoditas dengan kebutuhan universal","Pesaing utama berada di lokasi berbiaya rendah","Kelebihan kapasitas yang persisten","Perbedaan selera konsumen yang besar antarnegara"],3,"Perbedaan selera adalah sumber tekanan responsivitas lokal."],
+ [3,"Empat sumber tekanan responsivitas lokal adalah selera, infrastruktur dan kebiasaan, saluran distribusi, dan…",["Tuntutan pemerintah tuan rumah","Suku bunga","Kurs","Ukuran perusahaan"],0,"Misalnya aturan kandungan lokal dan uji klinis."],
+ [3,"Menurut buku, gagasan Levitt bahwa selera dunia menyatu…",["Sepenuhnya terbukti","Belum terbukti; perbedaan selera antarnegara masih nyata","Hanya berlaku di Eropa","Tidak pernah dibahas"],1,"Contoh pikap di Amerika Utara vs Eropa."],
+ [3,"Munculnya regionalisme berarti…",["Setiap negara harus dilayani produk yang berbeda","Konvergensi selera dan regulasi di kawasan sehingga lokalisasi bisa dilakukan tingkat kawasan","Perdagangan antarkawasan dilarang","Semua perusahaan harus pindah ke Eropa"],1,"Namun perbedaan antarnegara di kawasan tetap ada."],
+ [3,"Dalam Figure 8.2, perusahaan yang menghadapi tekanan biaya tinggi DAN tekanan lokal tinggi digambarkan sebagai…",["Perusahaan A","Perusahaan B","Perusahaan C","Tidak ada"],2,"Kondisi tersulit karena kedua tekanan bertentangan."],
+ [4,"Global standardization strategy cocok bila…",["Tekanan lokal tinggi","Tekanan biaya tinggi dan tekanan lokal rendah","Kedua tekanan rendah","Perusahaan baru berdiri"],1,"Contoh Intel, Texas Instruments."],
+ [4,"Kelemahan utama localization strategy adalah…",["Tidak responsif terhadap selera lokal","Duplikasi fungsi sehingga sulit menekan biaya","Terlalu murah","Tidak memerlukan anak perusahaan"],1,"Layak bila nilai tambah lokal menutup biaya duplikasi."],
+ [4,"Pada transnational strategy, keterampilan dan produk mengalir…",["Hanya dari pusat ke anak perusahaan","Hanya dari anak perusahaan ke pusat","Ke segala arah: pusat ke anak, anak ke pusat, dan antar-anak perusahaan","Tidak mengalir"],2,"Bartlett dan Ghoshal."],
+ [4,"International strategy cocok bila…",["Kedua tekanan rendah dan perusahaan punya kompetensi unik yang belum dimiliki pesaing","Tekanan biaya sangat tinggi","Tekanan lokal sangat tinggi","Pesaing efisien sudah banyak"],0,"Contoh Xerox 1960-an, P&G historis, Microsoft."],
+ [4,"Figure 8.4 menunjukkan bahwa seiring menguatnya persaingan…",["Strategi international dan localization makin tidak layak","Semua perusahaan harus beralih ke lokalisasi","Strategi tidak perlu berubah","Tekanan biaya menurun"],0,"Perusahaan perlu bergeser ke global standardization atau transnational."],
+ [4,"Kritik Ghemawat (HBR 2001) terhadap tesis globalisasi pasar dirumuskan dalam kerangka…",["SWOT","CAGE: Cultural, Administrative, Geographic, Economic","BCG","Five Forces"],1,"Distance Still Matters. Di luar buku Jones dkk."],
+ [5,"Mode masuk yang paling murah dan berisiko paling rendah, tetapi tidak bisa meraih skala dan location economies, adalah…",["Anak perusahaan milik penuh","Lisensi","Joint venture","Akuisisi"],1,"Lisensee menyediakan modal."],
+ [5,"Masalah utama waralaba internasional menurut buku adalah…",["Biaya terlalu tinggi","Kendali mutu","Kehilangan paten","Tidak ada royalti"],1,"Dikurangi dengan anak perusahaan regional atau JV."],
+ [5,"Mengapa Texas Instruments memilih anak perusahaan milik penuh di Jepang?",["Lebih murah","Strategi koordinasi globalnya menuntut anak perusahaan siap mengikuti keputusan pusat, termasuk menanggung rugi, yang tidak akan diterima mitra JV","Pemerintah Jepang mewajibkannya","Tidak ada mitra lokal"],1,"Juga melindungi teknologi."],
+ [5,"Menurut buku, perusahaan yang menghadapi tekanan biaya sangat tinggi sebaiknya…",["Melisensikan semua produknya","Mengekspor dari lokasi optimal dan mendirikan anak perusahaan pemasaran milik penuh","Membentuk banyak JV kecil","Memakai waralaba"],1,"Meraih location dan scale economies dengan kendali ketat."],
+ [5,"Pengecualian terhadap anjuran menghindari lisensi bagi perusahaan berbasis teknologi adalah bila…",["Teknologi sangat rahasia","Teknologi diperkirakan cepat ditiru, sehingga lisensi cepat bisa menjadikannya standar dominan","Pasar kecil","Mitra lokal meminta"],1,"Juga menjadi sumber royalti."],
+ [5,"Anak perusahaan milik penuh dapat dibangun melalui…",["Hanya greenfield","Greenfield atau akuisisi","Hanya lisensi","Hanya ekspor"],1,"Akuisisi lebih cepat tetapi membawa masalah integrasi."],
+ [6,"Kritik 'hollowing out' terhadap aliansi berarti…",["Aliansi terlalu mahal","Aliansi memberi pesaing jalan murah ke teknologi dan pasar sehingga perusahaan kehilangan kompetensi","Aliansi selalu gagal","Aliansi dilarang hukum"],1,"Buku menilai kritik ini berlebihan."],
+ [6,"Opportunism dalam konteks aliansi adalah…",["Mencari peluang pasar baru","Mencari kepentingan sendiri, sering dengan tipu daya","Berbagi biaya R&D","Menyusun kontrak jangka panjang"],1,"Definisi buku hlm. 269."],
+ [6,"Pemilihan mitra aliansi yang baik ditandai, KECUALI…",["Membantu mencapai tujuan strategis","Berbagi visi tentang tujuan aliansi","Punya reputasi oportunistik","Tidak berusaha mengeksploitasi aliansi untuk kepentingan sempit"],2,"Mitra yang baik punya reputasi bermain adil."],
+ [6,"Pelajaran utama asimetri belajar GM–Toyota adalah…",["Aliansi selalu merugikan pihak Barat","Manfaat aliansi bergantung pada kesungguhan belajar dan menyebarkan pengetahuan ke dalam organisasi","Toyota melanggar kontrak","GM seharusnya tidak beraliansi"],1,"Toyota mentransfer pengetahuan ke Georgetown; GM menyebar manajernya."],
+ [6,"Manfaat aliansi strategis menurut buku, KECUALI…",["Memudahkan masuk pasar asing","Berbagi biaya tetap dan risiko","Menggabungkan keahlian komplementer","Menjamin mitra tidak pernah menjadi pesaing"],3,"Mitra aliansi justru pesaing aktual atau potensial."]
+];
+
+/* ---------------- rubrik ---------------- */
+var RUB={
+ c1_0:{need:3,cr:[["Posisi sebelum","sebelum|lokalisasi|localization|otonomi|regional","Di mana posisi sebelum 2006?"],["Posisi sesudah","global standardization|standardisasi|transnational|transnasional","Di mana sesudah One Ford?"],["Angka kasus","15|8 platform|3,9|5,7|sepertiga|1 miliar","Gunakan angka kasus."],["Motif","skala|pembelajaran|learning|location|biaya tetap","Motif apa yang diraih?"]],self:["Saya menjelaskan pergeseran, bukan hanya posisi akhir"]},
+ c1_1:{need:3,cr:[["Selera/daya beli","selera|daya beli|harga|10.000|murah","Bagaimana selera dan daya beli India?"],["Distribusi/pesaing","maruti|suzuki|jaringan|distribusi|layanan","Siapa yang menguasai pasar?"],["CAGE","cage|ekonomi|administratif|budaya|geografis|jarak","Gunakan CAGE."],["Batas standardisasi","standardisasi|standar|global|batas|tidak cocok","Apa batas standardisasi?"]],self:["Saya tidak menyimpulkan bahwa standardisasi selalu salah"]},
+ c1_2:{need:3,cr:[["Alternatif","jv|joint venture|aliansi|mahindra|ekspor|basis|segmen|impor","Apa alternatifnya?"],["Perbandingan","dibanding|sedangkan|namun|risiko","Bandingkan opsi."],["Kendali/risiko","kendali|teknologi|risiko|biaya","Timbang kendali dan risiko."],["Rekomendasi","rekomendasi|sebaiknya|saya memilih|kesimpulan","Apa rekomendasinya?"]],self:["Saya membandingkan minimal dua opsi"]},
+ c2_0:{need:3,cr:[["Jenis keunggulan","merek|manajemen|know-how|format","Apa jenis keunggulan Starbucks?"],["Jepang","jepang|sazaby|jv|joint venture|50/50","Mengapa JV di Jepang?"],["Inggris","inggris|seattle coffee|akuisisi","Mengapa akuisisi di Inggris?"],["Lisensi","lisensi|license|asia|cepat|modal kecil","Mengapa lisensi di Asia?"]],self:["Saya menyebut kekurangan setiap mode"]},
+ c2_1:{need:3,cr:[["Posisi","global standardization|transnational|transnasional|lokalisasi|localization","Di mana posisinya?"],["Standar","merek|format|menu inti|third place|standar","Apa yang distandarkan?"],["Lokal","prancis|resep|tempat duduk|menu lokal","Apa yang dilokalkan?"],["Dua tekanan","biaya|pengadaan|skala|budaya","Timbang kedua tekanan."]],self:["Saya membedakan penyesuaian kecil dari strategi lokalisasi"]},
+ c2_2:{need:3,cr:[["Negara & mode","vietnam|filipina|kamboja|laos|myanmar|malaysia|thailand|lisensi|jv|waralaba|anak perusahaan","Negara dan mode apa?"],["Mitra","mitra|partner|grup ritel|reputasi|visi","Kriteria mitra?"],["Struktur/risiko","mutu|audit|pemutusan|kontrak|burberry|insentif","Bagaimana mengelola risiko?"],["Ukuran","gerai|penjualan|skor|ukuran|indikator","Bagaimana mengukurnya?"]],self:["Rancangan saya realistis untuk modal dan risiko yang ada"]},
+ c3_0:{need:3,cr:[["Pilihan","transnational|transnasional|global standardization|standardisasi","Strategi mana?"],["Bukti platform","80|platform|komponen|dnga|modular","Bukti dari platform?"],["Pasar berkembang","pasar berkembang|mpv|harga|avanza|xenia|alza","Kebutuhan lokal apa?"],["Pembanding","one ford|caterpillar|india","Bandingkan dengan kasus buku."]],self:["Saya memilih satu posisi dan memberi alasan"]},
+ c3_1:{need:3,cr:[["Location economies","location|lokasi|biaya|basis ekspor","Mengapa lokasi ini?"],["Diamond","diamond|faktor|permintaan|klaster|pemasok|rivalitas","Gunakan diamond."],["Skala","skala|volume|ekspor|80 negara|61","Bagaimana skala diraih?"],["Hambatan","logistik|kurs|tarif|hambatan|risiko","Apa hambatannya?"]],self:["Saya menyebut kekuatan dan kelemahan Indonesia"]},
+ c3_2:{need:3,cr:[["Risiko menular","menular|banyak model|seluruh|platform bersama|satu titik","Mengapa risikonya besar?"],["Dampak","reputasi|ekspor|pengiriman|toyota","Dampaknya?"],["Tata kelola","independen|audit|regulator|pengujian","Tata kelola apa?"],["Budaya","budaya|tekanan target|menolak|etika|bab 10","Kaitkan dengan budaya etika."]],self:["Saya menghubungkan standardisasi dengan kebutuhan kendali mutu"]},
+ c4_0:{need:3,cr:[["Urutan mode","ekspor|jv|joint venture|lisensi|akuisisi","Petakan urutan mode."],["Alasan ekspor","transportasi|tarif|volume|murah","Mengapa ekspor tidak cukup?"],["Alasan JV/lisensi","lokal|tolaram|distribusi|merek|modal kecil|risiko","Mengapa JV atau lisensi?"],["Alasan akuisisi","kendali|koordinasi|laba|royalti|pinehill","Mengapa akhirnya akuisisi?"]],self:["Saya menyebut kekurangan tiap tahap"]},
+ c4_1:{need:3,cr:[["Risiko","utang|bunga|kurs|politik|integrasi|biaya","Apa risikonya?"],["Manfaat","kendali|konsolidasi|royalti|merek|platform|pengadaan","Apa manfaatnya?"],["Harga & pasar","2,99|41|harga|saham|turun","Apakah harganya sepadan?"],["Afiliasi","afiliasi|salim|grup|konflik kepentingan|pihak berelasi","Apa isu transaksi dalam grup?"]],self:["Saya menimbang manfaat dan risiko dengan bukti"]},
+ c4_2:{need:3,cr:[["Tekanan biaya","biaya|harga|gandum|murah|persaingan","Bukti tekanan biaya?"],["Tekanan lokal","rasa|nigeria|halal|kemasan|selera","Bukti tekanan lokal?"],["Strategi","transnational|transnasional|lokalisasi|standardisasi","Strategi mana?"],["Kendala koordinasi","kepemilikan|lisensi|koordinasi|afiliasi|tersebar","Apa kendala koordinasinya?"]],self:["Saya mendasarkan posisi pada bukti kasus"]},
+ c5_0:{need:3,cr:[["Faktor dasar","nikel|cadangan|bijih|faktor dasar","Faktor dasar?"],["Faktor lanjutan","teknologi|sdm|insinyur|riset|faktor lanjutan","Faktor lanjutan?"],["Atribut lain","permintaan|ev domestik|klaster|pemasok|rivalitas","Atribut lain?"],["Kesimpulan","rentan|kesimpulan|investasi|naik kelas","Apa kesimpulannya?"]],self:["Saya membedakan faktor dasar dan faktor lanjutan"]},
+ c5_1:{need:3,cr:[["Alasan JV","akses|izin|politik|berbagi|risiko|bumn","Mengapa JV?"],["Risiko teknologi","teknologi|kendali|katoda|sel|pemurnian","Risiko teknologi?"],["Risiko lain","negosiasi|tujuan|kebijakan|lambat|lg","Risiko lain?"],["Sisi Indonesia","belajar|pasif|asimetri|indonesia","Bagaimana dari sisi Indonesia?"]],self:["Saya menimbang kepentingan kedua pihak"]},
+ c5_2:{need:3,cr:[["Pemilihan mitra","mitra|reputasi|visi|kapabilitas","Kriteria mitra?"],["Struktur","transfer teknologi|pelatihan|klausul|lisensi|porsi","Struktur aliansi?"],["Pengelolaan/belajar","belajar|tim|menyebar|perguruan tinggi|georgetown","Bagaimana belajar?"],["Indikator","paten|insinyur|komponen|indikator|porsi|\\d+","Indikator pembelajaran?"]],self:["Indikator saya membedakan belajar dari sekadar menjadi lokasi produksi"]}
+};
+var CONN=["karena","sehingga","akibatnya","oleh karena itu","maka","sebab","menyebabkan","artinya","dengan demikian","namun","tetapi","sedangkan","jika","bila","agar","membuat","berdampak","because","therefore"];
+var LV=["Belum terlihat","Perlu diperkuat","Cukup","Baik","Sangat baik"];
+
+/* ---------------- glossary ---------------- */
+var GLOSS=[
+ ["Globalisasi produksi","Menyebar aktivitas produksi ke lokasi dengan biaya dan mutu faktor terbaik"],
+ ["Globalisasi pasar","Pasar nasional yang terpisah melebur menjadi satu pasar global"],
+ ["Porter's diamond","Faktor; permintaan; industri terkait & pendukung; strategi, struktur & rivalitas"],
+ ["Faktor dasar vs lanjutan","Lahan, tenaga kerja, bahan baku vs know-how teknologi, kecanggihan manajerial, infrastruktur"],
+ ["Multinational company","Perusahaan yang berbisnis di dua atau lebih pasar nasional"],
+ ["Location economies","Manfaat ekonomi dari menjalankan aktivitas penciptaan nilai di lokasi optimal"],
+ ["Kompetensi anak perusahaan","Sumber daya bernilai yang lahir di anak perusahaan dan ditransfer ke jaringan global"],
+ ["Tekanan pengurangan biaya","Kuat pada produk komoditas dengan kebutuhan universal, pesaing berbiaya rendah, kelebihan kapasitas, pembeli kuat"],
+ ["Tekanan responsivitas lokal","Dari selera, infrastruktur & kebiasaan, saluran distribusi, tuntutan pemerintah tuan rumah"],
+ ["Regionalisme","Konvergensi selera dan regulasi di suatu kawasan sehingga lokalisasi bisa di tingkat kawasan"],
+ ["Global standardization strategy","Strategi biaya rendah berskala global dengan produk standar"],
+ ["Localization strategy","Menyesuaikan produk, pemasaran, dan strategi dengan kondisi tiap negara"],
+ ["Transnational strategy","Biaya rendah, diferensiasi lokal, dan aliran keterampilan ke segala arah"],
+ ["International strategy","Produk dikembangkan di pusat dan dijual relatif sama di semua negara"],
+ ["Ekspor","Memproduksi di dalam negeri dan menjual ke luar negeri"],
+ ["Lisensi","Lisensee asing membeli hak memproduksi produk dengan imbalan royalti"],
+ ["Cross-licensing","Saling bertukar lisensi teknologi untuk mengurangi risiko oportunisme"],
+ ["Waralaba","Lisensi khusus untuk jasa dengan aturan ketat tentang cara berbisnis"],
+ ["Joint venture","Perusahaan yang dimiliki bersama, umumnya 50/50 atau 51/49"],
+ ["Wholly owned subsidiary","Anak perusahaan milik penuh, melalui greenfield atau akuisisi"],
+ ["Global strategic alliance","Kerja sama antara perusahaan dari negara berbeda yang merupakan pesaing aktual atau potensial"],
+ ["Opportunism","Mencari kepentingan sendiri, sering dengan tipu daya"],
+ ["Hollowing out","Kritik bahwa aliansi memberi pesaing jalan murah ke teknologi dan pasar"],
+ ["CAGE","Jarak Cultural, Administrative, Geographic, Economic (Ghemawat, HBR 2001)"],
+ ["Levitt (1983)","The Globalization of Markets: selera dunia menyatu, produk standar menang"]
+];
+
+/* ================= render: sidebar & plan ================= */
+var NAV=[["grp","Mulai"],["home","Beranda","⌂"],["konsep","Peta Konsep","🧭"],["grp","Lingkungan & Motif"],["u1"],["u2"],["grp","Strategi Global"],["u3"],["u4"],["grp","Masuk Pasar & Aliansi"],["u5"],["u6"],["grp","Penerapan & Evaluasi"],["cases","Studi Kasus","📂"],["final","Kuis Akhir","🏁"],["cards","Flashcard","🃏"],["notes","Catatan & Referensi","📝"]];
+function renderSide(){
+  var h="";
+  NAV.forEach(function(n){
+    if(n[0]==="grp"){h+='<div class="grp">'+n[1]+'</div>';return}
+    var u=UNITS.filter(function(x){return x.id===n[0]})[0];
+    if(u){var i=UNITS.indexOf(u)+1;h+='<a href="#'+u.id+'" data-nav="'+u.id+'" class="'+(S.done[u.id]?"done":"")+'"><span class="n">'+(S.done[u.id]?"✓":i)+'</span>'+u.t+'</a>'}
+    else{var dn=(n[0]==="final"&&S.final&&S.final.best>=80)||(n[0]==="cases"&&casesDone()); h+='<a href="#'+n[0]+'" data-nav="'+n[0]+'" class="'+(dn?"done":"")+'"><span class="n ico">'+(dn?"✓":n[2])+'</span>'+n[1]+'</a>'}
+  });
+  $("#side").innerHTML=h; markNav();
+  var pb="";UNITS.forEach(function(u,i){pb+='<tr><td>'+(i+1)+'</td><td><a href="#'+u.id+'">'+u.t+'</a></td><td>'+u.pg+'</td><td class="st '+(S.done[u.id]?"y":"n")+'">'+(S.done[u.id]?"✓ selesai":(S.read[i+1]?"dibaca":"—"))+'</td></tr>'});
+  pb+='<tr><td>'+(UNITS.length+1)+'</td><td><a href="#cases">Studi kasus ('+CASES.length+')</a></td><td>hlm. 236–237, 272–273 + kasus Indonesia</td><td class="st '+(casesDone()?"y":"n")+'">'+(casesDone()?"✓ selesai":"—")+'</td></tr>';
+  pb+='<tr><td>'+(UNITS.length+2)+'</td><td><a href="#final">Kuis akhir</a></td><td>—</td><td class="st '+(S.final&&S.final.best>=80?"y":"n")+'">'+(S.final?("terbaik "+S.final.best+"%"):"—")+'</td></tr>';
+  $("#planBody").innerHTML=pb;
+}
+function casesDone(){var n=0,t=0;CASES.forEach(function(c){c.qs.forEach(function(q,i){t++;if((S.notes[c.id+"_"+i]||"").trim().length>=40)n++})});return n>=t}
+function updateProgress(){
+  var tot=UNITS.length+2,d=0;UNITS.forEach(function(u){if(S.done[u.id])d++});
+  if(casesDone())d++; if(S.final&&S.final.best>=80)d++;
+  var p=Math.round(d/tot*100);$("#progBar").style.width=p+"%";$("#progLbl").textContent=p+"%";
+}
+/* ================= quizzes ================= */
+function seededOrder(key,n){var h=2166136261;for(var c=0;c<key.length;c++){h^=key.charCodeAt(c);h=Math.imul(h,16777619)}var a=[];for(var i=0;i<n;i++)a.push(i);for(var k=n-1;k>0;k--){h=Math.imul(h^(h>>>15),2246822507)>>>0;var r=h%(k+1),x=a[k];a[k]=a[r];a[r]=x}return a}
+function renderQuiz(box,uid){
+  var qs=QZ[uid], h='<div class="lockmsg"><div>🔒 <b>Soal terkunci.</b><br>Baca halaman buku yang ditunjuk, lalu centang "Saya sudah membaca" di atas.</div></div><div class="qbody">';
+  qs.forEach(function(q,i){
+    h+='<div class="q" data-qi="'+i+'"><span class="kind '+(q.k==="r"?"rb":"")+'">'+(q.k==="r"?"📖 Cek bacaan · "+q.pg:"Konsep")+'</span><div class="qt">'+(i+1)+'. '+esc(q.q)+'</div><div class="opts">';
+    seededOrder(uid+"_"+i,q.o.length).forEach(function(j,pos){h+='<button class="opt" data-j="'+j+'"><span class="L">'+"ABCD"[pos]+'</span><span>'+esc(q.o[j])+'</span></button>'});
+    h+='</div><div class="fbx"></div></div>';
+  });
+  h+='<div class="score" id="sc_'+uid+'"></div></div>';
+  box.innerHTML=h;
+  $$(".q",box).forEach(function(qe){
+    var i=+qe.dataset.qi;
+    $$(".opt",qe).forEach(function(b){b.addEventListener("click",function(){answer(uid,i,+b.dataset.j,qe)})});
+    var prev=S.q[uid+"_"+i]; if(prev!=null) paint(uid,i,prev,qe);
+  });
+  lockState(box,uid); scoreUnit(uid);
+}
+function answer(uid,i,j,qe){S.q[uid+"_"+i]=j;paint(uid,i,j,qe);scoreUnit(uid);save();}
+function paint(uid,i,j,qe){
+  var q=QZ[uid][i],ok=j===q.a;
+  $$(".opt",qe).forEach(function(b){var k=+b.dataset.j;b.disabled=true;b.classList.remove("ok","no");if(k===j)b.classList.add(ok?"ok":"no");if(ok&&k===q.a)b.classList.add("ok")});
+  var fb=$(".fbx",qe);
+  fb.innerHTML='<div class="fb '+(ok?"ok":"no")+'"><b>'+(ok?"Tepat.":"Belum tepat.")+'</b>'+(ok?esc(q.e):(q.k==="r"?"Buka kembali "+esc(q.pg)+", dan cari bagian yang relevan.":"Baca ulang ringkasan di atas, lalu coba lagi."))+'</div>'+(ok?"":'<button class="retry">Coba lagi</button>');
+  var r=$(".retry",fb); if(r) r.addEventListener("click",function(){delete S.q[uid+"_"+i];save();$$(".opt",qe).forEach(function(b){b.disabled=false;b.classList.remove("ok","no")});fb.innerHTML="";scoreUnit(uid)});
+}
+function scoreUnit(uid){
+  var qs=QZ[uid],c=0;qs.forEach(function(q,i){if(S.q[uid+"_"+i]===q.a)c++});
+  var el=$("#sc_"+uid); if(el) el.textContent=c+" / "+qs.length+" benar"+(c===qs.length?" · Unit selesai ✓":"");
+  var was=!!S.done[uid]; S.done[uid]=c===qs.length;
+  if(S.done[uid]&&!was){toast("Unit selesai! 🎉");} if(was!==S.done[uid]){save();renderSide();}
+}
+function lockState(box,uid){var n=+uid.slice(1);box.classList.toggle("locked",!S.read[n])}
+
+/* ================= classify ================= */
+function renderClassify(el){
+  var key=el.dataset.widget,w=CL[key],h='';
+  w.it.forEach(function(it,i){
+    h+='<div class="it" data-i="'+i+'"><p>'+esc(it[0])+'</p><div class="chips">';
+    w.o.forEach(function(o){h+='<button class="chip" data-o="'+esc(o)+'">'+esc(o)+'</button>'});
+    h+='</div><div class="why"></div></div>';
+  });
+  h+='<div class="score" style="margin-top:10px"></div>';
+  el.insertAdjacentHTML("beforeend",h);
+  $$(".it",el).forEach(function(row){
+    var i=+row.dataset.i;
+    $$(".chip",row).forEach(function(c){c.addEventListener("click",function(){
+      var it=w.it[i],ok=c.dataset.o===it[1];
+      if(ok){S.cls[key+"_"+i]=1;paintCls(row,it);save();clsScore(el,key)}
+      else{c.classList.add("no");c.disabled=true;$(".why",row).textContent="Belum tepat. Coba pilihan lain.";}
+    })});
+    if(S.cls[key+"_"+i])paintCls(row,w.it[i]);
+  });
+  clsScore(el,key);
+}
+function paintCls(row,it){$$(".chip",row).forEach(function(c){c.disabled=true;c.classList.remove("no");if(c.dataset.o===it[1])c.classList.add("ok")});$(".why",row).innerHTML="✓ "+esc(it[2])}
+function clsScore(el,key){var w=CL[key],c=0;w.it.forEach(function(_,i){if(S.cls[key+"_"+i])c++});$(".score",el).textContent=c+" / "+w.it.length+" tepat"}
+
+
+/* ================= helpers ================= */
+function pnum(v){
+  if(typeof v==="number")return v;
+  var s=String(v==null?"":v).trim().replace(/\s/g,"").replace(/^rp/i,"").replace(/\$/g,"");
+  if(!s)return NaN;
+  if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".")}
+  else if((s.match(/\./g)||[]).length>1||/^-?\d{1,3}\.\d{3}$/.test(s)){s=s.replace(/\./g,"")}
+  return parseFloat(s);
+}
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||"#888"}
+
+/* ================= ordering widgets ================= */
+function ordWidget(id){
+  var box=$("#"+id),steps=ORD[id],order=seededOrder(id,steps.length);
+  S.ord[id]=S.ord[id]||0;
+  function render(){
+    var n=S.ord[id];
+    box.innerHTML=order.map(function(k){var done=k<n;return '<button data-k="'+k+'" class="'+(done?"done":"")+'"'+(done?" disabled":"")+'><span class="n">'+(done?(k+1):"?")+'</span><span>'+esc(steps[k])+'</span></button>'}).join("")+(n>=steps.length?'<p class="hint" style="margin:4px 0 0">✓ Urutan benar. <button class="retry" data-reset="1">Ulangi</button></p>':'');
+    $$("button[data-k]",box).forEach(function(b){b.addEventListener("click",function(){
+      var k=+b.dataset.k;
+      if(k===S.ord[id]){S.ord[id]++;save();render();if(S.ord[id]>=steps.length)toast("Urutan benar! 🎉")}
+      else{b.classList.add("shake");setTimeout(function(){b.classList.remove("shake")},500);toast("Belum tepat. Langkah ke-"+(S.ord[id]+1)+" yang mana?")}
+    })});
+    var r=$("[data-reset]",box);if(r)r.addEventListener("click",function(){S.ord[id]=0;save();render()});
+  }
+  render();
+}
+
+
+
+/* ================= Unit 1: penilai diamond ================= */
+var DIAK=[
+ ["fac","Kondisi faktor","Faktor dasar (sumber daya alam, tenaga kerja) dan faktor lanjutan (teknologi, SDM terampil, infrastruktur)"],
+ ["dem","Kondisi permintaan","Seberapa besar dan canggih pembeli domestik; apakah mereka memaksa inovasi?"],
+ ["rel","Industri terkait & pendukung","Pemasok dan industri terkait yang kuat; ada klaster?"],
+ ["riv","Strategi, struktur & rivalitas","Persaingan domestik yang ketat dan cara perusahaan dikelola"]
+];
+var DIAP={
+ nikel:{n:"Nikel & baterai kendaraan listrik",v:[4,2,3,2],e:["Cadangan nikel besar (faktor dasar); teknologi pemurnian dan sel sebagian besar milik mitra asing","Pasar EV domestik masih kecil","Kawasan smelter dan klaster otomotif ada; prekursor dan bahan kimia belum lengkap","Didominasi beberapa konsorsium besar yang didukung negara"]},
+ kopi:{n:"Kopi spesialti",v:[4,4,3,4],e:["Ragam varietas dan lahan; keterampilan roasting dan barista berkembang","Konsumen kopi kekinian domestik besar dan makin menuntut","Petani, roaster, mesin, dan kafe membentuk ekosistem; logistik dan sertifikasi masih lemah","Ribuan kedai dan merek bersaing ketat"]},
+ tekstil:{n:"Tekstil & garmen",v:[3,3,3,3],e:["Tenaga kerja besar, tetapi upah naik dan mesin menua","Pasar domestik besar tetapi dibanjiri impor murah","Rantai hulu (serat, benang) ada tetapi tidak seluruhnya kompetitif","Banyak pemain; sebagian besar bersaing pada harga"]},
+ fintech:{n:"Fintech & dompet digital",v:[3,5,3,4],e:["Talenta digital tumbuh, modal ventura berfluktuasi","Ratusan juta pengguna, sebagian unbanked, cepat mengadopsi","QRIS dan infrastruktur pembayaran mendukung","Persaingan sangat ketat antara dompet digital, bank, dan platform"]},
+ mine:{n:"",v:[0,0,0,0],e:["","","",""]}
+};
+function diaTool(){
+  var box=$("#diaRows");if(!box)return;
+  if(!S.dia)S.dia={p:"",n:"",v:[0,0,0,0],e:["","","",""]};
+  function draw(){
+    $("#diaName").value=S.dia.n||"";
+    $$("#diaPreset button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.p===S.dia.p))});
+    box.innerHTML=DIAK.map(function(k,i){return '<div class="dia-row" data-i="'+i+'"><div><b>'+esc(k[1])+'</b><small>'+esc(k[2])+'</small></div><span class="sc">'+[1,2,3,4,5].map(function(v){return '<button data-v="'+v+'" aria-pressed="'+(S.dia.v[i]===v)+'" aria-label="'+esc(k[1])+' skor '+v+'">'+v+'</button>'}).join("")+'</span><input class="bsc-org" data-e="'+i+'" placeholder="Bukti singkat…" value="'+esc(S.dia.e[i]||"")+'"></div>'}).join("");
+    $$(".dia-row",box).forEach(function(r){var i=+r.dataset.i;
+      $$("button",r).forEach(function(b){b.addEventListener("click",function(){S.dia.v[i]=+b.dataset.v;save();$$("button",r).forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});res()})});
+      $("input",r).addEventListener("input",function(){S.dia.e[i]=this.value;clearTimeout(diaTool._h);diaTool._h=setTimeout(save,300)});
+    });
+    res();
+  }
+  $$("#diaPreset button").forEach(function(b){b.addEventListener("click",function(){var P=DIAP[b.dataset.p];S.dia={p:b.dataset.p,n:P.n,v:P.v.slice(),e:P.e.slice()};save();draw()})});
+  $("#diaName").addEventListener("input",function(){S.dia.n=this.value;clearTimeout(diaTool._h);diaTool._h=setTimeout(save,300)});
+  function chart(){
+    var c=110,R=86,pts=[[c,c-R],[c+R,c],[c,c+R],[c-R,c]],ord=[3,1,2,0];/* atas: rivalitas, kanan: permintaan, bawah: terkait, kiri: faktor */
+    var g='<svg viewBox="0 0 220 220" role="img" aria-label="Profil diamond">';
+    [1,2,3,4,5].forEach(function(l){var r=R*l/5;g+='<polygon points="'+c+','+(c-r)+' '+(c+r)+','+c+' '+c+','+(c+r)+' '+(c-r)+','+c+'" style="fill:none;stroke:var(--line);stroke-width:1"/>'});
+    var p=ord.map(function(k,j){var r=R*(S.dia.v[k]||0)/5,d=[[0,-1],[1,0],[0,1],[-1,0]][j];return (c+d[0]*r)+","+(c+d[1]*r)}).join(" ");
+    g+='<polygon points="'+p+'" style="fill:var(--gold-soft);stroke:var(--navy);stroke-width:2.5"/>';
+    var lb=[["Rivalitas",c,12,"middle"],["Permintaan",216,c-6,"end"],["Terkait",c,216,"middle"],["Faktor",4,c-6,"start"]];
+    lb.forEach(function(l,j){g+='<text x="'+l[1]+'" y="'+l[2]+'" text-anchor="'+l[3]+'" font-size="11" font-weight="700" style="fill:var(--ink)">'+l[0]+' '+(S.dia.v[ord[j]]||"–")+'</text>'});
+    return g+'</svg>';
+  }
+  function res(){
+    $("#diaChart").innerHTML=chart();
+    var el=$("#diaRes"),n=S.dia.v.filter(function(x){return x>0}).length;
+    if(n<4){el.innerHTML="Sudah dinilai "+n+" dari 4 atribut.";diaTool.last=null;return}
+    var avg=S.dia.v.reduce(function(a,b){return a+b},0)/4,mn=Math.min.apply(null,S.dia.v),mx=Math.max.apply(null,S.dia.v);
+    var weak=DIAK.filter(function(k,i){return S.dia.v[i]===mn}).map(function(k){return k[1]});
+    var msg=avg>=4?"Diamond kuat: keempat atribut saling memperkuat. Industri ini kandidat pesaing kelas dunia.":avg>=3?"Diamond moderat. Keunggulan bisa tumbuh bila atribut terlemah diperkuat.":"Diamond lemah. Keunggulan global sulit dipertahankan tanpa investasi besar.";
+    if(mx-mn>=2)msg+=" Profilnya timpang: Porter menekankan sistem yang saling memperkuat, sehingga satu atribut lemah bisa menahan yang lain.";
+    if(S.dia.v[0]>=4&&avg<3.5)msg+=" Hati-hati bila skor faktor tinggi terutama berasal dari faktor dasar (sumber daya alam): menurut Porter, keunggulan berkelanjutan datang dari faktor lanjutan.";
+    el.innerHTML='<big>Rata-rata '+num(avg,1)+' / 5</big>'+msg+'<br><b>Atribut terlemah:</b> '+esc(weak.join(", "))+'. Pertanyaan diskusi: investasi apa (oleh perusahaan, pemerintah, atau perguruan tinggi) yang bisa menaikkannya?';
+    diaTool.last={avg:avg,weak:weak};
+  }
+  draw();
+}
+
+/* ================= Unit 4: pemilih strategi global ================= */
+var GSP={
+ ford06:{n:"Ford sebelum 2006",c:4,l:3,now:"lo",x:true},
+ cat:{n:"Caterpillar",c:5,l:4,now:"tn",x:true},
+ xerox:{n:"Xerox 1960-an",c:2,l:2,now:"in",x:true},
+ indomie:{n:"Indomie (Indofood CBP)",c:4,l:4,now:"",x:true},
+ mine:{n:"",c:3,l:3,now:"",x:false}
+};
+var GSN={gs:"Global standardization",lo:"Localization",tn:"Transnational",in:"International"};
+function gsTool(){
+  if(!$("#gsTool"))return;
+  if(!S.gs)S.gs={p:"",n:"",c:3,l:3,now:"",x:false};
+  var cR=$("#gsCost"),lR=$("#gsLocal");
+  function sync(){
+    $("#gsName").value=S.gs.n||"";cR.value=S.gs.c;lR.value=S.gs.l;$("#gsNow").value=S.gs.now||"";$("#gsEntry").checked=!!S.gs.x;
+    $$("#gsPreset button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.p===S.gs.p))});
+    res();
+  }
+  $$("#gsPreset button").forEach(function(b){b.addEventListener("click",function(){var P=GSP[b.dataset.p];S.gs={p:b.dataset.p,n:P.n,c:P.c,l:P.l,now:P.now,x:P.x};save();sync()})});
+  cR.addEventListener("input",function(){S.gs.c=+this.value;save();res()});
+  lR.addEventListener("input",function(){S.gs.l=+this.value;save();res()});
+  $("#gsNow").addEventListener("change",function(){S.gs.now=this.value;save();res()});
+  $("#gsEntry").addEventListener("change",function(){S.gs.x=this.checked;save();res()});
+  $("#gsName").addEventListener("input",function(){S.gs.n=this.value;clearTimeout(gsTool._h);gsTool._h=setTimeout(save,300)});
+  function plot(rec){
+    var L=30,T=8,W=200,H=170,x=L+(S.gs.l-1)/4*W,y=T+H-(S.gs.c-1)/4*H,mx=L+W/2,my=T+H/2;
+    var g='<svg viewBox="0 0 240 205" role="img" aria-label="Posisi pada grid">';
+    var Q={gs:[L,T],tn:[mx,T],in:[L,my],lo:[mx,my]},Lb={gs:"Global std.",tn:"Transnational",in:"International",lo:"Localization"};
+    Object.keys(Q).forEach(function(k){g+='<rect x="'+Q[k][0]+'" y="'+Q[k][1]+'" width="'+W/2+'" height="'+H/2+'" style="fill:'+(k===rec?"var(--gold-soft)":"var(--surface)")+';stroke:var(--line)"/><text x="'+(Q[k][0]+W/4)+'" y="'+(Q[k][1]+16)+'" text-anchor="middle" font-size="10.5" font-weight="700" style="fill:var(--muted)">'+Lb[k]+'</text>'});
+    if(S.gs.now&&Q[S.gs.now]&&S.gs.now!==rec)g+='<text x="'+(Q[S.gs.now][0]+W/4)+'" y="'+(Q[S.gs.now][1]+H/2-8)+'" text-anchor="middle" font-size="9.5" style="fill:var(--bad)">(saat ini)</text>';
+    g+='<circle cx="'+x+'" cy="'+y+'" r="8" style="fill:var(--navy);stroke:var(--surface);stroke-width:2"/>';
+    g+='<text x="'+(L+W/2)+'" y="198" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--ink)">Responsivitas lokal →</text><text x="12" y="'+my+'" transform="rotate(-90 12 '+my+')" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--ink)">Tekanan biaya →</text>';
+    return g+'</svg>';
+  }
+  function res(){
+    cR.nextElementSibling.textContent=S.gs.c+" / 5";lR.nextElementSibling.textContent=S.gs.l+" / 5";
+    var hc=S.gs.c>=3.5,hl=S.gs.l>=3.5,rec=hc&&hl?"tn":hc?"gs":hl?"lo":"in",mid=S.gs.c===3||S.gs.l===3;
+    $("#gsPlot").innerHTML=plot(rec);
+    var W={gs:"Produk standar dari sedikit lokasi optimal; kejar skala, kurva pengalaman, dan location economies.",tn:"Komponen atau platform bersama untuk biaya rendah, dengan penyesuaian lokal dan aliran pengetahuan ke segala arah. Paling sulit dijalankan: siapkan struktur dan sistem kontrolnya.",lo:"Sesuaikan produk dan pemasaran per negara atau kawasan; pastikan nilai tambah lokal menutup biaya duplikasi, dan tetap kejar efisiensi.",in:"Kembangkan di pusat dan jual relatif sama ke semua negara; layak selama belum ada pesaing efisien."};
+    var h='<big>'+GSN[rec]+'</big>'+W[rec];
+    if(mid)h+='<br><i>Satu tekanan berada di titik tengah (3): posisi Anda di perbatasan kuadran. Diskusikan bukti mana yang menggeser ke atas atau ke bawah.</i>';
+    if(S.gs.x&&(rec==="in"||rec==="lo"))h+='<br><b>⚠️ Figure 8.4:</b> pesaing efisien diperkirakan masuk. Strategi '+GSN[rec]+' makin tidak layak; mulai turunkan struktur biaya sekarang, sebelum pesaing datang (pelajaran Xerox vs Canon).';
+    if(S.gs.now&&S.gs.now!==rec)h+='<br><b>Ketidaksesuaian:</b> strategi saat ini ('+GSN[S.gs.now]+') berbeda dari yang disarankan posisi dua tekanan. Apa alasan perusahaan bertahan, dan berapa biaya bila tidak berubah?';
+    else if(S.gs.now)h+='<br>Strategi saat ini sesuai dengan posisi dua tekanan.';
+    $("#gsRes").innerHTML=h;gsTool.last={rec:rec};
+  }
+  sync();
+}
+
+/* ================= Unit 5: penasihat mode masuk ================= */
+var MODEN={ex:"Ekspor",li:"Lisensi",fr:"Waralaba",jv:"Joint venture",ws:"Anak perusahaan milik penuh"};
+var EMQ=[
+ ["Sumber keunggulan utama",[
+   ["Know-how teknologi",{li:-3,jv:-2,ws:3,ex:1},{li:"teknologi berisiko bocor ke lisensee",jv:"teknologi berisiko bocor ke mitra",ws:"kendali penuh melindungi teknologi",ex:"teknologi tetap di dalam negeri"}],
+   ["Know-how manajemen & merek",{fr:2,li:1,jv:1},"merek dilindungi hukum merek dagang"],
+   ["Biaya & skala produksi",{ex:2,ws:2,li:-1},{ex:"produksi terpusat meraih skala",ws:"kendali penuh atas produksi berskala",li:"lisensi tidak meraih skala"}]]],
+ ["Tekanan pengurangan biaya",[
+   ["Rendah",{},""],["Sedang",{ex:1},""],
+   ["Tinggi",{ex:2,ws:2,li:-1,fr:-1,jv:-1},{ex:"ekspor dari lokasi optimal meraih location & scale economies",ws:"kendali ketat untuk efisiensi global",li:"tekanan biaya menuntut kendali ketat",fr:"tekanan biaya menuntut kendali ketat",jv:"tekanan biaya menuntut kendali ketat"}]]],
+ ["Kebutuhan pengetahuan lokal / tuntutan mitra lokal oleh pemerintah",[
+   ["Rendah",{ws:1},""],["Sedang",{jv:1},""],
+   ["Tinggi",{jv:3,ws:-1,ex:-1},"mitra lokal membawa pengetahuan dan penerimaan politik"]]],
+ ["Modal & toleransi risiko",[
+   ["Terbatas",{ws:-3,jv:-1,li:2,fr:2,ex:1},"modal terbatas mendorong mode berbiaya rendah"],
+   ["Besar",{ws:1},""]]],
+ ["Pentingnya koordinasi strategi global",[
+   ["Rendah",{},""],
+   ["Tinggi",{ws:3,jv:-2,li:-2,fr:-1},"koordinasi global menuntut kendali penuh"]]],
+ ["Jenis bisnis",[
+   ["Barang fisik",{fr:-2},""],
+   ["Jasa tatap muka (restoran, ritel, hotel)",{ex:-4,li:-1,fr:2},"jasa tatap muka tidak bisa diekspor"],
+   ["Jasa digital / perangkat lunak",{ex:2,fr:-2},"jasa digital bisa dilayani lintas batas"]]],
+ ["Biaya transportasi, tarif, atau hambatan melayani dari luar negeri",[
+   ["Rendah",{ex:1},""],
+   ["Tinggi",{ex:-3},"biaya angkut dan tarif menggerus ekspor"]]]
+];
+var EMP={
+ s1:{d:"Jaringan kopi kekinian Indonesia (50 gerai) ingin masuk Malaysia dan Filipina dalam 3 tahun.",v:[1,1,2,0,0,1,1]},
+ s2:{d:"Produsen komponen baterai EV dengan teknologi pemurnian proprietary ingin memasok pabrikan di India.",v:[0,2,2,1,1,0,1]},
+ s3:{d:"Startup SaaS akuntansi untuk UMKM ingin masuk Vietnam.",v:[0,1,2,0,0,2,0]},
+ burb:{d:"Burberry di Jepang setelah 2015: merek mewah, kendali citra menjadi kunci.",v:[1,0,1,1,1,0,0]},
+ mine:{d:"Isi sesuai kasus Anda.",v:[null,null,null,null,null,null,null]}
+};
+function emTool(){
+  if(!$("#emTool"))return;
+  if(!S.em)S.em={p:"",v:EMQ.map(function(){return null})};
+  function draw(){
+    $$("#emPreset button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.p===S.em.p))});
+    $("#emDesc").textContent=S.em.p?EMP[S.em.p].d:"Pilih skenario atau isi kasus Anda sendiri.";
+    $("#emQs").innerHTML=EMQ.map(function(q,i){return '<div class="emq" data-i="'+i+'"><b>'+(i+1)+'. '+esc(q[0])+'</b><div class="seg">'+q[1].map(function(o,k){return '<button data-v="'+k+'" aria-pressed="'+(S.em.v[i]===k)+'">'+esc(o[0])+'</button>'}).join("")+'</div></div>'}).join("");
+    $$(".emq").forEach(function(r){var i=+r.dataset.i;$$("button",r).forEach(function(b){b.addEventListener("click",function(){S.em.v[i]=+b.dataset.v;save();$$("button",r).forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});res()})})});
+    res();
+  }
+  $$("#emPreset button").forEach(function(b){b.addEventListener("click",function(){S.em={p:b.dataset.p,v:EMP[b.dataset.p].v.slice()};save();draw()})});
+  function res(){
+    var el=$("#emRes"),n=S.em.v.filter(function(x){return x!==null}).length;
+    if(n<EMQ.length){el.innerHTML='<div class="res">Sudah dijawab '+n+' dari '+EMQ.length+' pertanyaan.</div>';emTool.last=null;return}
+    var sc={ex:0,li:0,fr:0,jv:0,ws:0},why={ex:[],li:[],fr:[],jv:[],ws:[]};
+    EMQ.forEach(function(q,i){var o=q[1][S.em.v[i]];for(var m in o[1]){sc[m]+=o[1][m];var rs=typeof o[2]==="object"?o[2][m]:o[2];if(rs)why[m].push((o[1][m]>0?"+ ":"− ")+rs)}});
+    var rank=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]}),mx=Math.max.apply(null,rank.map(function(k){return sc[k]})),mn=Math.min.apply(null,rank.map(function(k){return sc[k]}));
+    var h='<div class="em-bars">'+rank.map(function(k,j){var w=Math.round((sc[k]-mn)/Math.max(1,mx-mn)*100);return '<div class="emb'+(j===0?" top":"")+'"><span>'+MODEN[k]+'</span><i><em style="width:'+Math.max(4,w)+'%"></em></i><b>'+(sc[k]>0?"+":"")+sc[k]+'</b></div>'}).join("")+'</div>';
+    var t=rank[0],r2=rank[1];
+    h+='<div class="res"><big>'+MODEN[t]+'</big>'+(why[t].length?'Alasan: '+esc(why[t].filter(function(w){return w[0]==="+"}).map(function(w){return w.slice(2)}).join("; ")||"skor netral tertinggi")+'.':'')+(sc[t]-sc[r2]<=1?'<br><i>Selisih dengan '+MODEN[r2]+' tipis: keduanya layak diperdebatkan, atau dikombinasikan (misalnya waralaba melalui JV regional, atau ekspor plus anak perusahaan pemasaran).</i>':'');
+    var bad=rank[rank.length-1];if(why[bad].length)h+='<br><b>Paling tidak cocok:</b> '+MODEN[bad]+' ('+esc(why[bad].filter(function(w){return w[0]==="−"}).map(function(w){return w.slice(2)}).join("; "))+').';
+    h+='</div>';
+    el.innerHTML=h;emTool.last={top:t,second:r2,desc:S.em.p?EMP[S.em.p].d:""};
+  }
+  draw();
+}
+
+/* ================= Unit 6: perancang aliansi ================= */
+var ALQ=[
+ ["Mitra","Mitra punya kapabilitas yang kita butuhkan dan tidak kita miliki"],
+ ["Mitra","Kedua pihak punya visi yang sama tentang tujuan aliansi"],
+ ["Mitra","Reputasi mitra tidak oportunistik (dicek lewat data publik, pihak ketiga, dan pertemuan tatap muka)"],
+ ["Struktur","Teknologi inti di-'wall off' sehingga tidak bisa diambil mitra"],
+ ["Struktur","Kontrak memuat klausul anti-oportunisme dan mekanisme keluar"],
+ ["Struktur","Ada pertukaran timbal balik (cross-licensing) atau komitmen kredibel mitra (misalnya ekuitas)"],
+ ["Kelola","Ada kepekaan budaya dan forum rutin antarpimpinan untuk membangun kepercayaan (relational capital)"],
+ ["Kelola","Ada tujuan belajar yang eksplisit dan tim yang ditugasi menyerap pengetahuan mitra"],
+ ["Kelola","Pengetahuan yang diperoleh disebarkan ke seluruh organisasi, tidak berhenti pada individu"],
+ ["Kelola","Ada indikator yang dipantau (mis. transfer teknologi, jumlah SDM terlatih, paten bersama)"]
+];
+function alTool(){
+  var box=$("#alRows");if(!box)return;
+  if(!S.al)S.al={n:"",v:ALQ.map(function(){return false})};
+  $("#alName").value=S.al.n||"";
+  box.innerHTML='<div class="brd-cb">'+ALQ.map(function(q,i){return '<label><input type="checkbox" data-i="'+i+'"'+(S.al.v[i]?" checked":"")+'><span><b>'+esc(q[0])+':</b> '+esc(q[1])+'</span></label>'}).join("")+'</div>';
+  $$("input",box).forEach(function(c){c.addEventListener("change",function(){S.al.v[+c.dataset.i]=c.checked;save();res()})});
+  $("#alName").addEventListener("input",function(){S.al.n=this.value;clearTimeout(alTool._h);alTool._h=setTimeout(save,300)});
+  function res(){
+    var g={Mitra:[0,0],Struktur:[0,0],Kelola:[0,0]};ALQ.forEach(function(q,i){g[q[0]][1]++;if(S.al.v[i])g[q[0]][0]++});
+    var tot=S.al.v.filter(Boolean).length,parts=Object.keys(g).map(function(k){return '<span class="kpi'+(g[k][0]===g[k][1]?" ok":g[k][0]===0?" warn":"")+'"><small>'+({Mitra:"Pemilihan mitra",Struktur:"Struktur aliansi",Kelola:"Pengelolaan"})[k]+'</small><b>'+g[k][0]+'/'+g[k][1]+'</b></span>'}).join("");
+    var weak=Object.keys(g).sort(function(a,b){return g[a][0]/g[a][1]-g[b][0]/g[b][1]})[0];
+    var msg=tot>=9?"Rancangan aliansi kuat pada ketiga kunci.":tot>=6?"Fondasi cukup; perkuat kunci yang paling lemah.":"Aliansi berisiko masuk dua pertiga yang bermasalah dalam dua tahun.";
+    var adv={Mitra:"Riset calon mitra lebih dalam sebelum menandatangani apa pun.",Struktur:"Lindungi kompetensi inti lewat struktur dan kontrak; ingat kritik hollowing out.",Kelola:"Belajar adalah sumber manfaat utama aliansi: tetapkan tujuan belajar dan cara menyebarkannya (pelajaran GM–Toyota)."};
+    $("#alRes").innerHTML='<div class="kpis">'+parts+'</div><p style="margin:8px 0 0">'+msg+' <b>Kunci terlemah: '+({Mitra:"pemilihan mitra",Struktur:"struktur",Kelola:"pengelolaan"})[weak]+'.</b> '+adv[weak]+'</p>';
+    alTool.last={tot:tot,weak:weak};
+  }
+  res();
+}
+
+function notesText(){
+  var L=["MANAJEMEN STRATEGI — MAGISTER MANAJEMEN ITS","Bab 11: Strategi di Lingkungan Global (Jones, Schilling & Hill, 2019, Bab 8)","",(S.notes.identity||"Nama — NRP"),"","== PEMANASAN ==","Tiga produk dan tebakan:",S.notes.warm_products||"-","","Lokal vs global:",S.notes.warm_reflect||"-",""];
+  if(diaTool.last){L.push("== DIAMOND: "+(S.dia.n||"-")+" ==");DIAK.forEach(function(k,i){L.push(k[1]+": "+S.dia.v[i]+"/5 — "+(S.dia.e[i]||"-"))});L.push("Rata-rata: "+num(diaTool.last.avg,1)+"; terlemah: "+diaTool.last.weak.join(", "),"")}
+  L.push("== REFLEKSI KOMPETENSI ANAK PERUSAHAAN ==",S.notes.u2_reflect||"-","");
+  if(gsTool.last){L.push("== PEMILIH STRATEGI GLOBAL: "+(S.gs.n||"-")+" ==","Tekanan biaya "+S.gs.c+"/5, responsivitas lokal "+S.gs.l+"/5"+(S.gs.x?", pesaing efisien akan masuk":""),"Disarankan: "+GSN[gsTool.last.rec]+(S.gs.now?"; saat ini: "+GSN[S.gs.now]:""),"")}
+  L.push("== DEBAT STANDARDISASI vs LOKALISASI ==",S.notes.u4_debate||"-","");
+  if(emTool.last){L.push("== PENASIHAT MODE MASUK ==",(emTool.last.desc||"Kasus sendiri"),"Peringkat teratas: "+MODEN[emTool.last.top]+"; kedua: "+MODEN[emTool.last.second],"")}
+  if(alTool.last){L.push("== PERANCANG ALIANSI: "+(S.al.n||"-")+" ==","Butir terpenuhi: "+alTool.last.tot+"/"+ALQ.length+"; kunci terlemah: "+alTool.last.weak,"")}
+  L.push("== REFLEKSI ALIANSI ==",S.notes.u6_reflect||"-","");
+  CASES.forEach(function(c){L.push("== "+c.t.toUpperCase()+" ==");c.qs.forEach(function(q,i){L.push((i+1)+". "+q[0]);L.push(S.notes[c.id+"_"+i]||"-");if(S.cs&&S.cs[c.id+"_"+i])L.push("[Umpan balik aplikasi: "+grade(c.id+"_"+i).lv+"/4]");L.push("")})});
+  var d=0;UNITS.forEach(function(u){if(S.done[u.id])d++});
+  L.push("== KEMAJUAN ==","Unit selesai: "+d+"/"+UNITS.length,"Kuis akhir (skor terbaik): "+(S.final?S.final.best+"%":"belum"));
+  return L.join("\n");
+}
+
+/* ================= cases ================= */
+function norm(t){return (t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
+function grade(id){
+  var r=RUB[id],t=norm(S.notes[id]),words=t.split(/\s+/).filter(Boolean).length;
+  var hits=r.cr.map(function(c){return new RegExp(c[1],"i").test(t)}),h=hits.filter(Boolean).length;
+  var conn=CONN.filter(function(w){return new RegExp("(^|[^a-z])"+w+"([^a-z]|$)").test(t)}).length;
+  var cov=Math.min(h,r.need)/r.need,raw=3*cov+(conn>=2?1:conn===1?.5:0),warn=[];
+  if(words<25){raw=Math.min(raw,2);warn.push("Jawaban terlalu singkat ("+words+" kata). Kembangkan penjelasan Anda.")}
+  if(h>=2&&conn===0&&words/h<7){raw=Math.min(raw,1);warn.push("Jawaban tampak seperti daftar kata kunci. Jelaskan hubungan antarkonsep dengan kalimat utuh.")}
+  else if(conn===0) warn.push("Belum ada penalaran sebab-akibat. Gunakan \"karena\", \"sehingga\", atau \"akibatnya\" untuk menunjukkan alur pikir.");
+  return {lv:Math.max(0,Math.min(4,Math.floor(raw+1e-9))),hits:hits,h:h,conn:conn,words:words,warn:warn,len:(S.notes[id]||"").length};
+}
+function renderGrade(id){
+  var box=$('.fbres[data-for="'+id+'"]'),st=S.cs[id];if(!box)return;
+  if(!st){box.innerHTML="";return}
+  var r=RUB[id],g=grade(id);
+  var h='<div class="gbox"><div class="ghead"><span class="meter">'+[0,1,2,3].map(function(k){return '<i class="'+(k<g.lv?"on":"")+'"></i>'}).join("")+'</span><span class="glv">'+g.lv+'/4 · '+LV[g.lv]+'</span><span class="gnote">umpan balik otomatis, bukan nilai</span></div>';
+  h+='<p class="hint" style="margin:0 0 4px">Konsep kunci ('+g.h+' dari '+r.cr.length+' muncul; minimal '+r.need+' untuk cakupan penuh):</p><ul class="crit">';
+  r.cr.forEach(function(c,k){h+='<li class="'+(g.hits[k]?"y":"n")+'"><span class="m">'+(g.hits[k]?"✓":"")+'</span><span><b>'+esc(c[0])+'</b>'+(g.hits[k]?'':' <span class="h">· '+esc(c[2])+'</span>')+'</span></li>'});
+  h+='</ul><ul class="crit"><li class="'+(g.conn>=2?"y":"n")+'"><span class="m">'+(g.conn>=2?"✓":"")+'</span><span><b>Penalaran</b> <span class="h">· '+g.conn+' penghubung sebab-akibat'+(g.conn<2?" (target ≥ 2)":"")+'</span></span></li></ul>';
+  g.warn.forEach(function(w){h+='<div class="gwarn">⚠️ '+esc(w)+'</div>'});
+  if(st.len!==g.len) h+='<div class="stale">✎ Jawaban sudah diubah sejak dinilai. Klik "Nilai ulang" untuk memperbarui.</div>';
+  h+='<div class="selfc"><b style="font-size:.9rem">Penilaian diri: centang yang benar-benar sudah Anda lakukan</b>';
+  r.self.forEach(function(sx,k){h+='<label><input type="checkbox" data-self="'+id+'" data-k="'+k+'" '+(st.self&&st.self[k]?"checked":"")+'> '+esc(sx)+'</label>'});
+  h+=st.selfDone?'<p class="hint" style="margin:6px 0 0">✓ Penilaian diri tersimpan. Arah jawaban di bawah sudah terbuka.</p>':'<button class="btn sm" data-selfdone="'+id+'" style="margin-top:6px">Selesai, buka arah jawaban</button>';
+  h+='</div></div>';
+  box.innerHTML=h;
+  $$('[data-self]',box).forEach(function(c){c.addEventListener("change",function(){st.self=st.self||[];st.self[+c.dataset.k]=c.checked;save()})});
+  var sd=$('[data-selfdone]',box);if(sd)sd.addEventListener("click",function(){st.selfDone=true;save();renderGrade(id);refreshAnsLocks();updateCaseSums();var d=$('details.ans[data-for="'+id+'"]');if(d){d.open=true}});
+  var gb=$('[data-grade="'+id+'"]');if(gb)gb.textContent="↻ Nilai ulang";
+}
+function updateCaseSums(){
+  CASES.forEach(function(c){var el=$('[data-csum="'+c.id+'"]');if(!el)return;var n=0,tot=0;c.qs.forEach(function(q,i){var id=c.id+"_"+i;if(S.cs[id]){n++;tot+=grade(id).lv}});
+    el.textContent=n?("umpan balik rata-rata "+(tot/n).toFixed(1).replace(".",",")+"/4 · "+n+"/"+c.qs.length+" dinilai"):"belum dinilai"});
+}
+function renderCases(){
+  S.cs=S.cs||{};
+  var h="";
+  CASES.forEach(function(c){
+    h+='<div class="card"><h3>📂 '+c.t+' <span class="csum" data-csum="'+c.id+'"></span></h3><p class="hint" style="margin-top:-6px">Sumber: '+c.src+'</p>'+c.body;
+    h+='<h4 style="margin-top:18px">Pertanyaan diskusi</h4>';
+    c.qs.forEach(function(q,i){
+      var id=c.id+"_"+i;
+      h+='<div class="cq"><b>'+(i+1)+'. '+esc(q[0])+'</b><textarea data-note="'+id+'" placeholder="Tulis jawaban Anda dalam kalimat utuh…"></textarea>';
+      h+='<div class="fbk"><button class="btn sm ghost" data-grade="'+id+'">🔍 Minta umpan balik</button><div class="fbres" data-for="'+id+'"></div></div>';
+      h+='<details class="ans" data-for="'+id+'"><summary>🔑 Arah jawaban</summary><div>'+esc(q[1])+'</div></details>';
+      h+='</div>';
+    });
+    h+='</div>';
+  });
+  $("#caseList").innerHTML=h;
+  $$("[data-grade]").forEach(function(b){b.addEventListener("click",function(){
+    var id=b.dataset.grade,len=(S.notes[id]||"").trim().length;
+    if(len<40){toast("Tulis jawaban Anda dulu (min. 40 karakter)");return}
+    var prev=S.cs[id]||{};S.cs[id]={len:(S.notes[id]||"").length,self:prev.self||[],selfDone:prev.selfDone||false};save();renderGrade(id);updateCaseSums();
+  })});
+  $$("details.ans").forEach(function(d){
+    d.addEventListener("click",function(e){if(d.classList.contains("lock")&&!d.open){e.preventDefault();toast("Minta umpan balik dan selesaikan penilaian diri dulu")}});
+  });
+  Object.keys(S.cs).forEach(renderGrade);
+  refreshAnsLocks();updateCaseSums();
+}
+function refreshAnsLocks(){$$("details.ans").forEach(function(d){var st=S.cs&&S.cs[d.dataset.for];d.classList.toggle("lock",!(st&&st.selfDone))})}
+
+/* ================= notes binding ================= */
+function bindNotes(){
+  $$("textarea[data-note],input[data-note]").forEach(function(t){
+    t.value=S.notes[t.dataset.note]||"";
+    t.addEventListener("input",function(){S.notes[t.dataset.note]=t.value;clearTimeout(t._h);t._h=setTimeout(function(){save();refreshAnsLocks();renderSide();notesPreview();if(S.cs&&S.cs[t.dataset.note])renderGrade(t.dataset.note)},350)});
+  });
+}
+function notesPreview(){var p=$("#notesPrev");if(p)p.textContent=notesText()}
+
+/* ================= self-test ================= */
+var quizEl=null, run=null;
+function setupQuiz(){
+  quizEl=$("#finalBox");
+  var best=S.final?S.final.best:null;
+  quizEl.innerHTML='<div class="qz-setup"><p>Soal diambil dari keenam unit Bab 11 dan kasus Indonesia. Anda mendapat umpan balik setelah setiap jawaban, dan rincian per unit di akhir. Bab dianggap tuntas bila skor ≥ 80%.</p>'+
+   '<div><p class="qz-lbl">Panjang</p><div class="seg" id="qzLen"><button data-n="10" aria-pressed="true">Cepat · 10 soal</button><button data-n="20" aria-pressed="false">Standar · 20</button><button data-n="'+FINAL.length+'" aria-pressed="false">Lengkap · semua '+FINAL.length+'</button></div></div>'+
+   '<div><p class="qz-lbl">Fokus</p><div class="seg" id="qzLo"><button data-lo="0" aria-pressed="true">Semua unit</button>'+Object.keys(LO_NAMES).map(function(k){return '<button data-lo="'+k+'" aria-pressed="false" title="'+LO_NAMES[k]+'">Unit '+k+'</button>'}).join("")+'</div></div>'+
+   '<div class="row"><button class="btn" id="qzStart">Mulai self-test</button>'+(best!=null?'<span class="muted" style="font-family:var(--mono);font-size:.8rem">Skor terbaik di perangkat ini: '+best+'%</span>':'')+'</div></div>';
+  var n=10, lo=0;
+  $$("#qzLen button").forEach(function(b){b.addEventListener("click",function(){$$("#qzLen button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});n=+b.dataset.n})});
+  $$("#qzLo button").forEach(function(b){b.addEventListener("click",function(){$$("#qzLo button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});lo=+b.dataset.lo})});
+  $("#qzStart").addEventListener("click",function(){
+    var pool=FINAL.map(function(q,i){return i}).filter(function(i){return !lo||FINAL[i][0]===lo});
+    pool=shuffle(pool).slice(0,Math.min(n,pool.length));
+    run={qs:pool.map(function(i){var q=FINAL[i],order=shuffle(q[2].map(function(_,j){return j}));return {lo:q[0],text:q[1],opts:order.map(function(j){return q[2][j]}),ans:order.indexOf(q[3]),exp:q[4]}}),i:0,picks:[]};
+    showQ();
+  });
+}
+function showQ(){
+  var r=run,q=r.qs[r.i],picked=r.picks[r.i],sofar=r.picks.filter(function(p,k){return p===r.qs[k].ans}).length;
+  quizEl.innerHTML='<div class="qz-top"><span class="qz-lbl">Soal '+(r.i+1)+' dari '+r.qs.length+' · Unit '+q.lo+' '+LO_NAMES[q.lo]+'</span><span class="muted" style="font-family:var(--mono);font-size:.8rem">'+sofar+' benar sejauh ini</span></div>'+
+   '<div class="qz-prog"><i style="width:'+(r.i/r.qs.length*100)+'%"></i></div>'+
+   '<p class="qz-q">'+esc(q.text)+'</p>'+
+   '<div class="qz-opts">'+q.opts.map(function(o,j){return '<button data-j="'+j+'"><span class="k">'+"ABCD"[j]+'</span><span>'+esc(o)+'</span></button>'}).join("")+'</div>'+
+   '<div id="qzExp"></div>'+
+   '<div class="qz-nav"><button class="btn ghost" id="qzQuit">Keluar</button><button class="btn" id="qzNext" '+(picked==null?"disabled":"")+'>'+(r.i===r.qs.length-1?"Lihat hasil":"Soal berikutnya")+'</button></div>';
+  function lock(j){
+    $$(".qz-opts button",quizEl).forEach(function(b){b.disabled=true;var k=+b.dataset.j;if(k===q.ans)b.classList.add("right");else if(k===j)b.classList.add("wrong")});
+    var ok=j===q.ans;
+    $("#qzExp").innerHTML='<div class="qz-exp '+(ok?"ok":"no")+'"><b>'+(ok?"Tepat.":"Belum tepat. Jawabannya "+"ABCD"[q.ans]+".")+'</b>'+esc(q.exp)+'</div>';
+    $("#qzNext").disabled=false;
+  }
+  if(picked!=null)lock(picked);
+  $$(".qz-opts button",quizEl).forEach(function(b){b.addEventListener("click",function(){var j=+b.dataset.j;r.picks[r.i]=j;lock(j);$("#qzNext").focus()})});
+  $("#qzNext").addEventListener("click",function(){if(r.i<r.qs.length-1){r.i++;showQ()}else results()});
+  $("#qzQuit").addEventListener("click",setupQuiz);
+}
+function results(){
+  var r=run,right=r.qs.filter(function(q,k){return r.picks[k]===q.ans}).length,pct=Math.round(right/r.qs.length*100);
+  S.final={best:Math.max(pct,S.final?S.final.best:0),n:(S.final?S.final.n:0)+1,last:pct};save();renderSide();
+  var by={};r.qs.forEach(function(q,k){by[q.lo]=by[q.lo]||{r:0,t:0};by[q.lo].t++;if(r.picks[k]===q.ans)by[q.lo].r++});
+  var verdict=pct>=80?"Pemahaman kuat. Bab 11 tuntas.":pct>=65?"Fondasi sudah baik. Tinjau unit di bawah 70%.":"Pelajari ulang unit yang lemah (dan halaman bukunya), lalu coba lagi.";
+  quizEl.innerHTML='<div class="res-big"><span class="pct" style="color:'+(pct>=65?"var(--good)":"var(--bad)")+'">'+pct+'%</span><span>'+right+' dari '+r.qs.length+' benar. '+verdict+'</span></div>'+
+   (pct>=80?'<div><span class="badge">🏅 Bab 11 tuntas</span></div>':'')+
+   '<div><p class="qz-lbl">Per unit</p><div class="lo-bars">'+Object.keys(by).sort().map(function(k){var v=by[k],p=Math.round(v.r/v.t*100);return '<div class="lo-row"><span><b style="font-family:var(--mono)">U'+k+'</b> '+LO_NAMES[k]+(p<70?' · <a href="#u'+k+'">tinjau</a>':'')+'</span><span class="b"><i style="width:'+p+'%;background:'+(p>=70?"var(--good)":"var(--bad)")+'"></i></span><span class="v">'+v.r+'/'+v.t+'</span></div>'}).join("")+'</div></div>'+
+   '<div><p class="qz-lbl">Tinjau jawaban Anda</p><div class="review">'+r.qs.map(function(q,k){var ok=r.picks[k]===q.ans;return '<details '+(ok?"":"open")+'><summary><span class="mk '+(ok?"ok":"no")+'">'+(ok?"✓":"✗")+'</span>'+esc(q.text)+'</summary><p><b>Jawaban Anda:</b> '+esc(q.opts[r.picks[k]])+(ok?'':'<br><b>Jawaban benar:</b> '+esc(q.opts[q.ans]))+'</p><p class="muted">'+esc(q.exp)+'</p></details>'}).join("")+'</div></div>'+
+   '<div class="qz-nav"><button class="btn ghost" id="qzNew">Ubah pengaturan</button><button class="btn" id="qzAgain">Ulangi dengan soal baru</button></div>';
+  $("#qzNew").addEventListener("click",setupQuiz);
+  $("#qzAgain").addEventListener("click",function(){setupQuiz();$("#qzStart").click()});
+  quizEl.scrollIntoView({block:"start"});
+}
+
+/* ================= flashcards ================= */
+var deck=[],di=0;
+function buildDeck(){deck=GLOSS.map(function(g,i){return i}).filter(function(i){return !S.known[i]});if(!deck.length){deck=GLOSS.map(function(g,i){return i})}di=0;showCard()}
+function showCard(){var fc=$("#fc");fc.classList.remove("flip");var g=GLOSS[deck[di]];$("#fcF").textContent=g[0];$("#fcB").textContent=g[1];
+  var k=Object.keys(S.known).length;$("#fcCount").textContent="Kartu "+(di+1)+" / "+deck.length+" · dikuasai "+k+" / "+GLOSS.length}
+function cards(){
+  var fc=$("#fc");function flip(){fc.classList.toggle("flip")}
+  fc.addEventListener("click",flip);fc.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}});
+  $("#fcNext").addEventListener("click",function(){di=(di+1)%deck.length;showCard()});
+  $("#fcPrev").addEventListener("click",function(){di=(di-1+deck.length)%deck.length;showCard()});
+  $("#fcShuffle").addEventListener("click",function(){deck=shuffle(deck);di=0;showCard()});
+  $("#fcKnow").addEventListener("click",function(){S.known[deck[di]]=1;save();deck.splice(di,1);if(!deck.length){toast("Semua kartu dikuasai! 🎉");buildDeck();return}if(di>=deck.length)di=0;showCard()});
+  $("#fcReset").addEventListener("click",function(){S.known={};save();buildDeck()});
+  buildDeck();
+}
+
+/* ================= routing ================= */
+function markNav(){var v=current();$$(".side a").forEach(function(a){a.classList.toggle("on",a.dataset.nav===v)})}
+function current(){var h=(location.hash||"#home").slice(1);return $('[data-view="'+h+'"]')?h:"home"}
+function route(){
+  var v=current();$$(".view").forEach(function(s){s.hidden=s.dataset.view!==v});
+  markNav();$("#side").classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false");
+  window.scrollTo(0,0);
+  if(v==="notes")notesPreview();
+  if(window.SMD)SMD.renderAll($('[data-view="'+v+'"]'));
+  document.title=(v==="home"?"Bab 11":($('[data-view="'+v+'"] h2')||{}).textContent)+" · Strategi di Lingkungan Global";
+}
+
+/* ================= init ================= */
+$$("[data-quiz]").forEach(function(b){renderQuiz(b,b.dataset.quiz)});
+$$("[data-widget]").forEach(renderClassify);
+$$("[data-readchk]").forEach(function(c){
+  var n=+c.dataset.readchk;c.checked=!!S.read[n];
+  c.addEventListener("change",function(){S.read[n]=c.checked;save();var b=$('[data-quiz="u'+n+'"]');lockState(b,"u"+n);renderSide();if(c.checked)toast("Soal cek pemahaman terbuka ↓")});
+});
+setupQuiz();renderCases();bindNotes();diaTool();gsTool();emTool();alTool();cards();renderSide();updateProgress();
+window.addEventListener("hashchange",route);route();
+$$("[data-kcf]").forEach(function(inp){inp.addEventListener("input",function(){var q=inp.value.trim().toLowerCase();$$(".kc",inp.parentNode).forEach(function(d){var hit=!q||d.textContent.toLowerCase().indexOf(q)>=0;d.hidden=!hit;d.open=!!q&&hit})})});
+
+$("#menuBtn").addEventListener("click",function(){var o=$("#side").classList.toggle("open");this.setAttribute("aria-expanded",o)});
+$("#themeBtn").addEventListener("click",function(){
+  var r=document.documentElement,cur=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),nx=cur==="dark"?"light":"dark";
+  r.setAttribute("data-theme",nx);try{localStorage.setItem("stratman-theme",nx)}catch(e){}
+});
+$("#copyNotes").addEventListener("click",function(){var t=notesText();
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("Tersalin ke clipboard")},function(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Tersalin")}catch(e){toast("Gagal menyalin")}ta.remove()})});
+$("#dlNotes").addEventListener("click",function(){var b=new Blob([notesText()],{type:"text/plain;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Bab11_Catatan_"+((S.notes.identity||"mahasiswa").replace(/[^\w]+/g,"_").slice(0,40))+".txt";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)});
+$("#resetAll").addEventListener("click",function(){
+  if(this.dataset.confirm!=="1"){this.dataset.confirm="1";this.textContent="Klik lagi untuk konfirmasi";var me=this;setTimeout(function(){me.dataset.confirm="";me.textContent="Hapus semua kemajuan"},3000);return}
+  try{localStorage.removeItem(KEY)}catch(e){} location.hash="#home";location.reload();
+});
+})();
+</script>
+</body>
+</html>

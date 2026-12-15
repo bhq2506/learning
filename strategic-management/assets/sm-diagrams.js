@@ -35,7 +35,7 @@ var STAGES={
  c8:{t:"Implementasi:\nKeuangan &\nAkuntansi\nBab 8",ph:"I",d:"Struktur modal (EPS/EBIT), laporan keuangan proyeksi, valuasi perusahaan, rasio keuangan, IPO, kas, dan obligasi.",href:"../ch08/"},
  c9:{t:"Evaluasi\nStrategi &\nTata Kelola\nBab 9",ph:"E",d:"Meninjau dasar strategi, mengukur kinerja (termasuk balanced scorecard), dan mengambil tindakan korektif; peran dewan dalam tata kelola.",href:"../ch09/"},
  c10:{t:"Bab 10: Etika Bisnis, Keberlanjutan Lingkungan, dan Tanggung Jawab Sosial",ph:"X",d:"Etika, keberlanjutan, dan CSR melingkupi seluruh tahap proses manajemen strategis, bukan tahap terpisah. Di aplikasi ini dilengkapi materi creating shared value (Porter & Kramer, 2011).",href:"../ch10/"},
- c11:{t:"Bab 11: Isu Global dan Internasional",ph:"X",d:"Perbedaan budaya, hukum, mata uang, dan pasar global memengaruhi setiap tahap, dari analisis hingga evaluasi."},
+ c11:{t:"Bab 11: Strategi di Lingkungan Global",ph:"X",d:"Perbedaan budaya, hukum, mata uang, dan pasar global memengaruhi setiap tahap. Di aplikasi ini disusun dari Jones, Schilling & Hill (2019), Bab 8.",href:"../ch11/"},
  fb:{t:"Umpan balik",ph:"X",d:"Garis umpan balik menunjukkan bahwa proses manajemen strategis berlangsung terus-menerus: hasil evaluasi dan perubahan di satu tahap dapat mengubah tahap lain."}
 };
 var PH={F:"Formulasi strategi",I:"Implementasi strategi",E:"Evaluasi strategi",X:"Melingkupi semua tahap"};
@@ -504,8 +504,77 @@ function ladder(el){
   bindSel(el,function(k){el._sel=k;ladder(el)});
 }
 
+
+/* ============ 21. Porter's diamond (JSH Figure 8.1) ============ */
+var DIA={
+ fac:["Kondisi faktor (factor endowments)","Posisi negara dalam faktor produksi: faktor dasar (lahan, tenaga kerja, modal, bahan baku) dan faktor lanjutan (know-how teknologi, kecanggihan manajerial, infrastruktur). Keunggulan AS di bioteknologi: know-how ditambah modal ventura yang relatif murah.","Indonesia: cadangan nikel, lahan, dan bonus demografi adalah faktor dasar; teknologi pemurnian, SDM teknik, dan logistik adalah faktor lanjutan yang menentukan."],
+ dem:["Kondisi permintaan lokal","Pembeli domestik yang canggih dan menuntut memaksa perusahaan berinovasi dan meningkatkan mutu. Contoh: konsumen kamera Jepang; pengguna seluler Skandinavia mendorong Nokia dan Ericsson.","Indonesia: pasar domestik besar dan sensitif harga, misalnya MPV keluarga dan dompet digital, bisa menjadi laboratorium produk untuk pasar berkembang lain."],
+ rel:["Industri terkait & pendukung","Kehadiran pemasok dan industri terkait yang berdaya saing internasional; manfaatnya menular dan membentuk klaster. Contoh: baja khusus Swedia untuk bantalan bola, industri pewarna Swiss melahirkan farmasi, klaster tekstil Jerman.","Indonesia: klaster otomotif Jawa Barat, kawasan industri nikel Sulawesi dan Maluku Utara; pertanyaannya, apakah pemasok lokal ikut naik kelas?"],
+ riv:["Strategi, struktur & rivalitas perusahaan","Ideologi manajemen berbeda antarnegara (insinyur di puncak perusahaan Jerman dan Jepang vs latar keuangan di AS), dan rivalitas domestik yang ketat melahirkan pesaing kelas dunia.","Indonesia: persaingan ketat di ritel modern, ride-hailing, dan mi instan melahirkan pemain yang siap bersaing di luar negeri."],
+ core:["Keunggulan kompetitif nasional","Perusahaan dari suatu negara paling mungkin berhasil di industri tempat keempat atribut menguntungkan; keempatnya membentuk sistem yang saling memperkuat. Kegunaan bagi manajer: memprediksi dari mana pesaing global muncul, memilih lokasi aktivitas, dan menilai sulitnya memasuki pasar negara lain.","Contoh buku: klaster TI Bangalore melahirkan Infosys dan Wipro; sulitnya peritel asing menembus ritel AS."]
+};
+function diamond4(el){
+  var sel=el._sel||"core",W=wide(el),g;
+  function o(k,c){var on=sel===k;return {id:k,fill:on?"var(--gold-soft)":"var(--surface)",stroke:on?"var(--navy)":c,sw:on?3:2,fs:W?12:11,bold1:1}}
+  if(W){g=svgOpen(700,330,"Porter's diamond");
+    g+='<polygon points="350,60 600,165 350,270 100,165" style="fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:5 4"/>';
+    g+=box(250,10,200,62,"Strategi, struktur\n& rivalitas",o("riv","var(--navy)"))+box(500,134,190,62,"Kondisi permintaan\nlokal",o("dem","var(--good)"))+box(250,258,200,62,"Industri terkait\n& pendukung",o("rel","var(--gold)"))+box(10,134,190,62,"Kondisi faktor\ndasar & lanjutan",o("fac","var(--dig)"));
+    var on=sel==="core";g+='<g data-k="core" style="cursor:pointer" tabindex="0" role="button" aria-label="Keunggulan nasional"><ellipse cx="350" cy="165" rx="92" ry="44" style="fill:'+(on?"var(--gold-soft)":"var(--navy)")+';stroke:var(--navy);stroke-width:'+(on?3:0)+'"/>'+text(350,160,"Keunggulan",{fs:13,fw:800,c:on?"var(--ink)":"var(--navy-ink)"})+text(350,178,"kompetitif nasional",{fs:12,fw:700,c:on?"var(--ink)":"var(--navy-ink)"})+'</g>';
+  }else{g=svgOpen(360,350,"Porter's diamond");
+    g+='<polygon points="180,34 300,226 180,316 60,226" style="fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:5 4"/>';
+    g+=box(95,8,170,52,"Strategi, struktur\n& rivalitas",o("riv","var(--navy)"))+box(196,200,156,52,"Kondisi\npermintaan",o("dem","var(--good)"))+box(95,290,170,52,"Industri terkait\n& pendukung",o("rel","var(--gold)"))+box(8,200,156,52,"Kondisi\nfaktor",o("fac","var(--dig)"));
+    var on2=sel==="core";g+='<g data-k="core" style="cursor:pointer" tabindex="0" role="button" aria-label="Keunggulan nasional"><ellipse cx="180" cy="130" rx="90" ry="38" style="fill:'+(on2?"var(--gold-soft)":"var(--navy)")+';stroke:var(--navy);stroke-width:'+(on2?3:0)+'"/>'+text(180,126,"Keunggulan",{fs:12.5,fw:800,c:on2?"var(--ink)":"var(--navy-ink)"})+text(180,143,"kompetitif nasional",{fs:11.5,fw:700,c:on2?"var(--ink)":"var(--navy-ink)"})+'</g>';}
+  var K=DIA[sel];
+  el.innerHTML=g+'</svg><div class="dgm-info"><b>'+esc(K[0])+'</b><p>'+esc(K[1])+'</p><p><b>🇮🇩</b> '+esc(K[2])+'</p></div><p class="dgm-cap">Digambar ulang dari Jones, Schilling &amp; Hill (2019), Figure 8.1; diadaptasi dari Porter, "The Competitive Advantage of Nations", <em>HBR</em>, Mar–Apr 1990. Ketuk elemen untuk penjelasan.</p>';
+  bindSel(el,function(k){el._sel=k;diamond4(el)});
+}
+
+/* ============ 22. Empat strategi global (JSH Figure 8.2–8.4) ============ */
+var ST4={
+ gs:["Global standardization","Tekanan biaya tinggi, responsivitas lokal rendah","Strategi biaya rendah berskala global: produk standar, produksi dan pemasaran di sedikit lokasi optimal untuk meraih skala, kurva pengalaman, dan location economies. Cocok untuk produk industri yang memenuhi kebutuhan universal.","Intel, Texas Instruments, Motorola; Ford setelah One Ford"],
+ tn:["Transnational","Kedua tekanan sama-sama tinggi","Sekaligus biaya rendah, diferensiasi antarpasar, dan aliran keterampilan ke segala arah: pusat ke anak, anak ke pusat, anak ke anak (Bartlett & Ghoshal). Paling sulit diimplementasikan karena struktur dan sistem kontrolnya.","Caterpillar; dicoba 3M dan ABB"],
+ in:["International","Kedua tekanan rendah","Mengembangkan produk di pusat lalu menjualnya relatif sama di semua negara dengan kustomisasi terbatas; kantor pusat mengendalikan pemasaran dan produk. Layak selama tidak ada pesaing kuat.","Xerox (1960-an), P&G (historis), Microsoft"],
+ lo:["Localization","Responsivitas lokal tinggi, tekanan biaya rendah–sedang","Menyesuaikan produk, pemasaran, dan strategi bisnis dengan kondisi tiap negara. Layak bila nilai tambah lokal menutup biaya duplikasi; tetap harus mengejar efisiensi.","MTV (program kriket di India); Ford sebelum 2006"]
+};
+function strat4(el){
+  var sel=el._sel||"tn",show=!!el._t,W=wide(el),w=W?620:360,h=W?360:360,L=W?90:58,R=w-14,T=14,B=h-56,mx=(L+R)/2,my=(T+B)/2,g=svgOpen(w,h,"Empat strategi global");
+  var Q={gs:[L,T],tn:[mx,T],in:[L,my],lo:[mx,my]},qw=(R-L)/2,qh=(B-T)/2;
+  Object.keys(Q).forEach(function(k){var q=Q[k],on=sel===k;var LB={gs:"Global\nstandardization",tn:"Transnational",in:"International",lo:"Localization"};g+=box(q[0]+4,q[1]+4,qw-8,qh-8,LB[k]+(W?"\nstrategy":""),{id:k,fill:on?"var(--gold-soft)":"var(--surface)",stroke:on?"var(--navy)":"var(--line)",sw:on?3:1.5,fs:W?13:11.5,fw:800})});
+  if(show){g+=path("M"+(L+qw/2)+","+(my+qh/2-30)+" L"+(L+qw/2)+","+(T+qh/2+30),{arrow:1,w:3,dash:"6 4"})+path("M"+(mx+qw/2)+","+(my+qh/2-30)+" L"+(mx+qw/2)+","+(T+qh/2+30),{arrow:1,w:3,dash:"6 4"});
+    g+=text(mx,my+qh-6,"Saat pesaing efisien muncul, strategi bawah makin tidak layak",{fs:W?10.5:9,fw:700,c:"var(--bad)"});}
+  g+=line(L,B,R,B,{w:1.6})+line(L,B,L,T,{w:1.6});
+  g+=text((L+R)/2,B+20,"Tekanan responsivitas lokal →",{fs:11,fw:700,c:"var(--ink)"})+text(L+4,B+36,"rendah",{a:"start",fs:10})+text(R,B+36,"tinggi",{a:"end",fs:10});
+  g+='<text x="14" y="'+my+'" transform="rotate(-90 14 '+my+')" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--ink)">Tekanan pengurangan biaya →</text>';
+  g+='<text x="'+(L-8)+'" y="'+(B-4)+'" transform="rotate(-90 '+(L-8)+' '+(B-4)+')" font-size="10" style="fill:var(--muted)">rendah</text><text x="'+(L-8)+'" y="'+(T+40)+'" transform="rotate(-90 '+(L-8)+' '+(T+40)+')" font-size="10" style="fill:var(--muted)">tinggi</text>';
+  var K=ST4[sel];
+  el.innerHTML='<div class="seg" style="margin-bottom:8px"><button data-t="0" aria-pressed="'+(!show)+'">Posisi strategi (Fig. 8.3)</button><button data-t="1" aria-pressed="'+show+'">Perubahan dari waktu ke waktu (Fig. 8.4)</button></div>'+g+'</svg><div class="dgm-info"><b>'+esc(K[0])+' · '+esc(K[1])+'</b><p>'+esc(K[2])+'</p><p><b>Contoh buku:</b> '+esc(K[3])+'</p></div><p class="dgm-cap">Digambar ulang dari Jones, Schilling &amp; Hill (2019), Figure 8.3 dan 8.4. Ketuk kuadran untuk penjelasan.</p>';
+  bindSel(el,function(k){el._sel=k;strat4(el)});
+  Array.prototype.forEach.call(el.querySelectorAll("[data-t]"),function(b){b.addEventListener("click",function(){el._t=b.dataset.t==="1";strat4(el)})});
+}
+
+/* ============ 23. Lima mode masuk (JSH Table 8.1) ============ */
+var MODES=[
+ ["ex","Ekspor","Bisa meraih skala dan location economies; tidak perlu membangun operasi di negara tujuan.","Biaya transportasi tinggi; hambatan tarif; agen pemasaran lokal belum tentu loyal.","Sony (TV), mobil Jepang ke AS, Samsung (chip memori)"],
+ ["li","Lisensi","Biaya dan risiko pengembangan rendah; lisensee menyediakan modal.","Tidak bisa meraih skala/lokasi; tidak bisa koordinasi strategi global; kehilangan kendali teknologi; merek bisa rusak.","RCA ke perusahaan Jepang; Burberry–Sanyo Shokai; cross-licensing Amgen–Kirin"],
+ ["fr","Waralaba","Biaya dan risiko rendah; jasa bisa membangun kehadiran global dengan cepat.","Kendali mutu lemah; sulit koordinasi strategi global.","McDonald's, KFC, Hilton (dengan anak perusahaan regional)"],
+ ["jv","Joint venture","Pengetahuan mitra lokal; biaya dan risiko dibagi; kadang satu-satunya mode yang diterima secara politik.","Kehilangan kendali teknologi; sulit koordinasi global dan skala.","Starbucks–Sazaby di Jepang; Xerox–Fuji 50/50"],
+ ["ws","Anak perusahaan milik penuh","Perlindungan teknologi; koordinasi strategi global; skala dan location economies. Bisa greenfield atau akuisisi.","Biaya dan risiko paling tinggi; akuisisi membawa masalah integrasi budaya.","Texas Instruments di Jepang; Burberry setelah 2015"]
+];
+function modes(el){
+  var sel=el._sel||"jv",W=wide(el),g;
+  if(W){g=svgOpen(720,170,"Lima mode masuk");
+    g+=path("M20,128 H700",{arrow:1,w:2.5});g+=text(360,156,"makin ke kanan: kendali, komitmen sumber daya, biaya & risiko makin tinggi",{fs:11,fw:700,c:"var(--ink)"});
+    MODES.forEach(function(m,i){var on=sel===m[0],x=20+i*138,hh=40+i*14;g+=box(x,110-hh,126,hh,m[1].replace("Anak perusahaan ","Anak perusahaan\n"),{id:m[0],fill:on?"var(--gold-soft)":(i===4?"var(--navy-soft)":"var(--surface)"),stroke:on?"var(--navy)":"var(--navy)",sw:on?3:1.4,fs:12,fw:700})});
+  }else{g=svgOpen(360,300,"Lima mode masuk");
+    MODES.forEach(function(m,i){var on=sel===m[0],y=10+i*54,ww=180+i*36;g+=box(10,y,ww,46,m[1],{id:m[0],fill:on?"var(--gold-soft)":(i===4?"var(--navy-soft)":"var(--surface)"),stroke:"var(--navy)",sw:on?3:1.4,fs:11.5,fw:700})});
+    g+=path("M350,12 V 282",{arrow:1,w:2})+'<text x="340" y="150" transform="rotate(-90 340 150)" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--muted)">kendali, biaya & risiko bertambah</text>';}
+  var M=MODES.filter(function(m){return m[0]===sel})[0];
+  el.innerHTML=g+'</svg><div class="dgm-info"><b>'+esc(M[1])+'</b><p><b>Kelebihan:</b> '+esc(M[2])+'<br><b>Kekurangan:</b> '+esc(M[3])+'<br><b>Contoh buku:</b> '+esc(M[4])+'</p></div><p class="dgm-cap">Disarikan dari Jones, Schilling &amp; Hill (2019), Bagian 8-6 dan Table 8.1. Ketuk mode untuk kelebihan dan kekurangannya.</p>';
+  bindSel(el,function(k){el._sel=k;modes(el)});
+}
+
 /* ============ registry ============ */
-var R={model:model,cycle:cycle,aims:aims,policies:policies,structs:structs,paymix:paymix,pos4p:pos4p,capstruct:capstruct,pfsflow:pfsflow,valsrc:valsrc,ratiowheel:ratiowheel,trend:trend,evalfw:evalfw,bsc6:bsc6,board:board,csv3:csv3,csvhub:csvhub,tbl3:tbl3,ushape:ushape,ladder:ladder};
+var R={model:model,cycle:cycle,aims:aims,policies:policies,structs:structs,paymix:paymix,pos4p:pos4p,capstruct:capstruct,pfsflow:pfsflow,valsrc:valsrc,ratiowheel:ratiowheel,trend:trend,evalfw:evalfw,bsc6:bsc6,board:board,csv3:csv3,csvhub:csvhub,tbl3:tbl3,ushape:ushape,ladder:ladder,diamond4:diamond4,strat4:strat4,modes:modes};
 function render(el){var f=R[el.dataset.dgm];if(!f)return;uid++;try{f(el)}catch(e){el.innerHTML='<p class="hint">Diagram gagal dimuat.</p>';if(window.console)console.error(e)}}
 function renderAll(root){Array.prototype.forEach.call((root||document).querySelectorAll(".dgm[data-dgm]"),render)}
 var lastW=window.innerWidth,t;
